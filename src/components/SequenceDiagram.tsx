@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useId, useMemo, useState } from 'react';
 
 export interface SeqStep {
   from: string;
@@ -22,6 +22,11 @@ export function SequenceDiagram({
   accentColor = '#4263d7',
   title = 'Sequence Diagram',
 }: Props) {
+  const markerId = useId().replace(/:/g, '');
+  const [localIndex, setLocalIndex] = useState(0);
+  const selectedIndex = Math.min(activeIndex ?? localIndex, Math.max(steps.length - 1, 0));
+  const select = (index: number) => { setLocalIndex(index); onSelectStep?.(index); };
+  const selected = steps[selectedIndex];
   const actors = useMemo(() => {
     const out: string[] = [];
     for (const s of steps) {
@@ -41,16 +46,20 @@ export function SequenceDiagram({
   const xOf = (actor: string) => padX + 70 + actors.indexOf(actor) * colW;
 
   return (
-    <div className="seq-wrap" role="region" aria-label={title}>
+    <div className="sequence-diagram" role="region" aria-label={title}>
+      <p className="sequence-help">Select a numbered arrow row to inspect the full step. Use Tab and Enter or Space with the keyboard.</p>
+      <div className="seq-wrap">
       <svg
+        role="group"
+        aria-label={`${title} selectable steps`}
         viewBox={`0 0 ${width} ${height}`}
         style={{ width: '100%', minWidth: Math.min(width, 640), height: 'auto', display: 'block' }}
       >
         <defs>
-          <marker id="seq-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <marker id={`${markerId}-arr`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
           </marker>
-          <marker id="seq-arr-act" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+          <marker id={`${markerId}-arr-act`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
             <path d="M 0 1 L 10 5 L 0 9 z" fill={accentColor} />
           </marker>
         </defs>
@@ -100,16 +109,24 @@ export function SequenceDiagram({
           const x1 = xOf(s.from);
           const x2 = xOf(s.to);
           const isSelf = x1 === x2;
-          const isActive = activeIndex === idx;
+          const isActive = selectedIndex === idx;
           const stroke = isActive ? accentColor : '#64748b';
           const shortLabel = s.label.length > 52 ? `${s.label.slice(0, 49)}…` : s.label;
 
           return (
             <g
               key={`${idx}-${s.from}-${s.to}`}
-              style={{ cursor: onSelectStep ? 'pointer' : 'default' }}
-              onClick={() => onSelectStep?.(idx)}
+              className="sequence-step"
+              role="button"
+              tabIndex={0}
+              aria-label={`Step ${idx + 1}: ${s.label}`}
+              aria-pressed={isActive}
+              data-step-index={idx}
+              style={{ cursor: 'pointer' }}
+              onClick={() => select(idx)}
+              onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); select(idx); } }}
             >
+              <rect className="sequence-hit-area" x={10} y={y - 21} width={width - 20} height={42} fill="transparent"/>
               {isActive && (
                 <rect
                   x={10}
@@ -130,7 +147,7 @@ export function SequenceDiagram({
                     stroke={stroke}
                     strokeWidth={isActive ? 2.1 : 1.4}
                     strokeDasharray="3 3"
-                    markerEnd={`url(#${isActive ? 'seq-arr-act' : 'seq-arr'})`}
+                    markerEnd={`url(#${isActive ? `${markerId}-arr-act` : `${markerId}-arr`})`}
                   />
                   <text
                     x={x1 + 44}
@@ -152,7 +169,7 @@ export function SequenceDiagram({
                     stroke={stroke}
                     strokeWidth={isActive ? 2.2 : 1.4}
                     strokeDasharray={s.isInternal ? '4 3' : undefined}
-                    markerEnd={`url(#${isActive ? 'seq-arr-act' : 'seq-arr'})`}
+                    markerEnd={`url(#${isActive ? `${markerId}-arr-act` : `${markerId}-arr`})`}
                   />
                   <rect
                     x={(x1 + x2) / 2 - Math.min(200, shortLabel.length * 3.05 + 18)}
@@ -178,6 +195,8 @@ export function SequenceDiagram({
           );
         })}
       </svg>
+      </div>
+      {selected && <div className="sequence-selection" aria-live="polite"><strong>Step {selectedIndex + 1} of {steps.length}</strong><span>{selected.from} → {selected.to}{selected.isInternal ? ' · internal' : ''}</span><p>{selected.label}</p></div>}
     </div>
   );
 }

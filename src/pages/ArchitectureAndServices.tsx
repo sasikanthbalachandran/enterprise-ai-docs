@@ -99,9 +99,9 @@ export function ArchitecturePage() {
         </div>
 
         <div className="card">
-          <h2 style={{ fontSize: 17, marginBottom: 8 }}>Downloadable Vector Reference SVGs</h2>
+          <h2 style={{ fontSize: 17, marginBottom: 8 }}>Static SVG references (not interactive)</h2>
           <p style={{ fontSize: 13, color: '#475569', marginTop: 0 }}>
-            Original static diagrams from the handoff pack. These downloads are historical references; the interactive map above contains the reviewed connection corrections.
+            These downloaded diagrams are static and their shapes are not clickable. They are historical references; the interactive map above contains the reviewed connection corrections.
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
             <a className="btn btn-secondary btn-sm" href={`${baseUrl}architecture/07-enterprise-ai-end-to-end.svg`} download>
@@ -188,7 +188,7 @@ export function ServiceDetailPage({ serviceId }: { serviceId: string }) {
           <span className="chip">Local port: <code>:{service.localPort}</code></span>
           <span className="chip">Cloud role: {service.cloudRole}</span>
           <a className="btn btn-secondary btn-sm" href={`${baseUrl}${service.svgAsset}`} download>
-            <Download size={13} /> Download SVG blueprint
+            <Download size={13} /> Download static SVG blueprint
           </a>
         </div>
       </div>
@@ -229,6 +229,7 @@ export function ServiceDetailPage({ serviceId }: { serviceId: string }) {
       <section className="section card">
         <h2 style={{ fontSize: 16.5, marginBottom: 10 }}>Execution Sequence</h2>
         <SequenceDiagram
+          key={service.id}
           steps={service.trace.map((t) => ({ from: t.from, to: t.to, label: t.label }))}
           accentColor={service.color}
           title={`${service.name} sequence diagram`}

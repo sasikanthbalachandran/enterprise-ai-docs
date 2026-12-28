@@ -107,7 +107,7 @@ export function HomePage() {
           {/* Right column: Transformation SVG + Interactive Preview */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div className="transform-card" aria-label="ServiceNow and Jira transformed into governed intelligence">
-              <svg viewBox="0 0 560 112" style={{ width: '100%', height: 'auto', display: 'block' }} role="img" aria-label="Data transformation from ServiceNow and Jira through Ingestion and ACL to Bedrock AI and Workspace">
+              <svg viewBox="0 0 560 112" style={{ width: '100%', height: 'auto', display: 'block' }} role="group" aria-label="Data transformation from ServiceNow and Jira through Ingestion and ACL to Bedrock AI and Workspace">
                 <defs>
                   <marker id="ht-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
                     <path d="M 0 1 L 10 5 L 0 9 z" fill="#4263d7" />
@@ -118,22 +118,23 @@ export function HomePage() {
                 <path d="M 272 56 L 302 56" fill="none" stroke="#4263d7" strokeWidth="2" className="flow-pulse" markerEnd="url(#ht-arr)" />
                 <path d="M 426 56 L 456 56" fill="none" stroke="#4263d7" strokeWidth="2" className="flow-pulse" markerEnd="url(#ht-arr)" />
 
-                <rect x="6" y="20" width="110" height="72" rx="10" fill="#f7f9fc" stroke="#cbd5e1" strokeWidth="1.4" />
+                <a className="transform-link" href={hrefFor('/overview')} aria-label="Explore source systems"><rect x="6" y="20" width="110" height="72" rx="10" fill="#f7f9fc" stroke="#cbd5e1" strokeWidth="1.4" />
                 <text x="61" y="49" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#253e78">Sources</text>
-                <text x="61" y="67" textAnchor="middle" fontSize="9.8" fill="#52627a">ServiceNow · Jira</text>
+                <text x="61" y="67" textAnchor="middle" fontSize="9.8" fill="#52627a">ServiceNow · Jira</text></a>
 
-                <rect x="150" y="20" width="120" height="72" rx="10" fill="#f7f9fc" stroke="#cbd5e1" strokeWidth="1.4" />
+                <a className="transform-link" href={hrefFor('/services/ingestion')} aria-label="Explore ingestion and storage"><rect x="150" y="20" width="120" height="72" rx="10" fill="#f7f9fc" stroke="#cbd5e1" strokeWidth="1.4" />
                 <text x="210" y="49" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#253e78">Ingest &amp; Store</text>
-                <text x="210" y="67" textAnchor="middle" fontSize="9.8" fill="#52627a">SQS · pgvector</text>
+                <text x="210" y="67" textAnchor="middle" fontSize="9.8" fill="#52627a">SQS · pgvector</text></a>
 
-                <rect x="304" y="20" width="120" height="72" rx="10" fill="#eef2ff" stroke="#a5b4fc" strokeWidth="1.4" />
+                <a className="transform-link" href={hrefFor('/security')} aria-label="Explore authorization and AI controls"><rect x="304" y="20" width="120" height="72" rx="10" fill="#eef2ff" stroke="#a5b4fc" strokeWidth="1.4" />
                 <text x="364" y="49" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#253e78">ACL &amp; AI</text>
-                <text x="364" y="67" textAnchor="middle" fontSize="9.8" fill="#52627a">Field ACL · Bedrock</text>
+                <text x="364" y="67" textAnchor="middle" fontSize="9.8" fill="#52627a">Field ACL · Bedrock</text></a>
 
-                <rect x="458" y="20" width="96" height="72" rx="10" fill="#eef2ff" stroke="#a5b4fc" strokeWidth="1.4" />
+                <a className="transform-link" href={hrefFor('/services/ui')} aria-label="Explore the workspace"><rect x="458" y="20" width="96" height="72" rx="10" fill="#eef2ff" stroke="#a5b4fc" strokeWidth="1.4" />
                 <text x="506" y="49" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#1e3a8a">Workspace</text>
-                <text x="506" y="67" textAnchor="middle" fontSize="9.8" fill="#52627a">Answers · Feed</text>
+                <text x="506" y="67" textAnchor="middle" fontSize="9.8" fill="#52627a">Answers · Feed</text></a>
               </svg>
+              <div className="transform-caption">Select a stage to explore its role.</div>
             </div>
 
           <div className="mockup-window" aria-label="Workspace preview">
