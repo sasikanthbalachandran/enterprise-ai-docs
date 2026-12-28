@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Play } from 'lucide-react';
 import { FlowPlayer } from '../components/FlowPlayer';
 import {
   DEMO_SCENARIOS,
@@ -14,9 +13,9 @@ export function FlowsPage({ initialFlowId }: { initialFlowId?: string }) {
     <div className="page-container wide">
       <div className="page-header">
         <div className="page-kicker">Interactive Execution Traces</div>
-        <h1>Flow Explorer (F01 to F10)</h1>
+        <h1>Flow Explorer</h1>
         <p>
-          Follow one named operation at a time, or open the sequence diagram for the full order. F01 to F08 are runtime walkthroughs; F09 is an operator checklist and F10 is a historical release procedure. Replay is illustrative, with no autoplay or live requests.
+          Follow one named operation at a time, or open its sequence diagram. Runtime walkthroughs include sign-in, queries, ingestion, investigations, evaluation, scheduling and operations logs. F09 is an operator checklist and F10 is a historical release procedure. Replay is illustrative, with no autoplay or live requests.
         </p>
       </div>
       <FlowPlayer initialFlowId={initialFlowId || 'F03'} />
@@ -103,7 +102,7 @@ export function DemoPage() {
               <div style={{ marginTop: 'auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, paddingTop: 6 }}>
                 <span style={{ fontSize: 11.5, color: '#64748b', fontStyle: 'italic' }}>{sc.syntheticNote}</span>
                 <a className="btn btn-accent btn-sm" href={hrefFor(`/flows?flow=${sc.flowId}`)}>
-                  <Play size={12} /> Play illustrative flow
+                  View flow →
                 </a>
               </div>
             </div>

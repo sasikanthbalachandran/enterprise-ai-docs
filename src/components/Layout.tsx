@@ -1,5 +1,5 @@
 import { type ReactNode, useEffect, useState } from 'react';
-import { Activity, BookOpen, Boxes, ChartNoAxesCombined, Cloud, Compass, FlaskConical, GitBranch, Home, Layers, Map, Menu, Network, Play, Search, ShieldCheck, X } from 'lucide-react';
+import { Activity, ArrowUp, BookOpen, Boxes, ChartNoAxesCombined, Cloud, FlaskConical, GitBranch, Home, Layers, Map, Menu, Network, Search, ShieldCheck, X } from 'lucide-react';
 import { hrefFor } from '../router';
 import { SearchDialog } from './SearchDialog';
 
@@ -19,13 +19,11 @@ const PRIMARY_LINKS = [
 ];
 
 const MORE_LINKS = [
-  { icon: Compass, label: 'Overview', path: '/overview' },
   { icon: Cloud, label: 'Deployment', path: '/deployment' },
   { icon: Activity, label: 'Observability', path: '/observability' },
   { icon: FlaskConical, label: 'Validation', path: '/validation' },
   { icon: Map, label: 'Roadmap', path: '/roadmap' },
   { icon: BookOpen, label: 'Glossary', path: '/glossary' },
-  { icon: Play, label: 'Guided Walkthrough', path: '/demo' },
 ];
 
 export function BrandLogo({ size = 26 }: { size?: number }) {
@@ -49,6 +47,13 @@ export function BrandLogo({ size = 26 }: { size?: number }) {
 export function Layout({ currentPath, children }: LayoutProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [showTop, setShowTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 480);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -117,7 +122,6 @@ export function Layout({ currentPath, children }: LayoutProps) {
           ))}
         </div>
         <div className="sidebar-secondary">
-          <div className="sidebar-label">More</div>
           {MORE_LINKS.map(({ icon: Icon, ...link }) => (
             <a key={link.path} href={hrefFor(link.path)} aria-current={isActive(link.path) ? 'page' : undefined} className={`sidebar-link ${isActive(link.path) ? 'active' : ''}`} onClick={() => setMobileOpen(false)}>
               <Icon size={17} strokeWidth={1.7} aria-hidden="true" /><span>{link.label}</span>
@@ -171,6 +175,17 @@ export function Layout({ currentPath, children }: LayoutProps) {
       </footer>
 
       <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
+      {showTop && (
+        <button
+          type="button"
+          className="back-to-top"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="Back to top"
+        >
+          <ArrowUp size={13} aria-hidden="true" />
+          <span>Top</span>
+        </button>
+      )}
     </div>
   );
 }

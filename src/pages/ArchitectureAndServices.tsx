@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Download } from 'lucide-react';
 import { ArchitectureCanvas } from '../components/ArchitectureCanvas';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -8,6 +8,8 @@ import { StatusBadge } from '../components/StatusBadge';
 import { FLOW_BY_ID } from '../data/flows';
 import { SERVICES, SERVICE_BY_ID } from '../data/services';
 import { hrefFor } from '../router';
+
+const ConnectionReference = lazy(() => import('../components/ConnectionReference').then(module => ({ default: module.ConnectionReference })));
 
 const LAYERS = [
   { layer: 'Experience', components: 'React workspace, chat, Explorer, Analytics, Intelligence Feed, operations/workflows', responsibility: 'User intent, session interaction, and readable results' },
@@ -71,6 +73,7 @@ export function ArchitecturePage() {
         )}
       </section>
 
+      <Suspense fallback={<p>Loading connection reference…</p>}><ConnectionReference /></Suspense>
       <section className="section card"><h2 className="section-title">Read the paths precisely</h2><div className="grid-2">
         <div><strong>Question / answer</strong><p className="value-copy">Browser → UI → Query. Query calls ACL, reads permitted corpus evidence, and optionally calls the model gateway. Authorization is rechecked before the answer returns along the same UI connection. <a href={hrefFor('/flows?flow=F03')}>Trace F03 →</a></p></div>
         <div><strong>Ingestion / investigation</strong><p className="value-copy">API or separate scheduler → FIFO → consumer → corpus/outbox. Relay reads the outbox → standard SQS → Agent. Agent calls ACL/model, commits fenced findings, then UI polls Agent with the reader identity. <a href={hrefFor('/flows?flow=F05')}>Trace F05 →</a></p></div>
@@ -107,7 +110,7 @@ export function ArchitecturePage() {
         <div className="card">
           <h2 style={{ fontSize: 17, marginBottom: 8 }}>Static SVG references (not interactive)</h2>
           <p style={{ fontSize: 13, color: '#475569', marginTop: 0 }}>
-            These downloaded diagrams are static and their shapes are not clickable. They are historical references; the interactive map above contains the reviewed connection corrections.
+            These static exports use the same reviewed nodes and connections as the interactive map. Their shapes are not clickable. Service exports focus on that service and its runtime roles; the full export includes every declared connection.
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
             <a className="btn btn-secondary btn-sm" href={`${baseUrl}architecture/07-enterprise-ai-end-to-end.svg`} download>
@@ -126,34 +129,168 @@ export function ArchitecturePage() {
 }
 
 export function ServicesIndexPage() {
+  const [selectedId, setSelectedId] = useState(SERVICES[0].id);
+  const service = SERVICES.find((s) => s.id === selectedId) || SERVICES[0];
+
   return (
     <div className="page-container">
       <div className="page-header">
         <div className="page-kicker">Six Application Services</div>
         <h1>Service Index</h1>
         <p>
-          Each service page answers what enters, what it owns, what it calls, what it stores, what it returns, what it
-          refuses, how it fails, and how an operator knows.
+          Select a service on the left to inspect its ownership contract, ports, and related flows.
         </p>
       </div>
 
-      <div className="grid-2 section">
-        {SERVICES.map((s) => (
-          <a key={s.id} href={hrefFor(`/services/${s.id}`)} className="service-card" style={{ borderTopColor: s.color }}>
-            <div className="service-card-head">
-              <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-                <span className="service-badge" style={{ background: s.color }}>{s.order}</span>
-                <strong style={{ fontSize: 15.5 }}>{s.name}</strong>
+      {/* Two-section layout matching Flows tab: LEFT = services list, RIGHT = selected service overview */}
+      <div
+        className="section"
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'minmax(250px, 320px) minmax(0, 1fr)',
+          gap: 16,
+          alignItems: 'start',
+        }}
+      >
+        {/* LEFT: Six services list */}
+        <aside className="card" style={{ padding: 12 }} aria-label="Services list">
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              padding: '4px 8px 10px',
+              borderBottom: '1px solid #e2e8f0',
+              marginBottom: 8,
+            }}
+          >
+            <span style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#64748b' }}>
+              Services
+            </span>
+            <span style={{ fontSize: 11.5, color: '#64748b', fontWeight: 600 }}>
+              {SERVICES.length} total
+            </span>
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }} role="list">
+            {SERVICES.map((s) => {
+              const active = s.id === service.id;
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  role="listitem"
+                  onClick={() => setSelectedId(s.id)}
+                  aria-current={active ? 'true' : undefined}
+                  style={{
+                    width: '100%',
+                    textAlign: 'left',
+                    padding: '9px 10px',
+                    borderRadius: 9,
+                    border: active ? `1.5px solid ${s.color}` : '1px solid #e2e8f0',
+                    borderLeft: `3.5px solid ${active ? s.color : `${s.color}77`}`,
+                    background: active ? `${s.color}0E` : '#ffffff',
+                    cursor: 'pointer',
+                    display: 'grid',
+                    gridTemplateColumns: '26px minmax(0, 1fr)',
+                    gap: 10,
+                    alignItems: 'center',
+                  }}
+                >
+                  <span
+                    style={{
+                      width: 24,
+                      height: 24,
+                      borderRadius: 7,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontSize: 11,
+                      fontWeight: 700,
+                      background: active ? s.color : `${s.color}1C`,
+                      color: active ? '#fff' : s.color,
+                    }}
+                  >
+                    {s.order}
+                  </span>
+                  <span style={{ minWidth: 0 }}>
+                    <strong style={{ display: 'block', fontSize: 13.2, color: '#0f172a', lineHeight: 1.25 }}>
+                      {s.shortName}
+                    </strong>
+                    <span style={{ display: 'block', fontSize: 11.2, color: '#64748b', marginTop: 2 }}>
+                      :{s.localPort} · {s.relatedFlows.length} flows
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </aside>
+
+        {/* RIGHT: Selected service explanation (stays visible while scrolling) */}
+        <section
+          className="card sticky-detail-panel"
+          style={{ padding: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column' }}
+          aria-live="polite"
+        >
+          <div style={{ height: 4, background: service.color, width: '100%' }} />
+
+          <div style={{ padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 }}>
+              <div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+                  <span style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: service.color }}>
+                    Service {service.order}
+                  </span>
+                  <StatusBadge status={service.status} />
+                  <span className="chip">Local :{service.localPort}</span>
+                </div>
+                <h2 style={{ margin: 0, fontSize: 22, color: '#0f172a', letterSpacing: '-0.02em' }}>
+                  {service.name}
+                </h2>
               </div>
-              <StatusBadge status={s.status} />
+              <a className="btn btn-primary btn-sm" href={hrefFor(`/services/${service.id}`)}>
+                Full reference →
+              </a>
             </div>
-            <p style={{ margin: 0, fontSize: 13, color: '#475569' }}>{s.summary}</p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 'auto' }}>
-              <span className="chip">Local :{s.localPort}</span>
-              <span className="chip">{s.relatedFlows.length} related flows</span>
+
+            <p style={{ margin: 0, fontSize: 14.5, color: '#1e293b', lineHeight: 1.5 }}>
+              {service.summary}
+            </p>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
+              <div style={{ padding: '12px 14px', borderRadius: 10, background: '#f8fafc', border: '1px solid #e2e8f0' }}>
+                <div style={{ fontSize: 10.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: '#64748b' }}>What enters</div>
+                <div style={{ fontSize: 13, color: '#0f172a', marginTop: 4 }}>{service.enters}</div>
+              </div>
+              <div style={{ padding: '12px 14px', borderRadius: 10, background: '#f8fafc', border: '1px solid #e2e8f0' }}>
+                <div style={{ fontSize: 10.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: '#64748b' }}>What it owns</div>
+                <div style={{ fontSize: 13, color: '#0f172a', marginTop: 4 }}>{service.owns}</div>
+              </div>
+              <div style={{ padding: '12px 14px', borderRadius: 10, background: '#f8fafc', border: '1px solid #e2e8f0' }}>
+                <div style={{ fontSize: 10.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: '#64748b' }}>What it stores</div>
+                <div style={{ fontSize: 13, color: '#0f172a', marginTop: 4 }}>{service.stores}</div>
+              </div>
+              <div style={{ padding: '12px 14px', borderRadius: 10, background: '#f8fafc', border: '1px solid #e2e8f0' }}>
+                <div style={{ fontSize: 10.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: '#64748b' }}>What it returns</div>
+                <div style={{ fontSize: 13, color: '#0f172a', marginTop: 4 }}>{service.returns}</div>
+              </div>
             </div>
-          </a>
-        ))}
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10, paddingTop: 12, borderTop: '1px solid #e2e8f0' }}>
+              <div style={{ fontSize: 12.5, color: '#475569' }}>
+                <strong style={{ color: '#0f172a' }}>Cloud role:</strong> {service.cloudRole}
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                {service.relatedFlows.map((fid) => (
+                  <a key={fid} className="chip" href={hrefFor(`/flows?flow=${fid}`)}>
+                    {fid}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
 
       <div className="callout info">
@@ -217,6 +354,7 @@ export function ServiceDetailPage({ serviceId }: { serviceId: string }) {
         </div>
       </section>
 
+      <Suspense fallback={<p>Loading connection reference…</p>}><ConnectionReference serviceId={service.id} /></Suspense>
       <section className="section grid-2">
         <div className="card">
           <h2 style={{ fontSize: 16.5, marginBottom: 8 }}>API &amp; Entry Contracts</h2>

@@ -9,7 +9,7 @@ Built as an isolated demo without modifying real services, libraries, or runtime
 cd eai-documents
 npm install
 npm run dev      # http://127.0.0.1:4173/enterprise-ai-docs/
-npm run build    # typecheck + production build into dist/
+npm run build    # regenerate architecture exports + typecheck + production build
 npm run preview  # http://127.0.0.1:4174/enterprise-ai-docs/
 ```
 
@@ -28,7 +28,7 @@ npm run preview  # http://127.0.0.1:4174/enterprise-ai-docs/
 
 ## Architecture regression checks
 
-Run `node --test tests/architecture.test.mjs` with the existing local Node dependencies. The checks validate lens endpoint visibility, graph attachment, and flow participant consistency without contacting actual services. See `ARCHITECTURE_REVIEW.md` for the reviewed boundaries and limits.
+Run `npm run build` then `node --test tests/*.test.mjs` with the existing local Node dependencies. The checks validate graph routing, flow direction, queue acknowledgement ordering, source-reference coverage and exact downloadable SVG parity without contacting actual services. See [the service/storage connection audit](CONNECTION_AUDIT.md) for findings and limitations. Update `src/data/architecture.ts` and `src/data/connections.ts` together when backend boundaries change; build regenerates all seven architecture downloads.
 
 ## Public release check
 

@@ -4,11 +4,11 @@ import { ArchitectureCanvas } from './ArchitectureCanvas';
 
 const STAGES = [
   { title: 'Sources', ids: ['sources'], caption: 'ServiceNow and Jira remain authoritative for source records and permissions.' },
-  { title: 'Ingestion', ids: ['ing-api', 'sqs-ing', 'ing-con'], caption: 'API publishes minimal FIFO triggers; the consumer reads source records. A separate scheduler also produces FIFO triggers.' },
+  { title: 'Ingestion', ids: ['ing-api', 'scheduler', 'sqs-ing', 'ing-con'], caption: 'API publishes minimal FIFO triggers; the consumer reads source records. A separate scheduler also produces FIFO triggers.' },
   { title: 'Persistence & outbox', ids: ['postgres', 'dynamodb', 'ing-rel', 'sqs-intel'], caption: 'Consumer commits corpus and outbox. Relay reads committed intent and publishes to a separate standard intelligence queue.' },
   { title: 'Identity & ACL', ids: ['zitadel', 'acl'], caption: 'Identity establishes the caller. Central ACL checks current record/field access and consults source authority when required.' },
-  { title: 'Query & model', ids: ['query', 'bedrock'], caption: 'Query reads the corpus and calls ACL and the bounded model gateway; it does not write source business records.' },
-  { title: 'Workspace & feed', ids: ['browser', 'ui', 'agent', 'eval', 'efs', 'edge', 'platform'], caption: 'UI calls Query, Agent, Ingestion and eligible Evaluation APIs. Agent consumes intelligence events, persists fenced findings, and serves independently authorized polling reads.' },
+  { title: 'Query & model', ids: ['query', 'bedrock', 'local-models', 'model-apis'], caption: 'Query reads the corpus and calls ACL and the bounded model gateway; it does not write source business records.' },
+  { title: 'Workspace & feed', ids: ['browser', 'ui', 'agent', 'eval', 'efs', 'log-reader', 'eval-files', 'edge', 'platform'], caption: 'UI calls Query, Agent, Ingestion and eligible Evaluation APIs. Agent consumes intelligence events, persists fenced findings, and serves independently authorized polling reads.' },
 ];
 
 export function ProgressiveArchitecture() {

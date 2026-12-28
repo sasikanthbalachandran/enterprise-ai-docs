@@ -1,5 +1,7 @@
 # Diagram meaning, routing and walkthrough audit
 
+Current broader review: [Service, storage and flow connection audit](CONNECTION_AUDIT.md). It supersedes this earlier partial audit where claims differ, including remote identity validation, direct Query log diagnosis, Evaluation report files and conditional ACL synchronization.
+
 28 December 2026. Scope: eai-documents only. Service implementations were inspected read only; no backend request, queue operation, database write, model call or deployment was performed.
 
 This review supersedes the earlier architecture/flow reviews where their routing, completeness or presentation claims conflict with the findings below. It also supersedes the earlier workspace review's description of the old replay/map presentation. The visual shell and original logo are retained.
@@ -86,3 +88,11 @@ Paths below are relative to the EnterpriseAI workspace. They are implementation 
 This is a static source-informed documentation audit, not an instrumented production trace, exhaustive call graph or live platform acceptance. The map intentionally groups roles/stores and omits some framework, identity-refresh and operational details. A line crossing another line is not a junction. Conditional operations remain conditional. UI and source business state were not read or modified through live services. Existing runtime authorization, field ACL, read-only corpus enforcement and deployment gates are unchanged.
 
 No commit, push, backend restart or public deployment was performed.
+
+## DynamoDB clarification, 28 December 2026
+
+The earlier map understated DynamoDB by showing only the consumer status connection. Source inspection confirms three storage purposes: ingestion job status metadata (`job_status.py`, `JobStatusRecord` / `DynamoDbJobStatusStore`), ingestion telemetry (`bootstrap.py`, `_build_observability_sinks`, telemetry category), and audit/security governance events. Ingestion composes separate telemetry and governance destinations. Query `bootstrap.py` also composes audit and security DynamoDbEventSink instances when `settings.audit.enabled` in its P1 composition. Ingestion `api.py` writes accepted status and reads console status through its job-status store. No live table contents or deployment configuration were queried.
+
+Updated the DynamoDB node/inspector and consumer label, added Query → DynamoDB (explicitly conditional) and Ingestion API → DynamoDB, and aligned the Technology, Query service and Observability descriptions. DynamoDB is now visible in the Security lens. Application log files remain a separate CloudWatch/EFS concern; PostgreSQL remains the corpus/execution-state authority.
+
+There are now 32 declared reference relations, superseding the earlier count. Final production build passed; all 22 tests passed, including a new DynamoDB-role regression and the existing unrelated-box routing and numbered-badge checks. This clarification was validated through source/data/build checks, without another browser acceptance run. No dependency or backend change, live operation or public deployment.

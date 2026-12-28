@@ -103,13 +103,13 @@ export const TECHNOLOGIES: TechnologyRecord[] = [
   {
     name: 'DynamoDB',
     category: 'Data & Transport',
-    role: 'Operational status and governance records in configured composition',
+    role: 'Ingestion job status, telemetry and optional vision policy; ingestion and configured Query audit/security events',
     whyItFits: 'Key-oriented operational access outside the browser.',
     rationaleType: 'design interpretation',
     tradeOff: 'Must distinguish required governance from best-effort status telemetry.',
     alternativesContext: 'Storing console status only in PostgreSQL couples status polling to corpus load.',
     status: 'configured',
-    services: ['ingestion'],
+    services: ['ingestion', 'query'],
   },
   {
     name: 'Amazon Bedrock',

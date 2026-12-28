@@ -13,6 +13,7 @@ const { architectureView, displayedConnections, connectionBadgePoint } = await s
 const { describeFlowStep, componentName } = await source('flow-presentation');
 const { FLOWS } = await source('flows');
 const { SERVICES } = await source('services');
+const { CONNECTIONS } = await source('connections');
 const lenses = ['logical', 'data-flow', 'security', 'deployment'];
 
 test('every lens draws only connections with two visible endpoints', () => {
@@ -65,10 +66,23 @@ test('trace arrows match the displayed participants, including reverse responses
     assert.ok((edge.from === step.from && edge.to === step.to) || (edge.from === step.to && edge.to === step.from), `${flow.id}: step ${step.stepNumber}`);
   }
 });
-test('corpus access remains backend-only and log reads use the UI endpoint', () => {
+test('corpus stays backend-only; log browsing and diagnosis have distinct implemented paths', () => {
   assert.ok(!edges.some(edge => edge.from === 'browser' && ['postgres', 'bedrock', 'sqs-ing', 'sqs-intel'].includes(edge.to)));
-  assert.ok(edges.some(edge => edge.from === 'ui' && edge.to === 'efs' && edge.label.includes('/ui-logs-api/logs')));
-  assert.ok(!edges.some(edge => edge.from === 'query' && edge.to === 'efs'));
+  assert.ok(edges.some(edge => edge.from === 'ui' && edge.to === 'log-reader' && edge.label.includes('/ui-logs-api/logs')));
+  assert.ok(!edges.some(edge => edge.from === 'ui' && edge.to === 'efs'));
+  assert.equal(edges.find(edge => edge.id === 'e-reader-files').to, 'efs');
+  assert.match(edges.find(edge => edge.id === 'e-query-log-files').label, /Role-gated log diagnosis/);
+});
+
+test('DynamoDB includes configured Query governance and ingestion API/status paths, not only consumer logs', () => {
+  const database = nodes.find(node => node.id === 'dynamodb');
+  assert.match(database.description, /job status/);
+  assert.match(database.description, /telemetry/);
+  assert.match(database.description, /Query Runtime.*when.*enabled/);
+  for (const caller of ['query', 'ing-api', 'ing-con']) {
+    assert.ok(edges.some(edge => edge.from === caller && edge.to === 'dynamodb'), caller);
+  }
+  assert.match(edges.find(edge => edge.id === 'e-query-ddb').label, /when enabled/);
 });
 
 test('no connection passes through an unrelated component box', () => {
@@ -195,12 +209,56 @@ test('service sequences separate source authority, local processing, corpus pers
   assert.ok(trace.some(step => step.from === 'Intel relay' && step.to === 'Intelligence SQS'));
 });
 
-test('identity verification and ACL decision binding are not drawn as mandatory external signing services', () => {
+test('identity uses implemented remote validation while ACL scope binding remains internal', () => {
   const query = SERVICES.find(service => service.id === 'query').trace;
-  const verify = query.find(step => step.label.startsWith('Verify bearer claims'));
-  assert.equal(verify.from, verify.to);
+  const verify = query.find(step => step.label.startsWith('Introspect bearer'));
+  assert.equal(verify.to, 'ZITADEL');
   const acl = SERVICES.find(service => service.id === 'access-control').trace;
   assert.ok(!acl.some(step => [step.from, step.to].includes('Scope signer')));
   const bind = acl.find(step => step.label.startsWith('Bind tenant'));
   assert.equal(bind.from, bind.to);
+});
+
+test('every architecture connection has source evidence and an explicit configuration condition', () => {
+  const covered = new Set(CONNECTIONS.flatMap(row => row.edgeIds));
+  assert.deepEqual(edges.filter(edge => !covered.has(edge.id)).map(edge => edge.id), []);
+  for (const row of CONNECTIONS) {
+    assert.ok(row.condition && row.purpose && row.evidence.length);
+    for (const id of row.edgeIds) assert.ok(edges.some(edge => edge.id === id), id);
+    for (const ref of row.evidence) assert.ok(fs.existsSync(new URL(`../../${ref}`, import.meta.url)), ref);
+  }
+  for (const service of SERVICES) assert.ok(CONNECTIONS.some(row => row.service === service.id));
+});
+
+test('evaluation reports, scheduling, identity and queue acknowledgement use real boundaries', () => {
+  const report = FLOWS.find(flow => flow.id === 'F08').steps.find(step => step.title === 'Persist sanitized report');
+  assert.equal(report.to, 'eval-files');
+  assert.equal(report.isInternal, undefined);
+  for (const from of ['query', 'acl', 'agent', 'ing-api', 'ing-con']) assert.ok(edges.some(edge => edge.from === from && edge.to === 'zitadel'), from);
+  const investigation = FLOWS.find(flow => flow.id === 'F05');
+  const commit = investigation.steps.findIndex(step => step.title === 'Persist fenced finding & lifecycle');
+  const ack = investigation.steps.findIndex(step => step.interaction === 'acknowledgement');
+  assert.ok(commit < ack);
+  assert.equal(investigation.steps[ack].to, 'sqs-intel');
+  assert.ok(edges.some(edge => edge.from === 'scheduler' && edge.to === 'sqs-ing'));
+});
+
+test('ACL synchronization is a conditional queue branch with acknowledgement before deletion', () => {
+  const flow = FLOWS.find(flow => flow.id === 'F13');
+  const ack = flow.steps.findIndex(step => step.from === 'acl' && step.to === 'ing-con');
+  const deletion = flow.steps.findIndex(step => step.interaction === 'acknowledgement');
+  assert.ok(ack >= 0 && deletion > ack);
+  assert.equal(flow.steps[deletion].to, 'sqs-ing');
+  assert.match(CONNECTIONS.find(row => row.edgeIds.includes('e-con-acl-sync')).condition, /acl_sync configured/);
+});
+
+test('all static architecture exports contain exactly their current graph connections', () => {
+  const directory = new URL('../public/', import.meta.url);
+  const readIds = name => [...fs.readFileSync(new URL(name, directory), 'utf8').matchAll(/data-edge-id="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(readIds('architecture/07-enterprise-ai-end-to-end.svg'), edges.map(edge => edge.id));
+  for (const service of SERVICES) {
+    const ids = new Set(nodes.filter(node => node.serviceId === service.id).map(node => node.id));
+    if (service.id === 'access-control') ids.add('acl');
+    assert.deepEqual(readIds(service.svgAsset), edges.filter(edge => ids.has(edge.from) || ids.has(edge.to)).map(edge => edge.id), service.id);
+  }
 });

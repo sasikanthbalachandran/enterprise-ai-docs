@@ -2,6 +2,7 @@ import { useModalFocus } from './useModalFocus';
 import { useEffect, useId, useMemo, useState } from 'react';
 import { Download, Expand, Maximize2, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { architectureView, connectionBadgePoint, displayedConnections } from '../data/architecture-view';
+import { assignDistinctEdgeColors, baseEdgeColor, colorMarkerKey } from '../data/arrow-colors';
 import { componentName } from '../data/flow-presentation';
 import { ARCH_EDGES, ARCH_NODES, ARCH_ZONES } from '../data/architecture';
 import type { ArchEdge, ArchNode, ArchitectureLens, NodeKind } from '../data/types';
@@ -66,6 +67,7 @@ export function ArchitectureCanvas({
   const instanceId = useId().replace(/:/g, '');
   const [lens, setLens] = useState<ArchitectureLens>(initialLens);
   const [zoom, setZoom] = useState<number>(1);
+  const [fitMode, setFitMode] = useState<'fit' | 'fill'>('fit');
   const [selectedId, setSelectedId] = useState<string>('query');
   const [inspecting, setInspecting] = useState(false);
   const selectNode = (id: string) => { setSelectedId(id); setInspecting(true); };
@@ -92,6 +94,18 @@ export function ArchitectureCanvas({
   const selectedNode: ArchNode | undefined = visibleNodes.find(node => node.id === visibleSelectedId);
   const connections = visibleEdges.filter(edge => edge.from === visibleSelectedId || edge.to === visibleSelectedId);
   const renderedEdges = displayedConnections(visibleEdges, visibleSelectedId, showAllConnections, isFlowMode, activeEdgeId && (!highlightEdgeIds || highlightEdgeIds.includes(activeEdgeId)) ? activeEdgeId : undefined);
+  const flowContextEdges = useMemo(
+    () => (isFlowMode ? visibleEdges.filter((edge) => (!highlightEdgeIds || highlightEdgeIds.includes(edge.id)) && edge.id !== activeEdgeId) : []),
+    [isFlowMode, visibleEdges, highlightEdgeIds, activeEdgeId]
+  );
+  const edgeColors = useMemo(
+    () => assignDistinctEdgeColors(isFlowMode ? visibleEdges.filter((e) => !highlightEdgeIds || highlightEdgeIds.includes(e.id)) : showAllConnections ? renderedEdges : connections),
+    [isFlowMode, visibleEdges, highlightEdgeIds, showAllConnections, renderedEdges, connections]
+  );
+  const uniqueColors = useMemo(
+    () => Array.from(new Set([...renderedEdges.map((edge) => edgeColors.get(edge.id) || baseEdgeColor(edge)), ...flowContextEdges.map((edge) => edgeColors.get(edge.id) || baseEdgeColor(edge)), '#9ca3af', '#4263d7'])),
+    [renderedEdges, flowContextEdges, edgeColors]
+  );
   const badgePositions = new Map<string, [number, number]>();
   if (!isFlowMode && !showAllConnections) {
     for (const edge of renderedEdges) {
@@ -112,25 +126,49 @@ export function ArchitectureCanvas({
     return edge.id === activeEdgeId;
   };
 
-  const renderSvg = (idPrefix: string, currentZoom: number) => (
+  const renderSvg = (idPrefix: string, currentZoom: number, inModal = false) => {
+    const svgStyle =
+      fitMode === 'fill' && inModal
+        ? {
+            width: currentZoom <= 1 ? '100%' : `${currentZoom * 100}%`,
+            height: currentZoom <= 1 ? 'calc(100vh - 76px)' : `${currentZoom * 100}%`,
+            display: 'block',
+            margin: '0 auto',
+          }
+        : {
+            width: `${currentZoom * 100}%`,
+            maxWidth: currentZoom <= 1 && inModal ? '100%' : undefined,
+            maxHeight: currentZoom <= 1 && inModal ? 'calc(100vh - 76px)' : undefined,
+            minWidth: currentZoom > 1 ? undefined : 0,
+            height: 'auto',
+            display: 'block',
+            margin: inModal ? '0 auto' : undefined,
+          };
+
+    return (
     <svg
-      viewBox="0 0 1200 724"
-      style={{
-        width: `${currentZoom * 100}%`,
-        minWidth: currentZoom > 1 ? undefined : 0,
-        height: 'auto',
-        display: 'block',
-      }}
+      viewBox="0 0 1200 916"
+      preserveAspectRatio="xMidYMid meet"
+      style={svgStyle}
       role="group"
       aria-label="Enterprise AI system architecture map"
     >
       <defs>
-        <marker id={`${idPrefix}-gray`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#9ca3af" />
-        </marker>
-        <marker id={`${idPrefix}-accent`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#4263d7" />
-        </marker>
+        {uniqueColors.map((hex) => (
+          <marker
+            key={hex}
+            id={`${idPrefix}-m-${colorMarkerKey(hex)}`}
+            viewBox="0 0 10 10"
+            refX="8.5"
+            refY="5"
+            markerUnits="userSpaceOnUse"
+            markerWidth="8"
+            markerHeight="8"
+            orient="auto-start-reverse"
+          >
+            <path d="M 1 2 L 9 5 L 1 8 z" fill={hex} />
+          </marker>
+        ))}
       </defs>
 
       {/* Quiet minimal zone frames */}
@@ -159,10 +197,33 @@ export function ArchitectureCanvas({
         </g>
       ))}
 
-      {/* Clean neutral / cobalt edges (no overlapping floating pills!) */}
+      {/* Faint context paths for the rest of the selected flow so the full flow reads as one connected diagram */}
+      {flowContextEdges.map((edge) => {
+        const edgeColor = edgeColors.get(edge.id) || baseEdgeColor(edge);
+        return (
+          <path
+            key={`ctx-${edge.id}`}
+            d={edgePath(edge)}
+            fill="none"
+            stroke={edgeColor}
+            strokeWidth={1.0}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeDasharray="4 4"
+            markerEnd={`url(#${idPrefix}-m-${colorMarkerKey(edgeColor)})`}
+            opacity={0.28}
+          >
+            <title>{`${componentName(edge.from, ARCH_NODES)} → ${componentName(edge.to, ARCH_NODES)}: ${edge.label}`}</title>
+          </path>
+        );
+      })}
+
+      {/* Distinct matching colors for visible arrows so incoming/outgoing paths stay easy to trace */}
       {renderedEdges.map((edge) => {
         const highlighted = isEdgeHighlighted(edge);
-        const opacity = highlighted ? 1 : 0.4;
+        const edgeColor = edgeColors.get(edge.id) || baseEdgeColor(edge);
+        const strokeColor = highlighted || showAllConnections ? edgeColor : '#9ca3af';
+        const opacity = highlighted ? 1 : showAllConnections ? 0.72 : 0.4;
         const badge = badgePositions.get(edge.id);
         const number = connections.findIndex(item => item.id === edge.id) + 1;
         const reverse = isFlowMode && highlighted && activeFromId === edge.to && activeToId === edge.from;
@@ -175,16 +236,18 @@ export function ArchitectureCanvas({
             data-to={reverse ? edge.from : edge.to}
             d={edgePath(edge, reverse)}
             fill="none"
-            stroke={highlighted ? '#4263d7' : '#9ca3af'}
-            strokeWidth={highlighted ? 2.4 : 1.3}
+            stroke={strokeColor}
+            strokeWidth={highlighted ? 1.45 : showAllConnections ? 1.15 : 1.0}
+            strokeLinecap="round"
+            strokeLinejoin="round"
             strokeDasharray={!highlighted && edge.dashed ? '4 4' : undefined}
-            markerEnd={`url(#${idPrefix}-${highlighted ? 'accent' : 'gray'})`}
+            markerEnd={`url(#${idPrefix}-m-${colorMarkerKey(strokeColor)})`}
             opacity={opacity}
             className={isFlowMode && highlighted && animateFlow ? 'edge-active' : undefined}
           >
             <title>{`${componentName(reverse ? edge.to : edge.from, ARCH_NODES)} → ${componentName(reverse ? edge.from : edge.to, ARCH_NODES)}: ${edge.label}`}</title>
           </path>
-          {badge && <g pointerEvents="none" aria-hidden="true"><circle cx={badge[0]} cy={badge[1]} r={8} fill="#fff" stroke="#4263d7"/><text x={badge[0]} y={badge[1] + 3} textAnchor="middle" fontSize={9} fontWeight={700} fill="#304e9a">{number}</text></g>}
+          {badge && <g pointerEvents="none" aria-hidden="true"><circle cx={badge[0]} cy={badge[1]} r={7.5} fill="#fff" stroke={strokeColor} strokeWidth={1.1}/><text x={badge[0]} y={badge[1] + 2.8} textAnchor="middle" fontSize={8.5} fontWeight={700} fill={strokeColor}>{number}</text></g>}
           </g>
         );
       })}
@@ -256,7 +319,8 @@ export function ArchitectureCanvas({
         );
       })}
     </svg>
-  );
+    );
+  };
 
   const renderDetails = () =>
     selectedNode && (
@@ -275,7 +339,8 @@ export function ArchitectureCanvas({
         {!isFlowMode && <div className="connection-list"><h4>Connections in this view</h4>{connections.length ? connections.map((edge, index) => {
           const otherId = edge.from === selectedNode.id ? edge.to : edge.from;
           const other = visibleNodes.find(node => node.id === otherId);
-          return <button key={edge.id} type="button" onClick={() => selectNode(otherId)}><strong><span className="connection-number">{index + 1}</span>{edge.from === selectedNode.id ? selectedNode.label : other?.label} → {edge.from === selectedNode.id ? other?.label : selectedNode.label}</strong><span>{edge.label} · {edge.kind === 'queue' ? 'MESSAGE DIRECTION' : edge.kind.toUpperCase()}</span></button>;
+          const color = edgeColors.get(edge.id) || baseEdgeColor(edge);
+          return <button key={edge.id} type="button" onClick={() => selectNode(otherId)}><strong><span className="connection-number" style={{ borderColor: color, color, background: `${color}14` }}>{index + 1}</span>{edge.from === selectedNode.id ? selectedNode.label : other?.label} → {edge.from === selectedNode.id ? other?.label : selectedNode.label}</strong><span>{edge.label} · {edge.kind === 'queue' ? 'MESSAGE DIRECTION' : edge.kind.toUpperCase()}</span></button>;
         }) : <p>No direct connections in this view. Select another lens or reveal the next layer.</p>}</div>}
         {selectedNode.serviceId && (
           <div style={{ marginTop: 14 }}>
@@ -325,15 +390,23 @@ export function ArchitectureCanvas({
               <button type="button" className="btn btn-secondary btn-sm" aria-label="Zoom in" onClick={() => setZoom((z) => Math.min(1.8, Number((z + 0.1).toFixed(2))))}>
                 <ZoomIn size={13} />
               </button>
-              <button type="button" className="btn btn-secondary btn-sm" onClick={() => setZoom(1)}>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => { setFitMode('fit'); setZoom(1); }}>
                 <Maximize2 size={13} /> Fit
+              </button>
+              <button
+                type="button"
+                className={`btn btn-sm ${fitMode === 'fill' ? 'btn-primary' : 'btn-secondary'}`}
+                aria-pressed={fitMode === 'fill'}
+                onClick={() => { setFitMode('fill'); setZoom(1); setExpanded(true); }}
+              >
+                Fill window
               </button>
               <button type="button" className="btn btn-secondary btn-sm" onClick={() => setExpanded(true)}>
                 <Expand size={13} /> Expand
               </button>
               {!compact && (
                 <a className="btn btn-secondary btn-sm" href={`${baseUrl}architecture/07-enterprise-ai-end-to-end.svg`} download="07-enterprise-ai-end-to-end.svg">
-                  <Download size={13} /> Historical SVG
+                  <Download size={13} /> Connection SVG
                 </a>
               )}
             </div>
@@ -342,21 +415,24 @@ export function ArchitectureCanvas({
           {!isFlowMode && <div className="arch-view-note">{lens === 'data-flow' ? 'Logical data dependencies: Browser User → UI Workspace. Cloud routing is collapsed; see Deployment for the recorded CloudFront → ALB → nginx path.' : lens === 'deployment' ? 'Recorded cloud topology, not current health. Local development uses the UI dev proxy. Containers share task networking and IAM.' : 'This is a dependency map. API and database arrows point from caller to target; queue arrows show message delivery. Crossings are not junctions. Use Flow Explorer for execution order.'}</div>}
           {isFlowMode && <div className="arch-view-note">Select a component for its details. Use the step list or sequence arrows to change the replay step.</div>}
           {!isFlowMode && <div className="connection-focus"><span>Connections for <strong>{selectedNode?.label}</strong></span><label><input type="checkbox" checked={showAllConnections} onChange={event => setShowAllConnections(event.target.checked)}/> Show all connections</label></div>}
-          {isFlowMode && <div className="connection-focus"><strong>{activeFromId === activeToId ? `Within ${ARCH_NODES.find(node => node.id === activeFromId)?.label}` : `${ARCH_NODES.find(node => node.id === activeFromId)?.label} → ${ARCH_NODES.find(node => node.id === activeToId)?.label}`}</strong><span>{activeFromId === activeToId ? 'Internal processing; no network arrow.' : 'Only the current step arrow is drawn.'}</span></div>}
+          {isFlowMode && <div className="connection-focus"><strong>{activeFromId === activeToId ? `Within ${ARCH_NODES.find(node => node.id === activeFromId)?.label}` : `${ARCH_NODES.find(node => node.id === activeFromId)?.label} → ${ARCH_NODES.find(node => node.id === activeToId)?.label}`}</strong><span>{activeFromId === activeToId ? 'Internal processing; no network arrow.' : 'Active step solid · other flow paths dashed.'}</span></div>}
           <div className="arch-viewport" role="region" aria-label="Architecture diagram">
             {renderSvg(`${instanceId}-map`, zoom)}
           </div>
 
           <div className="arch-legend">
-            <span className="legend-item"><span className="legend-line" style={{ background: '#4263d7' }} />Active / selected path</span>
-            <span className="legend-item"><span className="legend-line" style={{ background: '#9ca3af' }} />Connected dependency</span>
-            <span className="legend-item">Numbers match the connection list. Other components remain selectable.</span>
+            <span className="legend-item"><span className="legend-line" style={{ background: '#2563EB' }} />API / HTTP</span>
+            <span className="legend-item"><span className="legend-line" style={{ background: '#7C3AED' }} />ACL / Auth</span>
+            <span className="legend-item"><span className="legend-line" style={{ background: '#EA580C' }} />Queue</span>
+            <span className="legend-item"><span className="legend-line" style={{ background: '#0284C7' }} />SQL / Store</span>
+            <span className="legend-item"><span className="legend-line" style={{ background: '#4F46E5' }} />Model</span>
+            <span className="legend-item">Multiple arrows use distinct colors matching the numbered connection list.</span>
           </div>
           {!showDrawer && inspecting && !expanded && selectedNode && <section className="component-inspector" aria-label="Selected component details" aria-live="polite"><div className="component-inspector-header"><strong>Component details</strong><button type="button" className="btn btn-secondary btn-sm" aria-label="Close component details" onClick={() => setInspecting(false)}><X size={14}/></button></div>{renderDetails()}</section>}
         </div>
 
         {showDrawer && selectedNode && (
-          <aside className="drawer-panel" aria-live="polite">
+          <aside className="drawer-panel" aria-label="Selected component and connections" tabIndex={0} aria-live="polite">
             {renderDetails()}
           </aside>
         )}
@@ -367,7 +443,7 @@ export function ArchitectureCanvas({
           <div className="diagram-modal-panel" onClick={(e) => e.stopPropagation()}>
             <div className="diagram-modal-header">
               <strong style={{ fontSize: 15 }}>System Architecture</strong>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                 {showLensSwitch && !isFlowMode && LENS_OPTIONS.map((opt) => (
                   <button
                     key={opt.id}
@@ -379,14 +455,49 @@ export function ArchitectureCanvas({
                     {opt.label}
                   </button>
                 ))}
+                <button type="button" className="btn btn-secondary btn-sm" aria-label="Zoom out" onClick={() => setZoom((z) => Math.max(0.6, Number((z - 0.15).toFixed(2))))}>
+                  <ZoomOut size={13} />
+                </button>
+                <span style={{ fontSize: 12, fontWeight: 600, minWidth: 40, textAlign: 'center', color: '#475569' }}>
+                  {Math.round(zoom * 100)}%
+                </span>
+                <button type="button" className="btn btn-secondary btn-sm" aria-label="Zoom in" onClick={() => setZoom((z) => Math.min(2.2, Number((z + 0.15).toFixed(2))))}>
+                  <ZoomIn size={13} />
+                </button>
+                <button
+                  type="button"
+                  className={`btn btn-sm ${fitMode === 'fit' ? 'btn-primary' : 'btn-secondary'}`}
+                  aria-pressed={fitMode === 'fit'}
+                  onClick={() => { setFitMode('fit'); setZoom(1); }}
+                >
+                  Fit
+                </button>
+                <button
+                  type="button"
+                  className={`btn btn-sm ${fitMode === 'fill' ? 'btn-primary' : 'btn-secondary'}`}
+                  aria-pressed={fitMode === 'fill'}
+                  onClick={() => { setFitMode('fill'); setZoom(1); }}
+                >
+                  Fill window
+                </button>
                 <button type="button" className="btn btn-secondary btn-sm" onClick={() => setExpanded(false)}>
                   <X size={14} /> Close
                 </button>
               </div>
             </div>
-            <div className="diagram-modal-body">
-              <div className="diagram-modal-canvas">{renderSvg(`${instanceId}-modal`, zoom)}</div>
-              <aside className="diagram-modal-side" aria-live="polite">{renderDetails()}</aside>
+            <div
+              className="diagram-modal-body"
+              style={fitMode === 'fill' ? { gridTemplateColumns: '1fr' } : undefined}
+            >
+              <div
+                className="diagram-modal-canvas"
+                style={fitMode === 'fill' ? { padding: '8px 12px', display: 'flex', alignItems: 'center', justifyContent: 'center' } : undefined}
+              >
+                {renderSvg(`${instanceId}-modal`, zoom, true)}
+              </div>
+              {fitMode !== 'fill' && (
+                <aside className="diagram-modal-side" aria-live="polite">{renderDetails()}</aside>
+              )}
             </div>
           </div>
         </div>

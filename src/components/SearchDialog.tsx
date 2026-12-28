@@ -17,7 +17,6 @@ interface SearchItem {
 const STATIC_PAGES: SearchItem[] = [
   { title: 'Business Value & Operational Outcomes', subtitle: 'Operational efficiency, issue identification, resolution support, answer validity, MTTR and pilot measures', kind: 'Page', route: '/value' },
   { title: 'Project Story & Home', subtitle: 'Problem, capabilities, architecture preview, and limitations', kind: 'Page', route: '/' },
-  { title: 'Overview', subtitle: 'Users, source systems, scope, and core design principles', kind: 'Page', route: '/overview' },
   { title: 'System Architecture', subtitle: 'Interactive diagram, logical layers, trust boundaries, lenses', kind: 'Page', route: '/architecture' },
   { title: 'Services Index', subtitle: 'All six logical services and ownership map', kind: 'Page', route: '/services' },
   { title: 'Flow Explorer', subtitle: 'Interactive step-by-step replay of F01 through F10', kind: 'Page', route: '/flows' },
@@ -25,7 +24,6 @@ const STATIC_PAGES: SearchItem[] = [
   { title: 'Security & Trust Model', subtitle: 'Identity, tenant isolation, field ACL, egress, secrets', kind: 'Page', route: '/security' },
   { title: 'Observability & Reliability', subtitle: 'Correlation, logs, readiness, troubleshooting matrix', kind: 'Page', route: '/observability' },
   { title: 'Deployment', subtitle: 'Local Windows venvs vs recorded shared-task Fargate', kind: 'Page', route: '/deployment' },
-  { title: 'Guided Demo', subtitle: '5-minute and 12-minute walkthroughs with synthetic scenarios', kind: 'Page', route: '/demo' },
   { title: 'Validation & Evidence', subtitle: 'Scoped historical checks, status vocabulary, open gates', kind: 'Page', route: '/validation' },
   { title: 'Roadmap', subtitle: 'Implemented, gated, and proposed improvements', kind: 'Page', route: '/roadmap' },
   { title: 'Glossary', subtitle: 'ACL, RAG, outbox, lease, fence, scope, readiness', kind: 'Page', route: '/glossary' },

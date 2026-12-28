@@ -108,14 +108,14 @@ export const FLOWS: FlowRecord[] = [
       {
         "stepNumber": 7,
         "from": "query",
-        "to": "query",
-        "title": "Verify token claims",
-        "action": "Verify bearer signature and claims using trusted issuer metadata/keys, then resolve current caller context; key discovery may use cached metadata.",
-        "payload": "JWT signature & claims verification.",
-        "authBoundary": "ZITADEL roles do not grant native source ACL access.",
+        "to": "zitadel",
+        "title": "Introspect and refresh caller context",
+        "action": "Query introspects the bearer with ZITADEL, fetches current roles and userinfo, intersects current grants with token roles and enforces subject/tenant constraints. Identity outages fail closed.",
+        "payload": "Remote introspection, current grants and userinfo.",
+        "authBoundary": "Fresh remote identity validation; backend credentials remain private.",
         "stateChange": "Trusted caller context bound for request scope.",
         "observableOutcome": "Identity accepted or 401/403 returned.",
-        "isInternal": true
+        "edgeId": "e-query-zitadel"
       },
       {
         "stepNumber": 8,
@@ -157,7 +157,8 @@ export const FLOWS: FlowRecord[] = [
       "ing-con",
       "sources",
       "postgres",
-      "dynamodb"
+      "dynamodb",
+      "zitadel"
     ],
     "edgeIds": [
       "e-ui-ing",
@@ -165,7 +166,8 @@ export const FLOWS: FlowRecord[] = [
       "e-sqs-con",
       "e-con-sources",
       "e-con-pg",
-      "e-con-ddb"
+      "e-con-ddb",
+      "e-con-zitadel"
     ],
     "steps": [
       {
@@ -207,6 +209,18 @@ export const FLOWS: FlowRecord[] = [
       {
         "stepNumber": 4,
         "from": "ing-con",
+        "to": "zitadel",
+        "title": "Obtain worker identity",
+        "action": "Obtain and validate consumer identity through configured client credentials and introspection.",
+        "payload": "Minimal scoped request or result. Credentials remain private.",
+        "authBoundary": "Existing tenant, role and field authorization applies.",
+        "stateChange": "No source business-record write.",
+        "observableOutcome": "Success or explicit bounded failure.",
+        "edgeId": "e-con-zitadel"
+      },
+      {
+        "stepNumber": 5,
+        "from": "ing-con",
         "to": "postgres",
         "title": "Claim fenced leases",
         "action": "Claim source and job leases before reading or committing.",
@@ -218,7 +232,7 @@ export const FLOWS: FlowRecord[] = [
         "edgeId": "e-con-pg"
       },
       {
-        "stepNumber": 5,
+        "stepNumber": 6,
         "from": "ing-con",
         "to": "sources",
         "title": "Read current source record",
@@ -230,7 +244,7 @@ export const FLOWS: FlowRecord[] = [
         "edgeId": "e-con-sources"
       },
       {
-        "stepNumber": 6,
+        "stepNumber": 7,
         "from": "ing-con",
         "to": "ing-con",
         "title": "Normalize, chunk & embed",
@@ -242,7 +256,7 @@ export const FLOWS: FlowRecord[] = [
         "isInternal": true
       },
       {
-        "stepNumber": 7,
+        "stepNumber": 8,
         "from": "ing-con",
         "to": "postgres",
         "title": "Atomic corpus + outbox commit",
@@ -254,7 +268,7 @@ export const FLOWS: FlowRecord[] = [
         "edgeId": "e-con-pg"
       },
       {
-        "stepNumber": 8,
+        "stepNumber": 9,
         "from": "ing-con",
         "to": "dynamodb",
         "title": "Update status projection",
@@ -266,7 +280,7 @@ export const FLOWS: FlowRecord[] = [
         "edgeId": "e-con-ddb"
       },
       {
-        "stepNumber": 9,
+        "stepNumber": 10,
         "from": "ing-con",
         "to": "sqs-ing",
         "title": "Acknowledge the ingestion message",
@@ -305,13 +319,18 @@ export const FLOWS: FlowRecord[] = [
       "query",
       "acl",
       "postgres",
-      "bedrock"
+      "bedrock",
+      "zitadel",
+      "dynamodb"
     ],
     "edgeIds": [
       "e-ui-query",
       "e-query-acl",
       "e-query-pg",
-      "e-query-bedrock"
+      "e-query-bedrock",
+      "e-query-zitadel",
+      "e-query-state",
+      "e-query-ddb"
     ],
     "steps": [
       {
@@ -329,6 +348,18 @@ export const FLOWS: FlowRecord[] = [
       {
         "stepNumber": 2,
         "from": "query",
+        "to": "zitadel",
+        "title": "Refresh trusted caller identity",
+        "action": "Introspect bearer and obtain current roles/profile before protected work.",
+        "payload": "Minimal scoped request or result. Credentials remain private.",
+        "authBoundary": "Existing tenant, role and field authorization applies.",
+        "stateChange": "No source business-record write.",
+        "observableOutcome": "Success or explicit bounded failure.",
+        "edgeId": "e-query-zitadel"
+      },
+      {
+        "stepNumber": 3,
+        "from": "query",
         "to": "acl",
         "title": "Establish field scope",
         "action": "Query requests batch decisions for required fields and source versions.",
@@ -339,7 +370,7 @@ export const FLOWS: FlowRecord[] = [
         "edgeId": "e-query-acl"
       },
       {
-        "stepNumber": 3,
+        "stepNumber": 4,
         "from": "query",
         "to": "postgres",
         "title": "Read-only retrieval",
@@ -351,7 +382,7 @@ export const FLOWS: FlowRecord[] = [
         "edgeId": "e-query-pg"
       },
       {
-        "stepNumber": 4,
+        "stepNumber": 5,
         "from": "query",
         "to": "query",
         "title": "Project & inspect evidence",
@@ -363,7 +394,7 @@ export const FLOWS: FlowRecord[] = [
         "isInternal": true
       },
       {
-        "stepNumber": 5,
+        "stepNumber": 6,
         "from": "query",
         "to": "bedrock",
         "title": "Shared gateway egress",
@@ -375,7 +406,7 @@ export const FLOWS: FlowRecord[] = [
         "edgeId": "e-query-bedrock"
       },
       {
-        "stepNumber": 6,
+        "stepNumber": 7,
         "from": "query",
         "to": "query",
         "title": "Validate & review draft",
@@ -387,7 +418,7 @@ export const FLOWS: FlowRecord[] = [
         "isInternal": true
       },
       {
-        "stepNumber": 7,
+        "stepNumber": 8,
         "from": "query",
         "to": "acl",
         "title": "Fresh final-release fence",
@@ -399,7 +430,31 @@ export const FLOWS: FlowRecord[] = [
         "edgeId": "e-query-acl"
       },
       {
-        "stepNumber": 8,
+        "stepNumber": 9,
+        "from": "query",
+        "to": "postgres",
+        "title": "Save active conversation turn when enabled",
+        "action": "Conditionally persist owner/version-bound state, then repeat release authorization and roll back on failure. Corpus remains read-only.",
+        "payload": "Minimal scoped request or result. Credentials remain private.",
+        "authBoundary": "Existing tenant, role and field authorization applies.",
+        "stateChange": "Conditional conversation-state write.",
+        "observableOutcome": "Success or explicit bounded failure.",
+        "edgeId": "e-query-state"
+      },
+      {
+        "stepNumber": 10,
+        "from": "query",
+        "to": "dynamodb",
+        "title": "Publish configured audit and security events",
+        "action": "When audit is enabled, publish required sanitized lifecycle events. This step groups events emitted at multiple request stages.",
+        "payload": "Minimal scoped request or result. Credentials remain private.",
+        "authBoundary": "Existing tenant, role and field authorization applies.",
+        "stateChange": "Conditional operational event write.",
+        "observableOutcome": "Success or explicit bounded failure.",
+        "edgeId": "e-query-ddb"
+      },
+      {
+        "stepNumber": 11,
         "from": "query",
         "to": "ui",
         "title": "Return answer + citations",
@@ -436,13 +491,15 @@ export const FLOWS: FlowRecord[] = [
       "agent",
       "acl",
       "postgres",
-      "sources"
+      "sources",
+      "zitadel"
     ],
     "edgeIds": [
       "e-query-acl",
       "e-agent-acl",
       "e-acl-sources",
-      "e-acl-pg"
+      "e-acl-pg",
+      "e-acl-zitadel"
     ],
     "steps": [
       {
@@ -460,6 +517,18 @@ export const FLOWS: FlowRecord[] = [
       {
         "stepNumber": 2,
         "from": "acl",
+        "to": "zitadel",
+        "title": "Authenticate ACL caller",
+        "action": "Validate incoming workload/delegation through the configured identity transport.",
+        "payload": "Minimal scoped request or result. Credentials remain private.",
+        "authBoundary": "Existing tenant, role and field authorization applies.",
+        "stateChange": "No source business-record write.",
+        "observableOutcome": "Success or explicit bounded failure.",
+        "edgeId": "e-acl-zitadel"
+      },
+      {
+        "stepNumber": 3,
+        "from": "acl",
         "to": "postgres",
         "title": "Check policy snapshot",
         "action": "Read resource/security revision and limited-validity cache in eai_acl.",
@@ -471,7 +540,7 @@ export const FLOWS: FlowRecord[] = [
         "edgeId": "e-acl-pg"
       },
       {
-        "stepNumber": 3,
+        "stepNumber": 4,
         "from": "acl",
         "to": "sources",
         "title": "Targeted native fallback",
@@ -483,7 +552,7 @@ export const FLOWS: FlowRecord[] = [
         "edgeId": "e-acl-sources"
       },
       {
-        "stepNumber": 4,
+        "stepNumber": 5,
         "from": "acl",
         "to": "query",
         "title": "Return scoped decisions & fields",
@@ -495,7 +564,7 @@ export const FLOWS: FlowRecord[] = [
         "edgeId": "e-query-acl"
       },
       {
-        "stepNumber": 5,
+        "stepNumber": 6,
         "from": "agent",
         "to": "acl",
         "title": "Recheck on revocation / drift",
@@ -535,7 +604,8 @@ export const FLOWS: FlowRecord[] = [
       "agent",
       "acl",
       "bedrock",
-      "ui"
+      "ui",
+      "zitadel"
     ],
     "edgeIds": [
       "e-con-pg",
@@ -545,7 +615,8 @@ export const FLOWS: FlowRecord[] = [
       "e-agent-acl",
       "e-agent-bedrock",
       "e-ui-agent",
-      "e-agent-pg"
+      "e-agent-pg",
+      "e-agent-zitadel"
     ],
     "steps": [
       {
@@ -599,6 +670,18 @@ export const FLOWS: FlowRecord[] = [
       {
         "stepNumber": 5,
         "from": "agent",
+        "to": "zitadel",
+        "title": "Acquire ACL workload credential",
+        "action": "Obtain the configured workload token before ACL checks. Human feed readers are independently introspected.",
+        "payload": "Minimal scoped request or result. Credentials remain private.",
+        "authBoundary": "Existing tenant, role and field authorization applies.",
+        "stateChange": "No source business-record write.",
+        "observableOutcome": "Success or explicit bounded failure.",
+        "edgeId": "e-agent-zitadel"
+      },
+      {
+        "stepNumber": 6,
+        "from": "agent",
         "to": "postgres",
         "title": "Deduplicate and claim the issue lease",
         "action": "Check the saved investigation key and claim the tenant and issue lease in the PostgreSQL lifecycle ledger.",
@@ -609,7 +692,7 @@ export const FLOWS: FlowRecord[] = [
         "edgeId": "e-agent-pg"
       },
       {
-        "stepNumber": 6,
+        "stepNumber": 7,
         "from": "agent",
         "to": "acl",
         "title": "Verify workload field ACL",
@@ -621,7 +704,7 @@ export const FLOWS: FlowRecord[] = [
         "edgeId": "e-agent-acl"
       },
       {
-        "stepNumber": 7,
+        "stepNumber": 8,
         "from": "agent",
         "to": "postgres",
         "title": "Read the permitted investigation evidence",
@@ -633,7 +716,7 @@ export const FLOWS: FlowRecord[] = [
         "edgeId": "e-agent-pg"
       },
       {
-        "stepNumber": 8,
+        "stepNumber": 9,
         "from": "agent",
         "to": "bedrock",
         "title": "Whole-wire admission & analysis",
@@ -645,7 +728,7 @@ export const FLOWS: FlowRecord[] = [
         "edgeId": "e-agent-bedrock"
       },
       {
-        "stepNumber": 9,
+        "stepNumber": 10,
         "from": "agent",
         "to": "acl",
         "title": "Fresh cited-ref release check",
@@ -657,7 +740,7 @@ export const FLOWS: FlowRecord[] = [
         "edgeId": "e-agent-acl"
       },
       {
-        "stepNumber": 10,
+        "stepNumber": 11,
         "from": "agent",
         "to": "postgres",
         "title": "Persist fenced finding & lifecycle",
@@ -669,7 +752,20 @@ export const FLOWS: FlowRecord[] = [
         "edgeId": "e-agent-pg"
       },
       {
-        "stepNumber": 11,
+        "stepNumber": 12,
+        "from": "agent",
+        "to": "sqs-intel",
+        "title": "Acknowledge handled intelligence delivery",
+        "action": "After durable processing returns, delete the delivery by receipt handle. Failures remain for retry.",
+        "payload": "Minimal scoped request or result. Credentials remain private.",
+        "authBoundary": "Existing tenant, role and field authorization applies.",
+        "stateChange": "Handled delivery removed.",
+        "observableOutcome": "Success or explicit bounded failure.",
+        "edgeId": "e-sqsintel-agent",
+        "interaction": "acknowledgement"
+      },
+      {
+        "stepNumber": 13,
         "from": "ui",
         "to": "agent",
         "title": "Human feed polling",
@@ -681,7 +777,7 @@ export const FLOWS: FlowRecord[] = [
         "edgeId": "e-ui-agent"
       },
       {
-        "stepNumber": 12,
+        "stepNumber": 14,
         "from": "agent",
         "to": "postgres",
         "title": "Read current saved feed candidates",
@@ -693,7 +789,7 @@ export const FLOWS: FlowRecord[] = [
         "edgeId": "e-agent-pg"
       },
       {
-        "stepNumber": 13,
+        "stepNumber": 15,
         "from": "agent",
         "to": "acl",
         "title": "Authorize the human reader",
@@ -705,7 +801,7 @@ export const FLOWS: FlowRecord[] = [
         "edgeId": "e-agent-acl"
       },
       {
-        "stepNumber": 14,
+        "stepNumber": 16,
         "from": "agent",
         "to": "ui",
         "title": "Return the authorized feed page",
@@ -964,11 +1060,13 @@ export const FLOWS: FlowRecord[] = [
     "nodeIds": [
       "ui",
       "eval",
-      "query"
+      "query",
+      "eval-files"
     ],
     "edgeIds": [
       "e-ui-eval",
-      "e-eval-query"
+      "e-eval-query",
+      "e-eval-files"
     ],
     "steps": [
       {
@@ -1010,14 +1108,14 @@ export const FLOWS: FlowRecord[] = [
       {
         "stepNumber": 4,
         "from": "eval",
-        "to": "eval",
+        "to": "eval-files",
         "title": "Persist sanitized report",
-        "action": "Write atomic JSON report, run index, and trend summary per tenant.",
+        "action": "Write atomic sanitized JSON, run lookup and idempotency indexes through the configured tenant FileReportStore directory. Mounting and durability depend on deployment.",
         "payload": "No raw answers, private errors, or bearer tokens.",
         "authBoundary": "Tenant-scoped FileReportStore.",
         "stateChange": "Report persisted.",
         "observableOutcome": "Completed / failed / replayed status returned.",
-        "isInternal": true
+        "edgeId": "e-eval-files"
       }
     ],
     "failureBranches": [
@@ -1047,12 +1145,7 @@ export const FLOWS: FlowRecord[] = [
       "sqs-intel",
       "efs"
     ],
-    "edgeIds": [
-      "e-ui-query",
-      "e-ui-agent",
-      "e-ui-logs",
-      "e-rel-sqsintel"
-    ],
+    "edgeIds": [],
     "steps": [
       {
         "stepNumber": 1,
@@ -1063,8 +1156,7 @@ export const FLOWS: FlowRecord[] = [
         "payload": "request_id=demo-request-001.",
         "authBoundary": "Public docs are not an operator console.",
         "stateChange": "None.",
-        "observableOutcome": "Correlation handle ready.",
-        "edgeId": "e-ui-query"
+        "observableOutcome": "Correlation handle ready."
       },
       {
         "stepNumber": 2,
@@ -1075,8 +1167,7 @@ export const FLOWS: FlowRecord[] = [
         "payload": "Read-only log-reader mount.",
         "authBoundary": "Operational log access uses the UI log endpoint and deployment-specific controls, not the Query answer API.",
         "stateChange": "None.",
-        "observableOutcome": "Failing service/worker boundary located.",
-        "edgeId": "e-ui-logs"
+        "observableOutcome": "Failing service/worker boundary located."
       },
       {
         "stepNumber": 3,
@@ -1087,8 +1178,7 @@ export const FLOWS: FlowRecord[] = [
         "payload": "Operational counts only.",
         "authBoundary": "No automatic DLQ purge or source write.",
         "stateChange": "None.",
-        "observableOutcome": "Root boundary isolated (not guessed).",
-        "edgeId": "e-rel-sqsintel"
+        "observableOutcome": "Root boundary isolated (not guessed)."
       }
     ],
     "failureBranches": [
@@ -1112,9 +1202,7 @@ export const FLOWS: FlowRecord[] = [
       "edge",
       "ui"
     ],
-    "edgeIds": [
-      "e-edge-ui"
-    ],
+    "edgeIds": [],
     "steps": [
       {
         "stepNumber": 1,
@@ -1157,6 +1245,325 @@ export const FLOWS: FlowRecord[] = [
       "A successful image build does not imply functional acceptance or healthy source/ACL/provider access."
     ],
     "kind": "procedure"
+  },
+  {
+    "id": "F11",
+    "kind": "runtime",
+    "title": "F11: Scheduled Ingestion",
+    "shortTitle": "Scheduled Ingestion",
+    "summary": "A separate scheduler is an alternative producer for the same ingestion FIFO.",
+    "trigger": "A separate scheduler is an alternative producer for the same ingestion FIFO.",
+    "outcome": "Bounded result with explicit failure behavior.",
+    "status": "configured",
+    "environment": "Source-reviewed configuration; not a live connectivity assertion",
+    "evidenceRefs": [
+      "Implementation connection reference"
+    ],
+    "nodeIds": [
+      "scheduler",
+      "sqs-ing",
+      "ing-con"
+    ],
+    "edgeIds": [
+      "e-scheduler-sqs",
+      "e-sqs-con"
+    ],
+    "steps": [
+      {
+        "stepNumber": 1,
+        "from": "scheduler",
+        "to": "scheduler",
+        "title": "Select due source",
+        "action": "Build a deterministic tenant/source/time-window event identity and minimal incremental envelope.",
+        "payload": "Minimal scoped request or result. Credentials remain private.",
+        "authBoundary": "Existing tenant, role and field authorization applies.",
+        "stateChange": "No source business-record write.",
+        "observableOutcome": "Success or explicit bounded failure.",
+        "isInternal": true
+      },
+      {
+        "stepNumber": 2,
+        "from": "scheduler",
+        "to": "sqs-ing",
+        "title": "Publish scheduled trigger",
+        "action": "Send to the durable FIFO. Retry publication without bypassing the queue.",
+        "payload": "Minimal scoped request or result. Credentials remain private.",
+        "authBoundary": "Existing tenant, role and field authorization applies.",
+        "stateChange": "No source business-record write.",
+        "observableOutcome": "Success or explicit bounded failure.",
+        "edgeId": "e-scheduler-sqs"
+      },
+      {
+        "stepNumber": 3,
+        "from": "sqs-ing",
+        "to": "ing-con",
+        "title": "Deliver to consumer",
+        "action": "Continue through F02 identity, durable execution, status projection and acknowledgement.",
+        "payload": "Minimal scoped request or result. Credentials remain private.",
+        "authBoundary": "Existing tenant, role and field authorization applies.",
+        "stateChange": "No source business-record write.",
+        "observableOutcome": "Success or explicit bounded failure.",
+        "edgeId": "e-sqs-con"
+      }
+    ],
+    "failureBranches": [
+      "Use one scheduling authority; external EventBridge/Lambda is an alternative.",
+      "The scheduler does not execute connectors or write corpus jobs."
+    ]
+  },
+  {
+    "id": "F12",
+    "kind": "runtime",
+    "title": "F12: Operations Logs",
+    "shortTitle": "Operations Logs",
+    "summary": "Cloud log browsing uses the private reader; optional diagnosis is a separate Query action.",
+    "trigger": "Cloud log browsing uses the private reader; optional diagnosis is a separate Query action.",
+    "outcome": "Bounded result with explicit failure behavior.",
+    "status": "configured",
+    "environment": "Source-reviewed configuration; not a live connectivity assertion",
+    "evidenceRefs": [
+      "Implementation connection reference"
+    ],
+    "nodeIds": [
+      "ui",
+      "query",
+      "zitadel",
+      "log-reader",
+      "efs",
+      "bedrock"
+    ],
+    "edgeIds": [
+      "e-ui-query",
+      "e-query-zitadel",
+      "e-ui-logs",
+      "e-reader-files",
+      "e-query-log-files",
+      "e-query-bedrock"
+    ],
+    "steps": [
+      {
+        "stepNumber": 1,
+        "from": "ui",
+        "to": "query",
+        "title": "Authorize cloud operations access",
+        "action": "Gateway auth_request invokes Query /internal/ops-authorize before forwarding the log read.",
+        "payload": "Minimal scoped request or result. Credentials remain private.",
+        "authBoundary": "Existing tenant, role and field authorization applies.",
+        "stateChange": "No source business-record write.",
+        "observableOutcome": "Success or explicit bounded failure.",
+        "edgeId": "e-ui-query"
+      },
+      {
+        "stepNumber": 2,
+        "from": "query",
+        "to": "zitadel",
+        "title": "Validate operations caller",
+        "action": "Validate current identity and the required operations role; deny unauthorized access.",
+        "payload": "Minimal scoped request or result. Credentials remain private.",
+        "authBoundary": "Existing tenant, role and field authorization applies.",
+        "stateChange": "No source business-record write.",
+        "observableOutcome": "Success or explicit bounded failure.",
+        "edgeId": "e-query-zitadel"
+      },
+      {
+        "stepNumber": 3,
+        "from": "ui",
+        "to": "log-reader",
+        "title": "Forward allowlisted log read",
+        "action": "After authorization, gateway forwards /ui-logs-api/logs or /insights and strips Authorization and Cookie. Local Vite uses its own logging adapter.",
+        "payload": "Minimal scoped request or result. Credentials remain private.",
+        "authBoundary": "Existing tenant, role and field authorization applies.",
+        "stateChange": "No source business-record write.",
+        "observableOutcome": "Success or explicit bounded failure.",
+        "edgeId": "e-ui-logs"
+      },
+      {
+        "stepNumber": 4,
+        "from": "log-reader",
+        "to": "efs",
+        "title": "Read scoped log files",
+        "action": "Read the configured shared log directory through the read-only mount and return bounded results.",
+        "payload": "Minimal scoped request or result. Credentials remain private.",
+        "authBoundary": "Existing tenant, role and field authorization applies.",
+        "stateChange": "No source business-record write.",
+        "observableOutcome": "Success or explicit bounded failure.",
+        "edgeId": "e-reader-files"
+      },
+      {
+        "stepNumber": 5,
+        "from": "ui",
+        "to": "query",
+        "title": "Optionally request diagnosis",
+        "action": "Separate POST /v1/log-intelligence/diagnose repeats Query identity and role checks.",
+        "payload": "Minimal scoped request or result. Credentials remain private.",
+        "authBoundary": "Existing tenant, role and field authorization applies.",
+        "stateChange": "No source business-record write.",
+        "observableOutcome": "Success or explicit bounded failure.",
+        "edgeId": "e-ui-query"
+      },
+      {
+        "stepNumber": 6,
+        "from": "query",
+        "to": "efs",
+        "title": "Collect correlated diagnosis evidence",
+        "action": "Query directly reads its configured log files, bounds correlated evidence and computes deterministic metrics; it does not call the reader HTTP API.",
+        "payload": "Minimal scoped request or result. Credentials remain private.",
+        "authBoundary": "Existing tenant, role and field authorization applies.",
+        "stateChange": "No source business-record write.",
+        "observableOutcome": "Success or explicit bounded failure.",
+        "edgeId": "e-query-log-files"
+      },
+      {
+        "stepNumber": 7,
+        "from": "query",
+        "to": "bedrock",
+        "title": "Optionally analyze admitted log evidence",
+        "action": "Use the bounded shared gateway when diagnosis invokes generation.",
+        "payload": "Minimal scoped request or result. Credentials remain private.",
+        "authBoundary": "Existing tenant, role and field authorization applies.",
+        "stateChange": "No source business-record write.",
+        "observableOutcome": "Success or explicit bounded failure.",
+        "edgeId": "e-query-bedrock"
+      },
+      {
+        "stepNumber": 8,
+        "from": "query",
+        "to": "ui",
+        "title": "Return scoped diagnosis",
+        "action": "Return diagnosis with coverage and partial-failure information.",
+        "payload": "Minimal scoped request or result. Credentials remain private.",
+        "authBoundary": "Existing tenant, role and field authorization applies.",
+        "stateChange": "No source business-record write.",
+        "observableOutcome": "Success or explicit bounded failure.",
+        "edgeId": "e-ui-query"
+      }
+    ],
+    "failureBranches": [
+      "Reader remains private behind the authenticated gateway.",
+      "A local directory does not prove cloud mount availability.",
+      "Diagnosis and log browsing have separate authorization checks."
+    ]
+  },
+  {
+    "id": "F13",
+    "kind": "runtime",
+    "title": "F13: Queued ACL synchronization",
+    "shortTitle": "ACL Synchronization",
+    "summary": "Conditional ACL-delta branch of the ingestion consumer; separate from content indexing.",
+    "trigger": "FIFO delivers message_type=acl_delta with acl_sync configured.",
+    "outcome": "ACL durably acknowledges handling before consumer deletes delivery.",
+    "status": "configured",
+    "environment": "Configured capability; does not prove an active event producer",
+    "evidenceRefs": [
+      "src/eai_ingestion_worker/acl_sync.py",
+      "src/eai_ingestion_worker/queueing.py"
+    ],
+    "nodeIds": [
+      "sqs-ing",
+      "ing-con",
+      "zitadel",
+      "acl",
+      "postgres"
+    ],
+    "edgeIds": [
+      "e-sqs-con",
+      "e-con-zitadel",
+      "e-con-acl-sync",
+      "e-acl-zitadel",
+      "e-acl-pg"
+    ],
+    "steps": [
+      {
+        "stepNumber": 1,
+        "from": "sqs-ing",
+        "to": "ing-con",
+        "title": "Dispatch ACL delta branch",
+        "action": "Recognize the ACL envelope and maintain delivery visibility; do not run content indexing.",
+        "payload": "Tenant/source-bound minimal ACL delta; no source record body.",
+        "authBoundary": "Configured workload authentication and event/resource scope checks.",
+        "stateChange": "No source business-record write.",
+        "observableOutcome": "Durable acknowledgement or explicit failure.",
+        "edgeId": "e-sqs-con"
+      },
+      {
+        "stepNumber": 2,
+        "from": "ing-con",
+        "to": "zitadel",
+        "title": "Get workload credential",
+        "action": "Obtain configured workload credential. Explicit local-token mode is an alternative.",
+        "payload": "Tenant/source-bound minimal ACL delta; no source record body.",
+        "authBoundary": "Configured workload authentication and event/resource scope checks.",
+        "stateChange": "No source business-record write.",
+        "observableOutcome": "Durable acknowledgement or explicit failure.",
+        "edgeId": "e-con-zitadel"
+      },
+      {
+        "stepNumber": 3,
+        "from": "ing-con",
+        "to": "acl",
+        "title": "Forward scoped ACL event",
+        "action": "POST /v1/access/events:ingest; require success and exactly one durable processed, duplicate or DLQ outcome.",
+        "payload": "Tenant/source-bound minimal ACL delta; no source record body.",
+        "authBoundary": "Configured workload authentication and event/resource scope checks.",
+        "stateChange": "No source business-record write.",
+        "observableOutcome": "Durable acknowledgement or explicit failure.",
+        "edgeId": "e-con-acl-sync"
+      },
+      {
+        "stepNumber": 4,
+        "from": "acl",
+        "to": "zitadel",
+        "title": "Authenticate event sender",
+        "action": "Apply configured incoming workload authentication.",
+        "payload": "Tenant/source-bound minimal ACL delta; no source record body.",
+        "authBoundary": "Configured workload authentication and event/resource scope checks.",
+        "stateChange": "No source business-record write.",
+        "observableOutcome": "Durable acknowledgement or explicit failure.",
+        "edgeId": "e-acl-zitadel"
+      },
+      {
+        "stepNumber": 5,
+        "from": "acl",
+        "to": "postgres",
+        "title": "Apply durable ACL handling",
+        "action": "Use configured persistent ACL policy storage and version/revocation rules.",
+        "payload": "Tenant/source-bound minimal ACL delta; no source record body.",
+        "authBoundary": "Configured workload authentication and event/resource scope checks.",
+        "stateChange": "No source business-record write.",
+        "observableOutcome": "Durable acknowledgement or explicit failure.",
+        "edgeId": "e-acl-pg"
+      },
+      {
+        "stepNumber": 6,
+        "from": "acl",
+        "to": "ing-con",
+        "title": "Return durable acknowledgement",
+        "action": "Return typed handling outcome; consumer validates counts before queue deletion.",
+        "payload": "Tenant/source-bound minimal ACL delta; no source record body.",
+        "authBoundary": "Configured workload authentication and event/resource scope checks.",
+        "stateChange": "No source business-record write.",
+        "observableOutcome": "Durable acknowledgement or explicit failure.",
+        "edgeId": "e-con-acl-sync"
+      },
+      {
+        "stepNumber": 7,
+        "from": "ing-con",
+        "to": "sqs-ing",
+        "title": "Delete acknowledged ACL delivery",
+        "action": "Delete by receipt handle only after durable ACL acknowledgement.",
+        "payload": "Tenant/source-bound minimal ACL delta; no source record body.",
+        "authBoundary": "Configured workload authentication and event/resource scope checks.",
+        "stateChange": "No source business-record write.",
+        "observableOutcome": "Durable acknowledgement or explicit failure.",
+        "edgeId": "e-sqs-con",
+        "interaction": "acknowledgement"
+      }
+    ],
+    "failureBranches": [
+      "Missing configuration rejects this branch.",
+      "Malformed, mismatched, timed-out or rejected acknowledgement retains the delivery.",
+      "No additional event producer is inferred from this consumer capability."
+    ]
   }
 ];
 

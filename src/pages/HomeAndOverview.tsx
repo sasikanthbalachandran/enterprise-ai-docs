@@ -86,7 +86,7 @@ export function HomePage() {
             </p>
             <div className="btn-row">
               <a href={hrefFor('/value')} className="btn btn-primary">Explore Business Value <ArrowRight size={15} /></a>
-              <a href={hrefFor('/demo')} className="btn btn-secondary">Start Guided Demo</a>
+              <a href={hrefFor('/architecture')} className="btn btn-secondary">Explore Architecture</a>
             </div>
             <div className="min-meta">
               <span>ServiceNow &amp; Jira</span>
@@ -107,7 +107,7 @@ export function HomePage() {
           {/* Right column: Transformation SVG + Interactive Preview */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div className="transform-card" aria-label="ServiceNow and Jira transformed into governed intelligence">
-              <svg viewBox="0 0 560 112" style={{ width: '100%', height: 'auto', display: 'block' }} role="group" aria-label="Data transformation from ServiceNow and Jira through Ingestion and ACL to Bedrock AI and Workspace">
+              <svg viewBox="0 0 560 112" style={{ width: '100%', height: 'auto', display: 'block' }} role="group" aria-label="Conceptual value chain from source evidence to governed intelligence; use System Architecture for service connections">
                 <defs>
                   <marker id="ht-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
                     <path d="M 0 1 L 10 5 L 0 9 z" fill="#4263d7" />
@@ -134,7 +134,7 @@ export function HomePage() {
                 <text x="506" y="49" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#1e3a8a">Workspace</text>
                 <text x="506" y="67" textAnchor="middle" fontSize="9.8" fill="#52627a">Answers · Feed</text></a>
               </svg>
-              <div className="transform-caption">Select a stage to explore its role.</div>
+              <div className="transform-caption">Conceptual value chain. Select a stage to explore its role; use System Architecture for service connections.</div>
             </div>
 
           <div className="mockup-window" aria-label="Workspace preview">
@@ -368,52 +368,6 @@ export function HomePage() {
               Per-service IAM isolation, SQS-driven worker autoscaling, multi-task HA, and SLO alerting.
             </p>
           </div>
-        </div>
-      </section>
-    </div>
-  );
-}
-
-export function OverviewPage() {
-  return (
-    <div className="page-container">
-      <div className="page-header">
-        <div className="page-kicker">Overview</div>
-        <h1>Context &amp; Design Principles</h1>
-        <p>How Enterprise AI connects users, enterprise sources, governed retrieval, and asynchronous investigations.</p>
-      </div>
-
-      <section className="section grid-2">
-        <div className="card">
-          <h2 style={{ fontSize: 16 }}>Users</h2>
-          <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13.5, color: '#4b5563', display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <li><strong>Analysts:</strong> Chat, Explorer, Analytics Studio, and Intelligence Feed.</li>
-            <li><strong>Operators:</strong> Ingestion jobs, health checks, logs, and live evaluation canaries.</li>
-            <li><strong>Architects:</strong> Service boundaries, ACL model, and deployment topology.</li>
-          </ul>
-        </div>
-        <div className="card">
-          <h2 style={{ fontSize: 16 }}>Sources</h2>
-          <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13.5, color: '#4b5563', display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <li><strong>Active:</strong> ServiceNow and Jira.</li>
-            <li><strong>Connector libraries:</strong> Confluence, SharePoint, and managed documents (gated until ACL &amp; credential onboarding).</li>
-          </ul>
-        </div>
-      </section>
-
-      <section className="section card">
-        <h2 style={{ fontSize: 16.5, marginBottom: 10 }}>Core Principles</h2>
-        <div className="table-wrap">
-          <table>
-            <thead><tr><th>Principle</th><th>Rule</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Source authority</strong></td><td>Indexing and roles never replace current source and field ACL checks.</td></tr>
-              <tr><td><strong>Read-only Query</strong></td><td>Query Runtime reads corpus state through read-only pools.</td></tr>
-              <tr><td><strong>No browser secrets</strong></td><td>No SQL DSNs, queue keys, or model credentials in the browser.</td></tr>
-              <tr><td><strong>Fail-closed release</strong></td><td>UNKNOWN ACLs, stale versions, or budget overruns block release.</td></tr>
-              <tr><td><strong>Fenced writes</strong></td><td>Deterministic job IDs, leases, and revision fencing handle duplicates.</td></tr>
-            </tbody>
-          </table>
         </div>
       </section>
     </div>

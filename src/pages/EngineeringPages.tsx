@@ -168,7 +168,7 @@ export function ObservabilityPage() {
         <h1>Observability &amp; Troubleshooting</h1>
         <p>
           Structured request/lifecycle logs flow to CloudWatch Logs (stdout/stderr) and EFS rotating JSON logs (read-only
-          log reader). Required governance records remain distinct from best-effort operational telemetry.
+          log reader). DynamoDB holds ingestion job status, telemetry and optional shared vision policy, plus ingestion and configured Query audit/security events. Required governance records remain distinct from best-effort operational telemetry.
         </p>
       </div>
 
@@ -218,7 +218,7 @@ export function DeploymentPage() {
     { name: 'Evaluation', port: ':8093', color: '#db2777' },
     { name: 'Ingestion API', port: ':8081', color: '#ea580c' },
     { name: 'Ingestion Consumer', port: 'SQS FIFO', color: '#ea580c' },
-    { name: 'Scheduler', port: '300s loop', color: '#d97706' },
+    { name: 'Scheduler', port: 'Configured cadence', color: '#d97706' },
     { name: 'Outbox Relay', port: 'SQS Std', color: '#ea580c' },
     { name: 'Log Reader', port: 'EFS RO', color: '#334155' },
   ];

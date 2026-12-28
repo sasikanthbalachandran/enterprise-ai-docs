@@ -123,6 +123,7 @@ tbody tr:hover { background: #f9fbff; }
 .arch-legend { background: #fff; padding: 12px 16px; font-size: 11px; gap: 12px; }
 .arch-stage-caption { background: #f2f6fc; border-color: var(--border); }
 .drawer-panel { border-radius: 12px; padding: 18px 16px; }
+.arch-shell > .drawer-panel { max-height: min(900px, calc(100dvh - 160px)); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
 .drawer-kv { gap: 10px; overflow-wrap: anywhere; }
 .drawer-kv strong { font-size: 10px; color: var(--ink-muted); margin-bottom: 3px; }
 .connection-list { margin-top: 16px; padding-top: 12px; }
@@ -245,4 +246,317 @@ tbody tr:hover { background: #f9fbff; }
   .arch-viewport { padding: 12px 8px; }
   .diagram-modal-backdrop { padding: 8px; }
   .diagram-modal-panel { width: 100%; max-height: calc(100dvh - 16px); }
+}
+.connection-reference-heading { display: flex; align-items: start; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+.connection-reference-heading label { flex-shrink: 0; font-size: 13px; color: #475569; }
+.connection-reference-heading select { display: block; margin-top: 5px; max-width: 100%; padding: 7px 10px; border: 1px solid #dadce0; border-radius: 5px; background: white; color: #202124; }
+#connection-reference td { vertical-align: top; }
+#connection-reference td p { margin: 5px 0 0; }
+#connection-reference details { margin-top: 8px; }
+#connection-reference summary { cursor: pointer; color: #1967d2; }
+.source-evidence { padding-left: 16px; margin: 8px 0; overflow-wrap: anywhere; }
+.source-evidence code { font-size: 11px; white-space: normal; }
+@media (max-width: 700px) { .connection-reference-heading { flex-direction: column; gap: 10px; } }
+
+/* True fullscreen architecture diagram modal */
+.diagram-modal-backdrop {
+  padding: 0 !important;
+}
+.diagram-modal-panel {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+  border-radius: 0 !important;
+  border: none !important;
+}
+
+/* =====================================================================
+   ELEVATED ENTERPRISE VISUAL POLISH (depth, restrained color & hierarchy)
+   ===================================================================== */
+:root {
+  --page-canvas: #f2f5fb;
+  --elev-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.035);
+  --elev-card-hover: 0 6px 22px rgba(37, 99, 235, 0.09), 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+body,
+.app-shell,
+.main-content {
+  background: var(--page-canvas);
+}
+
+/* Crisp sidebar anchor bar on active item */
+.workspace-sidebar {
+  background: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  box-shadow: 1px 0 8px rgba(15, 23, 42, 0.02);
+}
+.sidebar-link.active {
+  background: linear-gradient(90deg, #eff6ff 0%, #f5f8ff 100%);
+  color: #1d4ed8;
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 #2563eb;
+}
+
+/* Atmospheric hero with faint architectural dot grid */
+.min-hero {
+  background:
+    radial-gradient(620px 260px at 82% 8%, rgba(66, 99, 215, 0.13), transparent 70%),
+    radial-gradient(480px 240px at 14% 92%, rgba(13, 148, 136, 0.09), transparent 68%),
+    radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px),
+    linear-gradient(180deg, #ffffff 0%, #f4f7fd 100%);
+  background-size: auto, auto, 22px 22px, auto;
+  border-bottom: 1px solid #dce5f3;
+}
+
+/* Primary hero button richness */
+.btn-primary {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.32);
+}
+
+/* Subtle elevation for cards and preview */
+.card,
+.min-panel,
+.bento-card,
+.cap-card,
+.service-card,
+.diag-card,
+.arch-canvas-card,
+.transform-card,
+.mockup-window {
+  background: #ffffff;
+  border-color: #dce4f0;
+  box-shadow: var(--elev-card);
+}
+.cap-card:hover,
+.service-card:hover,
+.trust-tile:hover {
+  box-shadow: var(--elev-card-hover);
+  border-color: #93b4f5;
+}
+
+/* Workspace preview header depth */
+.mockup-tabs {
+  background: linear-gradient(180deg, #f8fafd 0%, #f1f5fb 100%);
+  border-bottom: 1px solid #dce4f0;
+}
+.mockup-tab.active {
+  background: #ffffff;
+  color: #1d4ed8;
+  border-color: #bfd3fa;
+  box-shadow: 0 1px 4px rgba(37, 99, 235, 0.12);
+}
+.mock-q {
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
+}
+.mock-a {
+  background: #f8fafd;
+  border-color: #dce4f0;
+}
+
+/* Subtle color-coded top accents on the 4 Business Value pillars */
+.value-tabs > button:nth-child(1) { border-top: 3px solid #2563eb; }
+.value-tabs > button:nth-child(2) { border-top: 3px solid #0d9488; }
+.value-tabs > button:nth-child(3) { border-top: 3px solid #7c3aed; }
+.value-tabs > button:nth-child(4) { border-top: 3px solid #059669; }
+.value-tabs > button {
+  box-shadow: var(--elev-card);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+.value-tabs > button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--elev-card-hover);
+}
+
+/* Subtle color accents on the 4 hero value-chain SVG boxes */
+.transform-card svg g:nth-of-type(1) rect { fill: #fffbeb; stroke: #f59e0b; }
+.transform-card svg g:nth-of-type(2) rect { fill: #fff7ed; stroke: #f97316; }
+.transform-card svg g:nth-of-type(3) rect { fill: #f5f3ff; stroke: #8b5cf6; }
+.transform-card svg g:nth-of-type(4) rect { fill: #eff6ff; stroke: #3b82f6; }
+
+/* Section band kicker accent */
+.band-kicker,
+.page-kicker {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #e8efff;
+  color: #1d4ed8;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+
+/* Anchor pills subtle hover lift */
+.anchor-link {
+  background: #ffffff;
+  border-color: #d6e0ef;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+.anchor-link:hover {
+  background: #eff6ff;
+  border-color: #93b4f5;
+  color: #1d4ed8;
+}
+
+/* Footer contrast separation */
+.site-footer {
+  background: #ffffff;
+  border-top: 1px solid #dce4f0;
+  box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.025);
+}
+
+/* =====================================================================
+   READABILITY, ALTERNATING BANDS, STICKY HEADERS & BACK-TO-TOP
+   ===================================================================== */
+:root {
+  --ink-muted: #475569;
+  --ink-secondary: #334155;
+}
+
+.cap-card p,
+.bento-card p,
+.trust-tile span,
+.service-card p,
+.drawer-kv,
+.page-header p {
+  color: #334155;
+  font-size: 13.4px;
+}
+
+/* Alternating calm band rhythm on Home */
+.main-content > div > .band:nth-of-type(even) {
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  max-width: none;
+  padding-top: 34px;
+  padding-bottom: 34px;
+  margin-top: 26px;
+}
+.main-content > div > .band:nth-of-type(even) > * {
+  max-width: 1640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.main-content > div > .band:nth-of-type(even) > .band-head {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Sticky table headers for long docs tables */
+.table-wrap {
+  max-height: 76vh;
+  overflow: auto;
+}
+.table-wrap th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #f1f5fb;
+  box-shadow: 0 1px 0 #cbd5e1;
+}
+
+/* Subtle keyboard hint */
+.key-hint {
+  font-size: 11px;
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Compact back-to-top button */
+.back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 70;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  color: #0f172a;
+  font-size: 12.2px;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+.back-to-top:hover {
+  transform: translateY(-2px);
+  border-color: #2563eb;
+  color: #1d4ed8;
+}
+
+/* =====================================================================
+   DARK BACKGROUND TEXT CONTRAST GUARANTEE
+   ===================================================================== */
+.btn-primary,
+.btn-primary:hover,
+.btn-primary:visited,
+.btn-primary *,
+.btn-dark,
+.btn-dark:hover,
+.btn-dark *,
+.btn-accent,
+.btn-accent:hover,
+.btn-accent *,
+.chip.btn-chip.active,
+.chip.btn-chip.active:hover,
+.parch-step-btn.current,
+.parch-step-btn.current:hover,
+.mock-q,
+.mock-q * {
+  color: #ffffff !important;
+}
+
+/* =====================================================================
+   STABLE STICKY RIGHT PANELS & LIGHTER TYPOGRAPHIC WEIGHT SITE-WIDE
+   ===================================================================== */
+.sticky-detail-panel,
+.drawer-panel {
+  position: sticky;
+  top: 76px;
+  align-self: start;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+}
+
+.flow-controls {
+  position: static !important;
+}
+
+/* Lighter, calmer bold weight across all pages */
+h1 { font-weight: 700; }
+h2, h3, h4 { font-weight: 600; }
+strong, b { font-weight: 600; }
+td strong, li strong, p strong, .drawer-kv strong, .callout strong {
+  font-weight: 600;
+  color: #1e293b;
+}
+.step-row strong,
+button strong {
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .sticky-detail-panel,
+  .drawer-panel {
+    position: static;
+    max-height: none;
+    overflow-y: visible;
+  }
 }

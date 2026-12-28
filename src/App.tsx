@@ -14,8 +14,8 @@ import {
   TechnologyPage,
   ValidationPage,
 } from './pages/EngineeringPages';
-import { DemoPage, FlowsPage } from './pages/FlowsAndDemo';
-import { HomePage, OverviewPage } from './pages/HomeAndOverview';
+import { FlowsPage } from './pages/FlowsAndDemo';
+import { HomePage } from './pages/HomeAndOverview';
 import { useHashRoute } from './router';
 
 export function App() {
@@ -26,8 +26,6 @@ export function App() {
     page = <HomePage />;
   } else if (path === '/value') {
     page = <BusinessValuePage />;
-  } else if (path === '/overview') {
-    page = <OverviewPage />;
   } else if (path === '/architecture') {
     page = <ArchitecturePage />;
   } else if (path === '/services') {
@@ -46,7 +44,7 @@ export function App() {
   } else if (path === '/deployment') {
     page = <DeploymentPage />;
   } else if (path === '/demo') {
-    page = <DemoPage />;
+    page = <FlowsPage />;
   } else if (path === '/validation') {
     page = <ValidationPage />;
   } else if (path === '/roadmap') {

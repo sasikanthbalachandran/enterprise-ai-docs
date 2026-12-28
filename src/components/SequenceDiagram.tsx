@@ -1,4 +1,5 @@
 import { useId, useMemo, useState } from 'react';
+import { ARROW_PALETTE, colorMarkerKey } from '../data/arrow-colors';
 
 export interface SeqStep {
   from: string;
@@ -36,6 +37,22 @@ export function SequenceDiagram({
     return out;
   }, [steps]);
 
+  // Assign distinct matching colors per caller->target route so multiple incoming arrows stay easy to distinguish
+  const stepColors = useMemo(() => {
+    const routeColor = new Map<string, string>();
+    let nextIdx = 0;
+    return steps.map((s) => {
+      const key = `${s.from}->${s.to}`;
+      if (!routeColor.has(key)) {
+        routeColor.set(key, ARROW_PALETTE[nextIdx % ARROW_PALETTE.length]);
+        nextIdx += 1;
+      }
+      return routeColor.get(key) || accentColor;
+    });
+  }, [steps, accentColor]);
+
+  const uniqueColors = useMemo(() => Array.from(new Set([...stepColors, accentColor])), [stepColors, accentColor]);
+
   const colW = Math.max(150, Math.min(220, 1080 / Math.max(actors.length, 1)));
   const padX = 36;
   const width = padX * 2 + Math.max(actors.length - 1, 1) * colW + 140;
@@ -56,12 +73,21 @@ export function SequenceDiagram({
         style={{ width: '100%', minWidth: Math.min(width, 640), height: 'auto', display: 'block' }}
       >
         <defs>
-          <marker id={`${markerId}-arr`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
-          </marker>
-          <marker id={`${markerId}-arr-act`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill={accentColor} />
-          </marker>
+          {uniqueColors.map((hex) => (
+            <marker
+              key={hex}
+              id={`${markerId}-m-${colorMarkerKey(hex)}`}
+              viewBox="0 0 10 10"
+              refX="8.5"
+              refY="5"
+              markerUnits="userSpaceOnUse"
+              markerWidth="8"
+              markerHeight="8"
+              orient="auto"
+            >
+              <path d="M 1 2 L 9 5 L 1 8 z" fill={hex} />
+            </marker>
+          ))}
         </defs>
 
         {/* Lifelines & actor headers */}
@@ -110,7 +136,8 @@ export function SequenceDiagram({
           const x2 = xOf(s.to);
           const isSelf = x1 === x2;
           const isActive = selectedIndex === idx;
-          const stroke = isActive ? accentColor : '#64748b';
+          const stroke = stepColors[idx] || accentColor;
+          const rowMarker = `${markerId}-m-${colorMarkerKey(stroke)}`;
           const shortLabel = s.label.length > 52 ? `${s.label.slice(0, 49)}…` : s.label;
 
           return (
@@ -134,8 +161,8 @@ export function SequenceDiagram({
                   width={width - 20}
                   height={36}
                   rx={7}
-                  fill={accentColor}
-                  fillOpacity={0.07}
+                  fill={stroke}
+                  fillOpacity={0.09}
                 />
               )}
 
@@ -145,16 +172,16 @@ export function SequenceDiagram({
                     d={`M ${x1} ${y - 6} L ${x1 + 36} ${y - 6} L ${x1 + 36} ${y + 10} L ${x1 + 4} ${y + 10}`}
                     fill="none"
                     stroke={stroke}
-                    strokeWidth={isActive ? 2.1 : 1.4}
+                    strokeWidth={isActive ? 1.55 : 1.15}
                     strokeDasharray="3 3"
-                    markerEnd={`url(#${isActive ? `${markerId}-arr-act` : `${markerId}-arr`})`}
+                    markerEnd={`url(#${rowMarker})`}
                   />
                   <text
                     x={x1 + 44}
                     y={y + 4}
                     fontSize={10.5}
                     fontWeight={isActive ? 700 : 500}
-                    fill={isActive ? accentColor : '#334155'}
+                    fill={isActive ? stroke : '#334155'}
                   >
                     {idx + 1}. {shortLabel}
                   </text>
@@ -167,9 +194,9 @@ export function SequenceDiagram({
                     x2={x2}
                     y2={y + 2}
                     stroke={stroke}
-                    strokeWidth={isActive ? 2.2 : 1.4}
+                    strokeWidth={isActive ? 1.55 : 1.15}
                     strokeDasharray={s.isInternal ? '4 3' : undefined}
-                    markerEnd={`url(#${isActive ? `${markerId}-arr-act` : `${markerId}-arr`})`}
+                    markerEnd={`url(#${rowMarker})`}
                   />
                   <rect
                     x={(x1 + x2) / 2 - Math.min(200, shortLabel.length * 3.05 + 18)}
@@ -185,7 +212,7 @@ export function SequenceDiagram({
                     textAnchor="middle"
                     fontSize={10.3}
                     fontWeight={isActive ? 700 : 500}
-                    fill={isActive ? accentColor : '#334155'}
+                    fill={isActive ? stroke : '#334155'}
                   >
                     {idx + 1}. {shortLabel}
                   </text>
