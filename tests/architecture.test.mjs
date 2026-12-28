@@ -222,10 +222,13 @@ test('identity uses implemented remote validation while ACL scope binding remain
 test('every architecture connection has source evidence and an explicit configuration condition', () => {
   const covered = new Set(CONNECTIONS.flatMap(row => row.edgeIds));
   assert.deepEqual(edges.filter(edge => !covered.has(edge.id)).map(edge => edge.id), []);
+  const hasParentRepo = fs.existsSync(new URL('../../eai-application-services', import.meta.url));
   for (const row of CONNECTIONS) {
     assert.ok(row.condition && row.purpose && row.evidence.length);
     for (const id of row.edgeIds) assert.ok(edges.some(edge => edge.id === id), id);
-    for (const ref of row.evidence) assert.ok(fs.existsSync(new URL(`../../${ref}`, import.meta.url)), ref);
+    if (hasParentRepo) {
+      for (const ref of row.evidence) assert.ok(fs.existsSync(new URL(`../../${ref}`, import.meta.url)), ref);
+    }
   }
   for (const service of SERVICES) assert.ok(CONNECTIONS.some(row => row.service === service.id));
 });
