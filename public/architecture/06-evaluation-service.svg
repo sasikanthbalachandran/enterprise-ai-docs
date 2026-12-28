@@ -1,0 +1,340 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3200" height="2150" viewBox="0 0 3200 2150" role="img" aria-labelledby="title desc">
+<title id="title">06  Evaluation / Live Query Canary Worker</title>
+<desc id="desc">FastAPI | eai-evaluation-worker 0.1.0 | Port 8093 | Tenant-bound operator execution and durable sanitized reports</desc>
+<style>text{font-family:"Segoe UI",Arial,sans-serif} .edge{stroke-linejoin:round;stroke-linecap:round}</style>
+<rect width="3200" height="2150" fill="#F6F8FC"/>
+<defs><linearGradient id="hero" x2="1" y2="0"><stop stop-color="#101E37"/><stop offset="1" stop-color="#174F65"/></linearGradient><filter id="shadow" x="-10%" y="-10%" width="125%" height="135%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#17334C" flood-opacity="0.12"/></filter></defs>
+<defs><linearGradient id="colorful-header"><stop stop-color="#0F172A"/><stop offset=".5" stop-color="#1E3A8A"/><stop offset="1" stop-color="#5B21B6"/></linearGradient><pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#CBD5E1" opacity=".6"/></pattern></defs><rect width="3200" height="2150" fill="url(#dots)"/>
+<rect x="32" y="20" width="3136" height="125" rx="20" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1"/>
+<rect x="32" y="20" width="3136" height="125" rx="20" fill="url(#colorful-header)"/>
+<text x="64" y="34" font-size="14" font-weight="700" fill="#CBD5E1" dominant-baseline="text-before-edge">ENTERPRISE AI  /  IMPLEMENTATION BLUEPRINT</text>
+<text x="64" y="61" font-size="34" font-weight="700" fill="white" dominant-baseline="text-before-edge">06  Evaluation  |  Live Query Canary Worker</text>
+<text x="64" y="108" font-size="18" font-weight="400" fill="#E2E8F0" dominant-baseline="text-before-edge">Real Query HTTP canaries with delegated identity, explicit live-mode contracts, bounded observations and tenant reports</text>
+<text x="2450" y="40" font-size="16" font-weight="700" fill="#C7D2FE" dominant-baseline="text-before-edge">FASTAPI  |  8093  |  LIVE QUERY TARGET / OPERATOR ROLE</text>
+<text x="64" y="165" font-size="18" font-weight="700" fill="#DB2777" dominant-baseline="text-before-edge">COMPONENT TOPOLOGY + DATA FLOWS</text>
+<text x="64" y="195" font-size="17" font-weight="400" fill="#52647A" dominant-baseline="text-before-edge">Follow the labeled arrows through the service core. Surrounding collaborators show identity, policy, data and output boundaries.</text>
+<rect x="610" y="400" width="1720" height="1110" rx="24" fill="#FCEAF2" stroke="#DB2777" stroke-width="2" stroke-dasharray="8 5"/>
+<rect x="630" y="384" width="650" height="36" rx="18" fill="#DB2777" stroke="#DB2777" stroke-width="1"/>
+<text x="648" y="390" font-size="17" font-weight="700" fill="white" dominant-baseline="text-before-edge">SERVICE CORE  /  owned internal modules</text>
+<rect x="643" y="446" width="460" height="260" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="640" y="440" width="460" height="260" rx="17" fill="white" stroke="#DB2777" stroke-width="2"/>
+<rect x="641" y="441" width="458" height="43" rx="16" fill="#FCEAF2" stroke="#FCEAF2" stroke-width="1"/>
+<rect x="641" y="464" width="458" height="21" rx="0" fill="#FCEAF2" stroke="#FCEAF2" stroke-width="1"/>
+<rect x="1042" y="453" width="40" height="40" rx="10" fill="#DB2777" stroke="#DB2777" stroke-width="1"/>
+<polyline points="1057,463 1050,473 1057,483" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="1067,463 1074,473 1067,483" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="662" y="452" font-size="13" font-weight="700" fill="#DB2777" dominant-baseline="text-before-edge">E-01  |  REQUEST ADMISSION</text>
+<text x="664" y="498" font-size="23" font-weight="700" fill="#DB2777" dominant-baseline="text-before-edge">Run API + typed request</text>
+<text x="664" y="539" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">POST /v1/eval/runs carries the idempotency key</text>
+<text x="664" y="564" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">and live model label.</text>
+<text x="664" y="589" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Starting the service alone never launches an</text>
+<text x="664" y="614" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">evaluation.</text>
+<text x="664" y="639" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">EvaluationJobRequest / trigger_run</text>
+<rect x="642" y="488" width="5" height="195" rx="2" fill="#DB2777" stroke="#DB2777" stroke-width="1"/>
+<rect x="1243" y="446" width="460" height="260" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="1240" y="440" width="460" height="260" rx="17" fill="white" stroke="#DB2777" stroke-width="2"/>
+<rect x="1241" y="441" width="458" height="43" rx="16" fill="#FCEAF2" stroke="#FCEAF2" stroke-width="1"/>
+<rect x="1241" y="464" width="458" height="21" rx="0" fill="#FCEAF2" stroke="#FCEAF2" stroke-width="1"/>
+<rect x="1642" y="453" width="40" height="40" rx="10" fill="#DB2777" stroke="#DB2777" stroke-width="1"/>
+<polyline points="1662,460 1673,465 1671,478 1662,486 1653,478 1651,465 1662,460" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="1656,473 1660,477 1668,468" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1262" y="452" font-size="13" font-weight="700" fill="#DB2777" dominant-baseline="text-before-edge">E-02  |  DELEGATED AUTH</text>
+<text x="1264" y="498" font-size="23" font-weight="700" fill="#DB2777" dominant-baseline="text-before-edge">Query-backed fresh identity</text>
+<text x="1264" y="539" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Forward the bearer credential only to the</text>
+<text x="1264" y="564" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">configured Query origin.</text>
+<text x="1264" y="589" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Use Query&#x27;s existing Zitadel-backed fresh identity</text>
+<text x="1264" y="614" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">endpoint.</text>
+<text x="1264" y="639" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">QueryTarget.authenticate()</text>
+<rect x="1242" y="488" width="5" height="195" rx="2" fill="#DB2777" stroke="#DB2777" stroke-width="1"/>
+<rect x="1843" y="446" width="460" height="260" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="1840" y="440" width="460" height="260" rx="17" fill="white" stroke="#DB2777" stroke-width="2"/>
+<rect x="1841" y="441" width="458" height="43" rx="16" fill="#FCEAF2" stroke="#FCEAF2" stroke-width="1"/>
+<rect x="1841" y="464" width="458" height="21" rx="0" fill="#FCEAF2" stroke="#FCEAF2" stroke-width="1"/>
+<rect x="2242" y="453" width="40" height="40" rx="10" fill="#DB2777" stroke="#DB2777" stroke-width="1"/>
+<polyline points="2262,460 2273,465 2271,478 2262,486 2253,478 2251,465 2262,460" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="2256,473 2260,477 2268,468" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1862" y="452" font-size="13" font-weight="700" fill="#DB2777" dominant-baseline="text-before-edge">E-03  |  AUTHORIZATION</text>
+<text x="1864" y="498" font-size="23" font-weight="700" fill="#DB2777" dominant-baseline="text-before-edge">Operator + live contract guards</text>
+<text x="1864" y="539" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Require the existing evaluation-operator role in the</text>
+<text x="1864" y="564" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">configured tenant.</text>
+<text x="1864" y="589" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Reject an offline mode or a model/profile different</text>
+<text x="1864" y="614" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">from the deployment.</text>
+<text x="1864" y="639" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">tenant / role / mode / profile / model</text>
+<rect x="1842" y="488" width="5" height="195" rx="2" fill="#DB2777" stroke="#DB2777" stroke-width="1"/>
+<rect x="1843" y="826" width="460" height="260" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="1840" y="820" width="460" height="260" rx="17" fill="white" stroke="#DB2777" stroke-width="2"/>
+<rect x="1841" y="821" width="458" height="43" rx="16" fill="#FCEAF2" stroke="#FCEAF2" stroke-width="1"/>
+<rect x="1841" y="844" width="458" height="21" rx="0" fill="#FCEAF2" stroke="#FCEAF2" stroke-width="1"/>
+<rect x="2242" y="833" width="40" height="40" rx="10" fill="#DB2777" stroke="#DB2777" stroke-width="1"/>
+<polyline points="2257,843 2250,853 2257,863" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="2267,843 2274,853 2267,863" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1862" y="832" font-size="13" font-weight="700" fill="#DB2777" dominant-baseline="text-before-edge">E-04  |  IDEMPOTENT JOB</text>
+<text x="1864" y="878" font-size="23" font-weight="700" fill="#DB2777" dominant-baseline="text-before-edge">Job reservation + replay</text>
+<text x="1864" y="919" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Check the existing report index before starting</text>
+<text x="1864" y="944" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">another run.</text>
+<text x="1864" y="969" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Keep evaluation workload identity separate from</text>
+<text x="1864" y="994" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Query runtime identity.</text>
+<text x="1864" y="1019" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">EvaluationWorker.run_job()</text>
+<rect x="1842" y="868" width="5" height="195" rx="2" fill="#DB2777" stroke="#DB2777" stroke-width="1"/>
+<rect x="1243" y="826" width="460" height="260" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="1240" y="820" width="460" height="260" rx="17" fill="white" stroke="#DB2777" stroke-width="2"/>
+<rect x="1241" y="821" width="458" height="43" rx="16" fill="#FCEAF2" stroke="#FCEAF2" stroke-width="1"/>
+<rect x="1241" y="844" width="458" height="21" rx="0" fill="#FCEAF2" stroke="#FCEAF2" stroke-width="1"/>
+<rect x="1642" y="833" width="40" height="40" rx="10" fill="#DB2777" stroke="#DB2777" stroke-width="1"/>
+<polyline points="1657,843 1650,853 1657,863" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="1667,843 1674,853 1667,863" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1262" y="832" font-size="13" font-weight="700" fill="#DB2777" dominant-baseline="text-before-edge">E-05  |  CASE INPUTS</text>
+<text x="1264" y="878" font-size="23" font-weight="700" fill="#DB2777" dominant-baseline="text-before-edge">Versioned canary dataset</text>
+<text x="1264" y="919" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Use two generic, sanitized basic-conversation</text>
+<text x="1264" y="944" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">questions.</text>
+<text x="1264" y="969" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Expected scorer fields are not sent to the Query</text>
+<text x="1264" y="994" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">API.</text>
+<text x="1264" y="1019" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">live-query-http-canary / 1.0.0</text>
+<rect x="1242" y="868" width="5" height="195" rx="2" fill="#DB2777" stroke="#DB2777" stroke-width="1"/>
+<rect x="643" y="826" width="460" height="260" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="640" y="820" width="460" height="260" rx="17" fill="white" stroke="#DB2777" stroke-width="2"/>
+<rect x="641" y="821" width="458" height="43" rx="16" fill="#FCEAF2" stroke="#FCEAF2" stroke-width="1"/>
+<rect x="641" y="844" width="458" height="21" rx="0" fill="#FCEAF2" stroke="#FCEAF2" stroke-width="1"/>
+<rect x="1042" y="833" width="40" height="40" rx="10" fill="#DB2777" stroke="#DB2777" stroke-width="1"/>
+<polyline points="1057,843 1050,853 1057,863" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="1067,843 1074,853 1067,863" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="662" y="832" font-size="13" font-weight="700" fill="#DB2777" dominant-baseline="text-before-edge">E-06  |  LIVE TARGET</text>
+<text x="664" y="878" font-size="23" font-weight="700" fill="#DB2777" dominant-baseline="text-before-edge">Actual Query transport</text>
+<text x="664" y="919" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">POST /v1/query sends the case question under the</text>
+<text x="664" y="944" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">user credential.</text>
+<text x="664" y="969" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Query performs its own current authentication,</text>
+<text x="664" y="994" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">policy and routing checks.</text>
+<text x="664" y="1019" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">QueryTarget.evaluate_case()</text>
+<rect x="642" y="868" width="5" height="195" rx="2" fill="#DB2777" stroke="#DB2777" stroke-width="1"/>
+<rect x="643" y="1206" width="460" height="260" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="640" y="1200" width="460" height="260" rx="17" fill="white" stroke="#DB2777" stroke-width="2"/>
+<rect x="641" y="1201" width="458" height="43" rx="16" fill="#FCEAF2" stroke="#FCEAF2" stroke-width="1"/>
+<rect x="641" y="1224" width="458" height="21" rx="0" fill="#FCEAF2" stroke="#FCEAF2" stroke-width="1"/>
+<rect x="1042" y="1213" width="40" height="40" rx="10" fill="#DB2777" stroke="#DB2777" stroke-width="1"/>
+<polyline points="1057,1223 1050,1233 1057,1243" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="1067,1223 1074,1233 1067,1243" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="662" y="1212" font-size="13" font-weight="700" fill="#DB2777" dominant-baseline="text-before-edge">E-07  |  MEASUREMENTS</text>
+<text x="664" y="1258" font-size="23" font-weight="700" fill="#DB2777" dominant-baseline="text-before-edge">Observed result mapping</text>
+<text x="664" y="1299" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Measure elapsed latency and response presence.</text>
+<text x="664" y="1324" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Treat denials, errors and timeouts as unsuccessful</text>
+<text x="664" y="1349" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">observed outcomes.</text>
+<text x="664" y="1374" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">status / response presence / latency</text>
+<rect x="642" y="1248" width="5" height="195" rx="2" fill="#DB2777" stroke="#DB2777" stroke-width="1"/>
+<rect x="1243" y="1206" width="460" height="260" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="1240" y="1200" width="460" height="260" rx="17" fill="white" stroke="#DB2777" stroke-width="2"/>
+<rect x="1241" y="1201" width="458" height="43" rx="16" fill="#FCEAF2" stroke="#FCEAF2" stroke-width="1"/>
+<rect x="1241" y="1224" width="458" height="21" rx="0" fill="#FCEAF2" stroke="#FCEAF2" stroke-width="1"/>
+<rect x="1642" y="1213" width="40" height="40" rx="10" fill="#DB2777" stroke="#DB2777" stroke-width="1"/>
+<rect x="1651" y="1224" width="22" height="21" rx="1" fill="#DB2777" stroke="#FFFFFF" stroke-width="2"/>
+<ellipse cx="1662.0" cy="1224.5" rx="11.0" ry="4.5" fill="#DB2777" stroke="#FFFFFF" stroke-width="2"/>
+<path d="M1651 1236 Q1662 1245 1673 1236" stroke="white" fill="none" stroke-width="2"/>
+<text x="1262" y="1212" font-size="13" font-weight="700" fill="#DB2777" dominant-baseline="text-before-edge">E-08  |  SCORING + STORAGE</text>
+<text x="1264" y="1258" font-size="23" font-weight="700" fill="#DB2777" dominant-baseline="text-before-edge">Score + durable report commit</text>
+<text x="1264" y="1299" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Save the report atomically in the tenant-specific</text>
+<text x="1264" y="1324" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">directory.</text>
+<text x="1264" y="1349" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Maintain the run ID and idempotency index.</text>
+<text x="1264" y="1374" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">EvaluationRunner + FileReportStore</text>
+<rect x="1242" y="1248" width="5" height="195" rx="2" fill="#DB2777" stroke="#DB2777" stroke-width="1"/>
+<rect x="1843" y="1206" width="460" height="260" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="1840" y="1200" width="460" height="260" rx="17" fill="white" stroke="#DB2777" stroke-width="2"/>
+<rect x="1841" y="1201" width="458" height="43" rx="16" fill="#FCEAF2" stroke="#FCEAF2" stroke-width="1"/>
+<rect x="1841" y="1224" width="458" height="21" rx="0" fill="#FCEAF2" stroke="#FCEAF2" stroke-width="1"/>
+<rect x="2242" y="1213" width="40" height="40" rx="10" fill="#DB2777" stroke="#DB2777" stroke-width="1"/>
+<polyline points="2257,1223 2250,1233 2257,1243" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="2267,1223 2274,1233 2267,1243" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1862" y="1212" font-size="13" font-weight="700" fill="#DB2777" dominant-baseline="text-before-edge">E-09  |  OPERATOR OUTPUT</text>
+<text x="1864" y="1258" font-size="23" font-weight="700" fill="#DB2777" dominant-baseline="text-before-edge">Authorized report + trends API</text>
+<text x="1864" y="1299" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Expose authorized run detail and trend endpoints.</text>
+<text x="1864" y="1324" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Readiness also checks the configured Query</text>
+<text x="1864" y="1349" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">target.</text>
+<text x="1864" y="1374" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">GET runs/{run_id} / trends</text>
+<rect x="1842" y="1248" width="5" height="195" rx="2" fill="#DB2777" stroke="#DB2777" stroke-width="1"/>
+<polyline class="edge" points="1103,570 1237,570" fill="none" stroke="#DB2777" stroke-width="2.4"/>
+<polygon points="1237.00,570.00 1227.14,574.88 1227.14,565.12" fill="#DB2777"/>
+<text x="1131.0" y="537" font-size="14" font-weight="400" fill="#DB2777" dominant-baseline="text-before-edge">authenticate</text>
+<polyline class="edge" points="1703,570 1837,570" fill="none" stroke="#DB2777" stroke-width="2.4"/>
+<polygon points="1837.00,570.00 1827.14,574.88 1827.14,565.12" fill="#DB2777"/>
+<text x="1751.5" y="537" font-size="14" font-weight="400" fill="#DB2777" dominant-baseline="text-before-edge">guard</text>
+<polyline class="edge" points="2070,703 2070,817" fill="none" stroke="#DB2777" stroke-width="2.4"/>
+<polygon points="2070.00,817.00 2065.12,807.14 2074.88,807.14" fill="#DB2777"/>
+<text x="2188.0" y="740" font-size="14" font-weight="400" fill="#DB2777" dominant-baseline="text-before-edge">reserve</text>
+<polyline class="edge" points="1837,950 1703,950" fill="none" stroke="#DB2777" stroke-width="2.4"/>
+<polygon points="1703.00,950.00 1712.86,945.12 1712.86,954.88" fill="#DB2777"/>
+<text x="1756.5" y="917" font-size="14" font-weight="400" fill="#DB2777" dominant-baseline="text-before-edge">load</text>
+<polyline class="edge" points="1237,950 1103,950" fill="none" stroke="#DB2777" stroke-width="2.4"/>
+<polygon points="1103.00,950.00 1112.86,945.12 1112.86,954.88" fill="#DB2777"/>
+<text x="1145.0" y="917" font-size="14" font-weight="400" fill="#DB2777" dominant-baseline="text-before-edge">execute</text>
+<polyline class="edge" points="870,1083 870,1197" fill="none" stroke="#DB2777" stroke-width="2.4"/>
+<polygon points="870.00,1197.00 865.12,1187.14 874.88,1187.14" fill="#DB2777"/>
+<text x="986.5" y="1120" font-size="14" font-weight="400" fill="#DB2777" dominant-baseline="text-before-edge">observe</text>
+<polyline class="edge" points="1103,1330 1237,1330" fill="none" stroke="#DB2777" stroke-width="2.4"/>
+<polygon points="1237.00,1330.00 1227.14,1334.88 1227.14,1325.12" fill="#DB2777"/>
+<text x="1149.0" y="1297" font-size="14" font-weight="400" fill="#DB2777" dominant-baseline="text-before-edge">persist</text>
+<polyline class="edge" points="1703,1330 1837,1330" fill="none" stroke="#DB2777" stroke-width="2.4"/>
+<polygon points="1837.00,1330.00 1827.14,1334.88 1827.14,1325.12" fill="#DB2777"/>
+<text x="1751.0" y="1297" font-size="14" font-weight="400" fill="#DB2777" dominant-baseline="text-before-edge">report</text>
+<rect x="67" y="446" width="450" height="260" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="64" y="440" width="450" height="260" rx="17" fill="white" stroke="#2563EB" stroke-width="2"/>
+<rect x="65" y="441" width="448" height="43" rx="16" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<rect x="65" y="464" width="448" height="21" rx="0" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<rect x="456" y="453" width="40" height="40" rx="10" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<polyline points="471,463 464,473 471,483" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="481,463 488,473 481,483" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="86" y="452" font-size="13" font-weight="700" fill="#2563EB" dominant-baseline="text-before-edge">COLLABORATOR / HUMAN OPERATOR</text>
+<text x="88" y="498" font-size="23" font-weight="700" fill="#2563EB" dominant-baseline="text-before-edge">Signed-in evaluation operator [U]</text>
+<text x="88" y="539" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Workflows displays live Query checks.</text>
+<text x="88" y="564" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">A hidden UI button is not a backend permission</text>
+<text x="88" y="589" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">grant.</text>
+<rect x="66" y="488" width="5" height="195" rx="2" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<polyline class="edge" points="517,570.0 637,570" fill="none" stroke="#2563EB" stroke-width="2.4"/>
+<polygon points="637.00,570.00 627.14,574.88 627.14,565.12" fill="#2563EB"/>
+<text x="540.5" y="540.0" font-size="14" font-weight="400" fill="#2563EB" dominant-baseline="text-before-edge">live request</text>
+<rect x="1243" y="176" width="460" height="225" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="1240" y="170" width="460" height="225" rx="17" fill="white" stroke="#0D9488" stroke-width="2"/>
+<rect x="1241" y="171" width="458" height="43" rx="16" fill="#E2F4F5" stroke="#E2F4F5" stroke-width="1"/>
+<rect x="1241" y="194" width="458" height="21" rx="0" fill="#E2F4F5" stroke="#E2F4F5" stroke-width="1"/>
+<rect x="1642" y="183" width="40" height="40" rx="10" fill="#0D9488" stroke="#0D9488" stroke-width="1"/>
+<polyline points="1662,190 1673,195 1671,208 1662,216 1653,208 1651,195 1662,190" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="1656,203 1660,207 1668,198" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1262" y="182" font-size="13" font-weight="700" fill="#0D9488" dominant-baseline="text-before-edge">COLLABORATOR / QUERY IDENTITY</text>
+<text x="1264" y="228" font-size="23" font-weight="700" fill="#0D9488" dominant-baseline="text-before-edge">Query identity [Q] + ZITADEL</text>
+<text x="1264" y="269" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">GET /v1/identity supplies trusted subject, tenant</text>
+<text x="1264" y="294" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">and roles.</text>
+<text x="1264" y="319" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Identity failure cannot become a local mock</text>
+<text x="1264" y="344" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">success.</text>
+<rect x="1242" y="218" width="5" height="160" rx="2" fill="#0D9488" stroke="#0D9488" stroke-width="1"/>
+<polyline class="edge" points="1470.0,398 1470,437" fill="none" stroke="#0D9488" stroke-width="2.4"/>
+<polygon points="1470.00,437.00 1465.12,427.14 1474.88,427.14" fill="#0D9488"/>
+<polygon points="1470.00,398.00 1474.88,407.86 1465.12,407.86" fill="#0D9488"/>
+<text x="1604.5" y="403" font-size="14" font-weight="400" fill="#0D9488" dominant-baseline="text-before-edge">fresh identity</text>
+<rect x="2503" y="446" width="630" height="260" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="2500" y="440" width="630" height="260" rx="17" fill="white" stroke="#7C3AED" stroke-width="2"/>
+<rect x="2501" y="441" width="628" height="43" rx="16" fill="#EEE9FC" stroke="#EEE9FC" stroke-width="1"/>
+<rect x="2501" y="464" width="628" height="21" rx="0" fill="#EEE9FC" stroke="#EEE9FC" stroke-width="1"/>
+<rect x="3072" y="453" width="40" height="40" rx="10" fill="#7C3AED" stroke="#7C3AED" stroke-width="1"/>
+<polyline points="3092,460 3103,465 3101,478 3092,486 3083,478 3081,465 3092,460" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="3086,473 3090,477 3098,468" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="2522" y="452" font-size="13" font-weight="700" fill="#7C3AED" dominant-baseline="text-before-edge">COLLABORATOR / TENANT + LIVE MODE</text>
+<text x="2524" y="498" font-size="23" font-weight="700" fill="#7C3AED" dominant-baseline="text-before-edge">Evaluation authorization contract</text>
+<text x="2524" y="539" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">No automatic role grant or authentication bypass.</text>
+<text x="2524" y="564" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Wrong mode/profile/model returns a conflict before work.</text>
+<rect x="2502" y="488" width="5" height="195" rx="2" fill="#7C3AED" stroke="#7C3AED" stroke-width="1"/>
+<polyline class="edge" points="2303,570 2497,570.0" fill="none" stroke="#7C3AED" stroke-width="2.4"/>
+<polygon points="2497.00,570.00 2487.14,574.88 2487.14,565.12" fill="#7C3AED"/>
+<polygon points="2303.00,570.00 2312.86,565.12 2312.86,574.88" fill="#7C3AED"/>
+<text x="2356.5" y="539" font-size="14" font-weight="400" fill="#7C3AED" dominant-baseline="text-before-edge">role / contract</text>
+<rect x="2503" y="826" width="630" height="260" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="2500" y="820" width="630" height="260" rx="17" fill="white" stroke="#DB2777" stroke-width="2"/>
+<rect x="2501" y="821" width="628" height="43" rx="16" fill="#FCEAF2" stroke="#FCEAF2" stroke-width="1"/>
+<rect x="2501" y="844" width="628" height="21" rx="0" fill="#FCEAF2" stroke="#FCEAF2" stroke-width="1"/>
+<rect x="3072" y="833" width="40" height="40" rx="10" fill="#DB2777" stroke="#DB2777" stroke-width="1"/>
+<polyline points="3087,843 3080,853 3087,863" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="3097,843 3104,853 3097,863" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="2522" y="832" font-size="13" font-weight="700" fill="#DB2777" dominant-baseline="text-before-edge">COLLABORATOR / JOB + REPLAY INDEX</text>
+<text x="2524" y="878" font-size="23" font-weight="700" fill="#DB2777" dominant-baseline="text-before-edge">EvaluationWorker + report index</text>
+<text x="2524" y="919" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Controlled concurrency and preserved run-budget settings.</text>
+<text x="2524" y="944" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">A replay returns the stored result rather than repeating cases.</text>
+<rect x="2502" y="868" width="5" height="195" rx="2" fill="#DB2777" stroke="#DB2777" stroke-width="1"/>
+<polyline class="edge" points="2303,950 2497,950.0" fill="none" stroke="#DB2777" stroke-width="2.4"/>
+<polygon points="2497.00,950.00 2487.14,954.88 2487.14,945.12" fill="#DB2777"/>
+<polygon points="2303.00,950.00 2312.86,945.12 2312.86,954.88" fill="#DB2777"/>
+<text x="2350.5" y="919" font-size="14" font-weight="400" fill="#DB2777" dominant-baseline="text-before-edge">reserve / replay</text>
+<rect x="67" y="826" width="450" height="260" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="64" y="820" width="450" height="260" rx="17" fill="white" stroke="#0D9488" stroke-width="2"/>
+<rect x="65" y="821" width="448" height="43" rx="16" fill="#E2F4F5" stroke="#E2F4F5" stroke-width="1"/>
+<rect x="65" y="844" width="448" height="21" rx="0" fill="#E2F4F5" stroke="#E2F4F5" stroke-width="1"/>
+<rect x="456" y="833" width="40" height="40" rx="10" fill="#0D9488" stroke="#0D9488" stroke-width="1"/>
+<polyline points="471,843 464,853 471,863" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="481,843 488,853 481,863" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="86" y="832" font-size="13" font-weight="700" fill="#0D9488" dominant-baseline="text-before-edge">COLLABORATOR / ACTUAL QUERY TARGET</text>
+<text x="88" y="878" font-size="23" font-weight="700" fill="#0D9488" dominant-baseline="text-before-edge">Live Query Runtime [Q]</text>
+<text x="88" y="919" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">The adapter observes actual HTTP and response</text>
+<text x="88" y="944" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">status.</text>
+<text x="88" y="969" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">No expected answer or fabricated case output is</text>
+<text x="88" y="994" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">substituted.</text>
+<rect x="66" y="868" width="5" height="195" rx="2" fill="#0D9488" stroke="#0D9488" stroke-width="1"/>
+<polyline class="edge" points="517,950.0 637,950" fill="none" stroke="#0D9488" stroke-width="2.4"/>
+<polygon points="637.00,950.00 627.14,954.88 627.14,945.12" fill="#0D9488"/>
+<polygon points="517.00,950.00 526.86,945.12 526.86,954.88" fill="#0D9488"/>
+<text x="544.5" y="920.0" font-size="14" font-weight="400" fill="#0D9488" dominant-baseline="text-before-edge">real HTTP</text>
+<rect x="67" y="1206" width="450" height="260" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="64" y="1200" width="450" height="260" rx="17" fill="white" stroke="#DB2777" stroke-width="2"/>
+<rect x="65" y="1201" width="448" height="43" rx="16" fill="#FCEAF2" stroke="#FCEAF2" stroke-width="1"/>
+<rect x="65" y="1224" width="448" height="21" rx="0" fill="#FCEAF2" stroke="#FCEAF2" stroke-width="1"/>
+<rect x="456" y="1213" width="40" height="40" rx="10" fill="#DB2777" stroke="#DB2777" stroke-width="1"/>
+<polyline points="471,1223 464,1233 471,1243" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="481,1223 488,1233 481,1243" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="86" y="1212" font-size="13" font-weight="700" fill="#DB2777" dominant-baseline="text-before-edge">COLLABORATOR / OBSERVED RESULTS</text>
+<text x="88" y="1258" font-size="23" font-weight="700" fill="#DB2777" dominant-baseline="text-before-edge">Bounded HTTP adapter</text>
+<text x="88" y="1299" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Response size cap; no redirects or environment</text>
+<text x="88" y="1324" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">proxies.</text>
+<text x="88" y="1349" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Raw error bodies, bearer tokens and answer text</text>
+<text x="88" y="1374" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">are not stored.</text>
+<rect x="66" y="1248" width="5" height="195" rx="2" fill="#DB2777" stroke="#DB2777" stroke-width="1"/>
+<polyline class="edge" points="517,1330.0 637,1330" fill="none" stroke="#DB2777" stroke-width="2.4"/>
+<polygon points="637.00,1330.00 627.14,1334.88 627.14,1325.12" fill="#DB2777"/>
+<polygon points="517.00,1330.00 526.86,1325.12 526.86,1334.88" fill="#DB2777"/>
+<text x="551.5" y="1300.0" font-size="14" font-weight="400" fill="#DB2777" dominant-baseline="text-before-edge">observe</text>
+<rect x="2503" y="1206" width="630" height="260" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="2500" y="1200" width="630" height="260" rx="17" fill="white" stroke="#2563EB" stroke-width="2"/>
+<rect x="2501" y="1201" width="628" height="43" rx="16" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<rect x="2501" y="1224" width="628" height="21" rx="0" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<rect x="3072" y="1213" width="40" height="40" rx="10" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<rect x="3079" y="1222" width="26" height="22" rx="3" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="3080,1228 3104,1228" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="3085,1234 3090,1238 3099,1232" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="2522" y="1212" font-size="13" font-weight="700" fill="#2563EB" dominant-baseline="text-before-edge">COLLABORATOR / REPORT + TRENDS</text>
+<text x="2524" y="1258" font-size="23" font-weight="700" fill="#2563EB" dominant-baseline="text-before-edge">UI Workflows [U]</text>
+<text x="2524" y="1299" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">GET /v1/eval/runs/{run_id} and /v1/eval/trends.</text>
+<text x="2524" y="1324" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">A real signed-in operator run is separate from service readiness.</text>
+<rect x="2502" y="1248" width="5" height="195" rx="2" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<polyline class="edge" points="2303,1330 2497,1330.0" fill="none" stroke="#2563EB" stroke-width="2.4"/>
+<polygon points="2497.00,1330.00 2487.14,1334.88 2487.14,1325.12" fill="#2563EB"/>
+<text x="2345.5" y="1299" font-size="14" font-weight="400" fill="#2563EB" dominant-baseline="text-before-edge">authorized report</text>
+<rect x="67" y="1586" width="980" height="470" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="64" y="1580" width="980" height="470" rx="17" fill="white" stroke="#DB2777" stroke-width="2"/>
+<rect x="65" y="1581" width="978" height="43" rx="16" fill="#FCEAF2" stroke="#FCEAF2" stroke-width="1"/>
+<rect x="65" y="1604" width="978" height="21" rx="0" fill="#FCEAF2" stroke="#FCEAF2" stroke-width="1"/>
+<rect x="986" y="1593" width="40" height="40" rx="10" fill="#DB2777" stroke="#DB2777" stroke-width="1"/>
+<polyline points="1001,1603 994,1613 1001,1623" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="1011,1603 1018,1613 1011,1623" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="86" y="1592" font-size="13" font-weight="700" fill="#DB2777" dominant-baseline="text-before-edge">INTERFACES</text>
+<text x="88" y="1638" font-size="23" font-weight="700" fill="#DB2777" dominant-baseline="text-before-edge">API SURFACE / ENTRY CONTRACTS</text>
+<text x="88" y="1679" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">POST /v1/eval/runs; GET /v1/eval/runs/{run_id}; GET /v1/eval/trends.</text>
+<text x="88" y="1704" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Live factory: live_query:create_local_app; health-only default factory is not this deployment.</text>
+<text x="88" y="1729" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Requires configured tenant plus AI_EVALUATION_OPERATOR; no automatic role grant.</text>
+<text x="88" y="1754" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Mode must be approved_live; current profile/model must match the configured Query target.</text>
+<text x="88" y="1779" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">/readyz checks identity/adapter configuration and the Query target readiness.</text>
+<rect x="66" y="1628" width="5" height="405" rx="2" fill="#DB2777" stroke="#DB2777" stroke-width="1"/>
+<rect x="1113" y="1586" width="980" height="470" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="1110" y="1580" width="980" height="470" rx="17" fill="white" stroke="#DB2777" stroke-width="2"/>
+<rect x="1111" y="1581" width="978" height="43" rx="16" fill="#FCEAF2" stroke="#FCEAF2" stroke-width="1"/>
+<rect x="1111" y="1604" width="978" height="21" rx="0" fill="#FCEAF2" stroke="#FCEAF2" stroke-width="1"/>
+<rect x="2032" y="1593" width="40" height="40" rx="10" fill="#DB2777" stroke="#DB2777" stroke-width="1"/>
+<polyline points="2047,1603 2040,1613 2047,1623" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="2057,1603 2064,1613 2057,1623" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1132" y="1592" font-size="13" font-weight="700" fill="#DB2777" dominant-baseline="text-before-edge">STATE + PROVENANCE</text>
+<text x="1134" y="1638" font-size="23" font-weight="700" fill="#DB2777" dominant-baseline="text-before-edge">DATA CONTRACTS / OWNERSHIP</text>
+<text x="1134" y="1679" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Two versioned generic canaries: Hello and Thank you; existing frozen quality suites are preserved.</text>
+<text x="1134" y="1704" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Observed fields: HTTP status, response presence and elapsed latency.</text>
+<text x="1134" y="1729" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Raw answers, private error bodies and bearer credentials are not saved in reports.</text>
+<text x="1134" y="1754" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Per-tenant FileReportStore: atomic report JSON, run lookup, idempotency index and trend summaries.</text>
+<text x="1134" y="1779" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">A service-ready result is not proof that a real signed-in operator run has been completed.</text>
+<rect x="1112" y="1628" width="5" height="405" rx="2" fill="#DB2777" stroke="#DB2777" stroke-width="1"/>
+<rect x="2159" y="1586" width="980" height="470" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="2156" y="1580" width="980" height="470" rx="17" fill="white" stroke="#DB2777" stroke-width="2"/>
+<rect x="2157" y="1581" width="978" height="43" rx="16" fill="#FCEAF2" stroke="#FCEAF2" stroke-width="1"/>
+<rect x="2157" y="1604" width="978" height="21" rx="0" fill="#FCEAF2" stroke="#FCEAF2" stroke-width="1"/>
+<rect x="3078" y="1593" width="40" height="40" rx="10" fill="#DB2777" stroke="#DB2777" stroke-width="1"/>
+<polyline points="3093,1603 3086,1613 3093,1623" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="3103,1603 3110,1613 3103,1623" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="2178" y="1592" font-size="13" font-weight="700" fill="#DB2777" dominant-baseline="text-before-edge">GUARDRAILS</text>
+<text x="2180" y="1638" font-size="23" font-weight="700" fill="#DB2777" dominant-baseline="text-before-edge">LIMITS / FAILURE + RECOVERY</text>
+<text x="2180" y="1679" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">No redirects or environment proxies; fixed loopback origin; bounded response size and deadlines.</text>
+<text x="2180" y="1704" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Request-context tokens are isolated between concurrent callers; Query rechecks each real API call.</text>
+<text x="2180" y="1729" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Wrong tenant/role/mode/profile/model fails before case execution; errors/timeouts never become success.</text>
+<text x="2180" y="1754" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Canaries do not qualify internal plans, retrieval quality, provider cost or model token usage.</text>
+<text x="2180" y="1779" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">No automatic promotion, source-system writes or runtime configuration mutation.</text>
+<rect x="2158" y="1628" width="5" height="405" rx="2" fill="#DB2777" stroke="#DB2777" stroke-width="1"/>
+<text x="64" y="2080" font-size="17" font-weight="400" fill="#52647A" dominant-baseline="text-before-edge">CODE-DERIVED DESIGN  |  Detailed message sequences: Architecture_Notes.md  |  Colors identify ownership; arrows identify exchanges.</text>
+</svg>

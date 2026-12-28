@@ -1,0 +1,664 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2200 1560" width="2200" height="1560" font-family="Inter, Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <!-- Soft Light Background & Dot Grid -->
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC" />
+      <stop offset="55%" stop-color="#F1F5F9" />
+      <stop offset="100%" stop-color="#EEF2FF" />
+    </linearGradient>
+    <pattern id="dot-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#CBD5E1" opacity="0.55" />
+    </pattern>
+
+    <!-- Banner Header Gradient -->
+    <linearGradient id="hdr-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="50%" stop-color="#1E3A8A" />
+      <stop offset="100%" stop-color="#5B21B6" />
+    </linearGradient>
+
+    <!-- Badge Gradients -->
+    <linearGradient id="g-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+    <linearGradient id="g-indigo" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6366F1"/><stop offset="100%" stop-color="#4338CA"/></linearGradient>
+    <linearGradient id="g-purple" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#A855F7"/><stop offset="100%" stop-color="#6B21A8"/></linearGradient>
+    <linearGradient id="g-pink" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EC4899"/><stop offset="100%" stop-color="#BE185D"/></linearGradient>
+    <linearGradient id="g-rose" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F43F5E"/><stop offset="100%" stop-color="#BE123C"/></linearGradient>
+    <linearGradient id="g-orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F97316"/><stop offset="100%" stop-color="#C2410C"/></linearGradient>
+    <linearGradient id="g-amber" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#B45309"/></linearGradient>
+    <linearGradient id="g-teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#14B8A6"/><stop offset="100%" stop-color="#0F766E"/></linearGradient>
+    <linearGradient id="g-emerald" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#10B981"/><stop offset="100%" stop-color="#047857"/></linearGradient>
+    <linearGradient id="g-sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0EA5E9"/><stop offset="100%" stop-color="#0369A1"/></linearGradient>
+    <linearGradient id="g-slate" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#64748B"/><stop offset="100%" stop-color="#334155"/></linearGradient>
+    <linearGradient id="g-green" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22C55E"/><stop offset="100%" stop-color="#15803D"/></linearGradient>
+
+    <!-- Soft Drop Shadows -->
+    <filter id="card-shadow" x="-6%" y="-8%" width="112%" height="122%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4.5" flood-color="#0F172A" flood-opacity="0.08" />
+    </filter>
+    <filter id="soft-shadow" x="-3%" y="-3%" width="106%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.05" />
+    </filter>
+
+    <!-- Crisp Arrowheads -->
+    <marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/></marker>
+    <marker id="a-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/></marker>
+    <marker id="a-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/></marker>
+    <marker id="a-pink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#DB2777"/></marker>
+    <marker id="a-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/></marker>
+    <marker id="a-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/></marker>
+    <marker id="a-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker>
+    <marker id="a-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/></marker>
+
+    <!-- Custom Vector Icons (24x24, white stroke) -->
+    <g id="ic-user" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></g>
+    <g id="ic-globe" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13 13 0 0 1 0 18 13 13 0 0 1 0-18z"/></g>
+    <g id="ic-alb" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="12" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 12h9M7.5 11l9-4.5M7.5 13l9 4.5"/></g>
+    <g id="ic-shield" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3.5V12c0 4.8-3.4 8.2-8 9.5C7.4 20.2 4 16.8 4 12V6.5L12 3z"/><path d="M9 12l2 2 4-4"/></g>
+    <g id="ic-key" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="14.5" r="4"/><path d="M11.5 11.5L20 3M16.5 6.5L19 9M14 9l2.5 2.5"/></g>
+    <g id="ic-ui" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M3 9h18M8 9v9"/></g>
+    <g id="ic-sparkles" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z"/><circle cx="19" cy="5" r="1.2" fill="#FFFFFF"/><circle cx="5" cy="19" r="1.2" fill="#FFFFFF"/></g>
+    <g id="ic-lock" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/><circle cx="12" cy="16" r="1.2" fill="#FFFFFF"/></g>
+    <g id="ic-bot" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 4h6M2 14h2M20 14h2"/><circle cx="9.5" cy="13.5" r="1.2" fill="#FFFFFF"/><circle cx="14.5" cy="13.5" r="1.2" fill="#FFFFFF"/><path d="M9.5 17h5"/></g>
+    <g id="ic-upload" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></g>
+    <g id="ic-gear" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1-1.9 1.9-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V20h-2.6v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1-1.9-1.9.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H4v-2.6h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1 1.9-1.9.1.1a1.6 1.6 0 0 0 1.8.3 1.6 1.6 0 0 0 1-1.5V4h2.6v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1 1.9 1.9-.1.1a1.6 1.6 0 0 0-.3 1.8 1.6 1.6 0 0 0 1.5 1h.1V14h-.1a1.6 1.6 0 0 0-1.5 1z"/></g>
+    <g id="ic-relay" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h13M14 4l4 4-4 4"/><path d="M19 16H6M10 12l-4 4 4 4"/></g>
+    <g id="ic-clock" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2.5"/></g>
+    <g id="ic-check" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8.5 12l2.5 2.5 5-5.5"/></g>
+    <g id="ic-terminal" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3.5 3L7 15M12.5 15h4.5"/></g>
+    <g id="ic-brain" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/><circle cx="12" cy="12" r="1.5" fill="#FFFFFF"/></g>
+    <g id="ic-eye" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></g>
+    <g id="ic-ticket" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7z"/><path d="M9 10h6M9 14h4"/></g>
+    <g id="ic-jira" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 9-9 9-9-9 9-9z"/><path d="M12 8l4 4-4 4-4-4 4-4z"/></g>
+    <g id="ic-docs" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6V3z"/><path d="M14 3v5h5M9 12h7M9 16h5"/></g>
+    <g id="ic-queue" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="4" rx="1"/><rect x="3" y="11" width="18" height="4" rx="1"/><rect x="3" y="17" width="12" height="3" rx="1"/><path d="M18 18.5h3.5"/></g>
+    <g id="ic-db" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g>
+    <g id="ic-bolt" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"/></g>
+    <g id="ic-folder" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></g>
+    <g id="ic-pulse" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></g>
+    <g id="ic-box" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8.5 4.8v10.4L12 22l-8.5-4.8V6.8L12 2z"/><path d="M3.5 6.8L12 11.6l8.5-4.8M12 11.6V22"/></g>
+    <g id="ic-build" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.3-3.3a5 5 0 0 1-6.6 6.6L6.6 20.4a2 2 0 0 1-2.8-2.8l7.8-7.8a5 5 0 0 1 6.6-6.6l-3.5 3.1z"/></g>
+    <g id="ic-bucket" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6l1.5 13c.2 1.2 2.6 2 5.5 2s5.3-.8 5.5-2L19 6"/></g>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="2200" height="1560" fill="url(#bg-grad)" />
+  <rect width="2200" height="1560" fill="url(#dot-grid)" />
+
+  <!-- ==================== HEADER BANNER ==================== -->
+  <rect x="44" y="24" width="2112" height="90" rx="16" fill="url(#hdr-grad)" filter="url(#card-shadow)" />
+  <use href="#ic-sparkles" transform="translate(68,46) scale(1.9)" />
+  <text x="132" y="64" font-size="31" font-weight="800" fill="#FFFFFF" letter-spacing="-0.02em">Enterprise AI Platform — End-to-End Architecture</text>
+  <text x="132" y="94" font-size="15" font-weight="500" fill="#CBD5E1">
+    Governed RAG &amp; Conversational AI  ·  Central Field-Level ACL  ·  Async Ingestion &amp; Proactive Intelligence  ·  AWS ECS Fargate (ap-south-1)
+  </text>
+  <g transform="translate(1580,49)">
+    <rect x="0" y="0" width="256" height="40" rx="20" fill="#065F46" stroke="#34D399" stroke-width="1.3" />
+    <circle cx="22" cy="20" r="6" fill="#34D399" />
+    <text x="38" y="25" font-size="13.5" font-weight="700" fill="#ECFDF5">SNAPSHOT · task revision 25</text>
+
+    <rect x="272" y="0" width="140" height="40" rx="20" fill="#1E293B" stroke="#64748B" stroke-width="1" />
+    <text x="342" y="25" text-anchor="middle" font-size="13.5" font-weight="600" fill="#E2E8F0">4 vCPU · 16 GiB</text>
+
+    <rect x="428" y="0" width="122" height="40" rx="20" fill="#1E293B" stroke="#64748B" stroke-width="1" />
+    <text x="489" y="25" text-anchor="middle" font-size="13.5" font-weight="600" fill="#E2E8F0">28 Dec 2026</text>
+  </g>
+
+  <!-- ==================== ZONE CONTAINERS ==================== -->
+  <!-- Row 1 Zones -->
+  <rect x="44" y="152" width="320" height="142" rx="14" fill="#FFFFFF" fill-opacity="0.72" stroke="#93C5FD" stroke-width="1.8" stroke-dasharray="6 4" filter="url(#soft-shadow)" />
+  <rect x="64" y="139" width="140" height="25" rx="12.5" fill="url(#g-blue)" />
+  <text x="134" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="0.05em">CLIENTS &amp; UI</text>
+
+  <rect x="404" y="152" width="760" height="142" rx="14" fill="#EFF6FF" fill-opacity="0.78" stroke="#60A5FA" stroke-width="1.8" stroke-dasharray="6 4" filter="url(#soft-shadow)" />
+  <rect x="424" y="139" width="212" height="25" rx="12.5" fill="url(#g-indigo)" />
+  <text x="530" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="0.05em">AWS EDGE &amp; INGRESS</text>
+
+  <rect x="1204" y="152" width="952" height="142" rx="14" fill="#FFFBEB" fill-opacity="0.82" stroke="#F59E0B" stroke-width="1.8" stroke-dasharray="6 4" filter="url(#soft-shadow)" />
+  <rect x="1224" y="139" width="250" height="25" rx="12.5" fill="url(#g-amber)" />
+  <text x="1349" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="0.05em">IDENTITY &amp; ACCESS PLANE</text>
+
+  <!-- Row 2 Zone: ECS Fargate Task (spacious interior!) -->
+  <rect x="44" y="384" width="1496" height="534" rx="18" fill="#FFFFFF" fill-opacity="0.90" stroke="#EA580C" stroke-width="2.5" filter="url(#soft-shadow)" />
+  <rect x="68" y="368" width="560" height="30" rx="15" fill="url(#g-orange)" />
+  <use href="#ic-box" transform="translate(84,373) scale(0.84)" />
+  <text x="110" y="388" font-size="13" font-weight="800" fill="#FFFFFF" letter-spacing="0.03em">AWS ECS FARGATE TASK · eai-fargate-app:25 (10 Containers / 7 Images)</text>
+  <text x="1518" y="408" text-anchor="end" font-size="12.5" font-weight="600" fill="#9A3412">awsvpc loopback (127.0.0.1)  ·  40 GiB ephemeral  ·  non-root uid 10001</text>
+
+  <!-- Sub-band 2A: Serving -->
+  <rect x="66" y="422" width="1452" height="196" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4" />
+  <text x="86" y="444" font-size="12" font-weight="700" fill="#475569" letter-spacing="0.04em">SYNCHRONOUS SERVING, GROUNDED AI &amp; CENTRAL AUTHORIZATION</text>
+
+  <!-- Sub-band 2B: Workers -->
+  <rect x="66" y="704" width="1452" height="192" rx="12" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.4" />
+  <text x="86" y="726" font-size="12" font-weight="700" fill="#0F766E" letter-spacing="0.04em">ASYNC WORKERS, SCHEDULER, LIVE EVALUATION &amp; READ-ONLY LOG READER</text>
+
+  <!-- Right Column: AI Models & Sources -->
+  <rect x="1632" y="384" width="524" height="534" rx="18" fill="#FDF4FF" fill-opacity="0.82" stroke="#C084FC" stroke-width="2" stroke-dasharray="6 4" filter="url(#soft-shadow)" />
+  <rect x="1654" y="368" width="298" height="30" rx="15" fill="url(#g-purple)" />
+  <use href="#ic-sparkles" transform="translate(1669,373) scale(0.84)" />
+  <text x="1696" y="388" font-size="13" font-weight="800" fill="#FFFFFF" letter-spacing="0.03em">AI MODELS &amp; DATA SOURCES</text>
+
+  <!-- Row 3 Zones: SQS & Data/Storage -->
+  <rect x="44" y="1026" width="576" height="214" rx="14" fill="#FDF2F8" fill-opacity="0.88" stroke="#F472B6" stroke-width="1.8" stroke-dasharray="6 4" filter="url(#soft-shadow)" />
+  <rect x="64" y="1013" width="268" height="25" rx="12.5" fill="url(#g-pink)" />
+  <text x="198" y="1030" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="0.05em">AMAZON SQS (SSE-MANAGED)</text>
+
+  <rect x="664" y="1026" width="1492" height="214" rx="14" fill="#ECFDF5" fill-opacity="0.84" stroke="#34D399" stroke-width="1.8" stroke-dasharray="6 4" filter="url(#soft-shadow)" />
+  <rect x="684" y="1013" width="420" height="25" rx="12.5" fill="url(#g-emerald)" />
+  <text x="894" y="1030" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="0.05em">DATA, GOVERNANCE, STORAGE &amp; TELEMETRY (BACKEND ONLY)</text>
+
+  <!-- Row 4 Zone: CI/CD -->
+  <rect x="44" y="1290" width="2112" height="128" rx="14" fill="#FFFFFF" fill-opacity="0.90" stroke="#94A3B8" stroke-width="1.6" filter="url(#soft-shadow)" />
+  <rect x="64" y="1277" width="380" height="25" rx="12.5" fill="url(#g-slate)" />
+  <text x="254" y="1294" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="0.05em">BUILD, PROVENANCE &amp; RELEASE PIPELINE</text>
+
+  <!-- ==================== DEDICATED ROUTING LANES (ZERO OVERLAP!) ==================== -->
+  <!-- Corridor A (y=294..368) — 74px highway -->
+  <!-- 1: Browser -> CloudFront -> ALB -> UI -->
+  <path d="M 336 226 L 428 226" fill="none" stroke="#2563EB" stroke-width="2.8" marker-end="url(#a-blue)" />
+  <path d="M 754 226 L 814 226" fill="none" stroke="#2563EB" stroke-width="2.8" marker-end="url(#a-blue)" />
+  <path d="M 976 276 L 976 324 L 204 324 L 204 456" fill="none" stroke="#2563EB" stroke-width="2.8" marker-end="url(#a-blue)" />
+  <text x="590" y="317" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8">HTTP :80 → UI :8080 (allowlisted nginx routes)</text>
+
+  <!-- 2: PKCE Browser <-> ZITADEL (high clean arc above Row 1) -->
+  <path d="M 204 176 L 204 132 L 1460 132 L 1460 176" fill="none" stroke="#D97706" stroke-width="2.2" stroke-dasharray="7 4" marker-end="url(#a-amber)" />
+  <rect x="760" y="120" width="230" height="22" rx="11" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1" />
+  <text x="875" y="135" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B45309">2 · OIDC + PKCE Sign-In</text>
+
+  <!-- 4b: ACL -> ZITADEL (own lane y=348!) -->
+  <path d="M 1340 456 L 1340 348 L 1460 348 L 1460 276" fill="none" stroke="#F8FAFC" stroke-width="7" />
+  <path d="M 1340 456 L 1340 348 L 1460 348 L 1460 276" fill="none" stroke="#D97706" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#a-amber)" />
+  <text x="1400" y="341" text-anchor="middle" font-size="11" font-weight="600" fill="#B45309">Introspect</text>
+
+  <!-- Horizontal Serving Connections (Sub-band 2A, clean separate y tracks!) -->
+  <!-- 3: UI -> Query -->
+  <path d="M 322 528 L 392 528" fill="none" stroke="#2563EB" stroke-width="2.8" marker-end="url(#a-blue)" />
+  <!-- Query <-> Agent -->
+  <path d="M 702 528 L 766 528" fill="none" stroke="#DB2777" stroke-width="2.2" marker-end="url(#a-pink)" />
+  <!-- 4: Query -> ACL (routes just above Agent along y=432, wait: inside sub-band 2A above cards y=444 is empty? No cards start y=456, so use clean y=634 corridor below Query!) -->
+  <path d="M 596 600 L 596 632 L 1220 632 L 1220 600" fill="none" stroke="#F8FAFC" stroke-width="7" />
+  <path d="M 596 600 L 596 632 L 1220 632 L 1220 600" fill="none" stroke="#D97706" stroke-width="2.6" marker-end="url(#a-amber)" />
+  <text x="908" y="625" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B45309">4 · Central ACL Batch Check &amp; Policy Epochs</text>
+
+  <!-- Agent -> ACL -->
+  <path d="M 1030 528 L 1110 528" fill="none" stroke="#D97706" stroke-width="2.4" marker-end="url(#a-amber)" />
+
+  <!-- UI -> Agent (Corridor B track y=654) -->
+  <path d="M 244 600 L 244 654 L 898 654 L 898 600" fill="none" stroke="#F8FAFC" stroke-width="7" />
+  <path d="M 244 600 L 244 654 L 898 654 L 898 600" fill="none" stroke="#DB2777" stroke-width="2.2" marker-end="url(#a-pink)" />
+  <text x="415" y="648" text-anchor="middle" font-size="11" font-weight="700" fill="#BE185D">Intelligence Feed API</text>
+
+  <!-- UI -> Ingestion API (straight clean vertical down left edge) -->
+  <path d="M 140 600 L 140 742" fill="none" stroke="#0D9488" stroke-width="2.4" marker-end="url(#a-teal)" />
+
+  <!-- 8: Evaluation -> Query (Corridor B track y=678) -->
+  <path d="M 1126 742 L 1126 678 L 494 678 L 494 600" fill="none" stroke="#F8FAFC" stroke-width="7" />
+  <path d="M 1126 742 L 1126 678 L 494 678 L 494 600" fill="none" stroke="#059669" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#a-emerald)" />
+  <text x="720" y="672" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">8 · Live Query HTTP Canary (/v1/query)</text>
+
+  <!-- 5: Query -> Bedrock (clean highway x=1568 -> Bedrock y=476) -->
+  <path d="M 656 456 L 656 436 L 1568 436 L 1568 476 L 1656 476" fill="none" stroke="#F8FAFC" stroke-width="7" />
+  <path d="M 656 456 L 656 436 L 1568 436 L 1568 476 L 1656 476" fill="none" stroke="#7C3AED" stroke-width="2.6" marker-end="url(#a-purple)" />
+  <text x="1140" y="429" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6B21A8">5 · Bedrock Synthesis (≤20k tokens · egress-gated)</text>
+
+  <!-- Agent -> Bedrock -->
+  <path d="M 960 456 L 960 446 L 1554 446 L 1554 494 L 1656 494" fill="none" stroke="#7C3AED" stroke-width="1.9" marker-end="url(#a-purple)" />
+
+  <!-- Consumer -> Groq Vision (highway x=1596) -->
+  <path d="M 442 742 L 442 692 L 1596 692 L 1596 604 L 1656 604" fill="none" stroke="#F8FAFC" stroke-width="6" />
+  <path d="M 442 742 L 442 692 L 1596 692 L 1596 604 L 1656 604" fill="none" stroke="#9333EA" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a-purple)" />
+
+  <!-- ACL -> ServiceNow & Jira (right vertical lane x=1582) -->
+  <path d="M 1492 536 L 1582 536 L 1582 724 L 1656 724" fill="none" stroke="#F8FAFC" stroke-width="6" />
+  <path d="M 1492 536 L 1582 536 L 1582 724 L 1656 724" fill="none" stroke="#D97706" stroke-width="2.4" marker-end="url(#a-amber)" />
+  <path d="M 1582 724 L 1582 830 L 1656 830" fill="none" stroke="#D97706" stroke-width="2.2" marker-end="url(#a-amber)" />
+
+  <!-- Corridor C (y=918..1026) — 108px HIGHWAY! Every route gets its own clean Y lane! -->
+  <!-- Ingestion API -> SQS FIFO (Lane C1: x=178 straight down) -->
+  <path d="M 178 874 L 178 1062" fill="none" stroke="#0D9488" stroke-width="2.5" marker-end="url(#a-teal)" />
+
+  <!-- Scheduler -> SQS FIFO (Lane C2: y=946) -->
+  <path d="M 888 874 L 888 946 L 218 946 L 218 1062" fill="none" stroke="#0D9488" stroke-width="1.9" stroke-dasharray="6 4" marker-end="url(#a-teal)" />
+
+  <!-- 6: SQS FIFO -> Consumer (Lane C3: y=966) -->
+  <path d="M 272 1062 L 272 966 L 386 966 L 386 874" fill="none" stroke="#F8FAFC" stroke-width="6" />
+  <path d="M 272 1062 L 272 966 L 386 966 L 386 874" fill="none" stroke="#0D9488" stroke-width="2.6" marker-end="url(#a-teal)" />
+
+  <!-- Relay -> SQS Intel (Lane C4: y=988) -->
+  <path d="M 678 874 L 678 988 L 434 988 L 434 1062" fill="none" stroke="#F8FAFC" stroke-width="6" />
+  <path d="M 678 874 L 678 988 L 434 988 L 434 1062" fill="none" stroke="#DB2777" stroke-width="2.3" marker-end="url(#a-pink)" />
+
+  <!-- 7: SQS Intel -> Agent (clean corridor C5: y=1004 -> x=1530? No, route up right side of Relay at x=575 into Corridor B y=666 -> Agent x=940!) -->
+  <path d="M 520 1062 L 520 1004 L 574 1004 L 574 666 L 942 666 L 942 600" fill="none" stroke="#F8FAFC" stroke-width="6" />
+  <path d="M 520 1062 L 520 1004 L 574 1004 L 574 666 L 942 666 L 942 600" fill="none" stroke="#DB2777" stroke-width="2.3" marker-end="url(#a-pink)" />
+
+  <!-- Consumer -> PostgreSQL (Lane C2 right: y=936) -->
+  <path d="M 468 874 L 468 932 L 796 932 L 796 1062" fill="none" stroke="#F8FAFC" stroke-width="6" />
+  <path d="M 468 874 L 468 932 L 796 932 L 796 1062" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#a-emerald)" />
+
+  <!-- Query -> PostgreSQL (RO) -->
+  <path d="M 546 600 L 546 696 L 732 696 L 732 696 L 732 958 L 856 958 L 856 1062" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#a-emerald)" />
+
+  <!-- Consumer -> DynamoDB (Lane C3 right: y=974) -->
+  <path d="M 508 874 L 508 974 L 1226 974 L 1226 1062" fill="none" stroke="#F8FAFC" stroke-width="6" />
+  <path d="M 508 874 L 508 974 L 1226 974 L 1226 1062" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#a-blue)" />
+
+  <!-- 9: Log Reader -> EFS (clean straight-ish right drop) -->
+  <path d="M 1396 874 L 1396 956 L 1526 956 L 1526 1062" fill="none" stroke="#475569" stroke-width="2.3" marker-end="url(#a-slate)" />
+
+  <!-- CI/CD pipeline arrows (clean left to right) -->
+  <path d="M 358 1352 L 404 1352" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#a-slate)" />
+  <path d="M 702 1352 L 748 1352" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#a-slate)" />
+  <path d="M 1066 1352 L 1112 1352" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#a-slate)" />
+  <path d="M 1422 1352 L 1468 1352" fill="none" stroke="#EA580C" stroke-width="2.6" marker-end="url(#a-orange)" />
+  <path d="M 1778 1352 L 1824 1352" fill="none" stroke="#059669" stroke-width="2.6" marker-end="url(#a-emerald)" />
+
+  <!-- ==================== NUMBERED FLOW BADGES ==================== -->
+  <g font-size="11.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">
+    <circle cx="382" cy="226" r="13" fill="#2563EB"/><text x="382" y="230">1</text>
+    <circle cx="357" cy="528" r="13" fill="#2563EB"/><text x="357" y="532">3</text>
+    <circle cx="1568" cy="466" r="13" fill="#7C3AED"/><text x="1568" y="470">5</text>
+    <circle cx="328" cy="966" r="13" fill="#0D9488"/><text x="328" y="970">6</text>
+    <circle cx="574" cy="988" r="13" fill="#DB2777"/><text x="574" y="992">7</text>
+    <circle cx="1460" cy="956" r="13" fill="#475569"/><text x="1460" y="960">9</text>
+  </g>
+
+  <!-- ==================== ROW 1 CARDS ==================== -->
+  <!-- Users -->
+  <g filter="url(#card-shadow)">
+    <rect x="72" y="176" width="264" height="100" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.6" />
+    <rect x="90" y="200" width="50" height="50" rx="12" fill="url(#g-blue)" />
+    <use href="#ic-user" transform="translate(100,210) scale(1.24)" />
+    <text x="154" y="214" font-size="15.5" font-weight="800" fill="#0F172A">Users &amp; Operators</text>
+    <text x="154" y="236" font-size="12.5" fill="#475569">React 19 SPA · ECharts 6.1</text>
+    <text x="154" y="256" font-size="12" font-weight="600" fill="#2563EB">PKCE · In-memory JWT</text>
+  </g>
+
+  <!-- CloudFront -->
+  <g filter="url(#card-shadow)">
+    <rect x="428" y="176" width="326" height="100" rx="12" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.6" />
+    <rect x="446" y="200" width="50" height="50" rx="12" fill="url(#g-purple)" />
+    <use href="#ic-globe" transform="translate(456,210) scale(1.24)" />
+    <text x="510" y="214" font-size="15.5" font-weight="800" fill="#0F172A">Amazon CloudFront</text>
+    <text x="510" y="236" font-size="12.5" fill="#475569">Public edge distribution</text>
+    <text x="510" y="256" font-size="12" font-weight="600" fill="#7C3AED">HTTPS Redirect · HTTP/2 · TTL=0</text>
+  </g>
+
+  <!-- ALB -->
+  <g filter="url(#card-shadow)">
+    <rect x="814" y="176" width="322" height="100" rx="12" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.6" />
+    <rect x="832" y="200" width="50" height="50" rx="12" fill="url(#g-indigo)" />
+    <use href="#ic-alb" transform="translate(842,210) scale(1.24)" />
+    <text x="896" y="214" font-size="15.5" font-weight="800" fill="#0F172A">Application Load Balancer</text>
+    <text x="896" y="236" font-size="12.5" fill="#475569">eai-app · HTTP:80 → UI :8080</text>
+    <text x="896" y="256" font-size="12" font-weight="600" fill="#4338CA">CF Prefix List: AWS-managed prefix list</text>
+  </g>
+
+  <!-- ZITADEL -->
+  <g filter="url(#card-shadow)">
+    <rect x="1232" y="176" width="456" height="100" rx="12" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.7" />
+    <rect x="1250" y="200" width="50" height="50" rx="12" fill="url(#g-amber)" />
+    <use href="#ic-shield" transform="translate(1260,210) scale(1.24)" />
+    <text x="1314" y="214" font-size="15.5" font-weight="800" fill="#0F172A">ZITADEL Cloud (OIDC / OAuth2)</text>
+    <text x="1314" y="236" font-size="12.5" fill="#475569">Configured OIDC identity provider</text>
+    <text x="1314" y="256" font-size="12" font-weight="600" fill="#B45309">Tenant-bound identity · Introspection · Roles</text>
+  </g>
+
+  <!-- IAM Roles -->
+  <g filter="url(#card-shadow)">
+    <rect x="1720" y="176" width="408" height="100" rx="12" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.7" />
+    <rect x="1738" y="200" width="50" height="50" rx="12" fill="url(#g-rose)" />
+    <use href="#ic-key" transform="translate(1748,210) scale(1.24)" />
+    <text x="1802" y="214" font-size="15.5" font-weight="800" fill="#0F172A">AWS IAM Roles</text>
+    <text x="1802" y="236" font-size="12.5" fill="#475569">Execution Role: ECR · CW Logs · 5 Secrets</text>
+    <text x="1802" y="256" font-size="12.5" fill="#475569">Shared Task Role: EFS · SQS · DDB · Bedrock</text>
+  </g>
+
+  <!-- ==================== ROW 2A: SERVING SERVICES ==================== -->
+  <!-- UI -->
+  <g filter="url(#card-shadow)">
+    <rect x="86" y="456" width="236" height="144" rx="12" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="1.8" />
+    <rect x="86" y="456" width="236" height="8" rx="4" fill="url(#g-sky)" />
+    <rect x="104" y="478" width="44" height="44" rx="10" fill="url(#g-sky)" />
+    <use href="#ic-ui" transform="translate(114,488) scale(1.04)" />
+    <text x="160" y="496" font-size="15" font-weight="800" fill="#0F172A">ui · nginx 1.30.9</text>
+    <text x="160" y="515" font-size="12" fill="#64748B">:8080 · 256 MiB</text>
+    <text x="104" y="544" font-size="12" fill="#334155">• Chat · Explorer · Studio</text>
+    <text x="104" y="564" font-size="12" fill="#334155">• Feed · Ops · auth_request</text>
+    <rect x="104" y="576" width="96" height="16" rx="8" fill="#DCFCE7" />
+    <text x="152" y="588" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">● ESSENTIAL</text>
+  </g>
+
+  <!-- Query -->
+  <g filter="url(#card-shadow)">
+    <rect x="392" y="456" width="310" height="144" rx="12" fill="#FFFFFF" stroke="#60A5FA" stroke-width="2" />
+    <rect x="392" y="456" width="310" height="8" rx="4" fill="url(#g-blue)" />
+    <rect x="410" y="478" width="44" height="44" rx="10" fill="url(#g-blue)" />
+    <use href="#ic-sparkles" transform="translate(420,488) scale(1.04)" />
+    <text x="466" y="496" font-size="15" font-weight="800" fill="#0F172A">query · v0.11.8 (RO)</text>
+    <text x="466" y="515" font-size="12" fill="#64748B">:8090 · 4096 MiB · corpus reader</text>
+    <text x="410" y="544" font-size="12" fill="#334155">• LangGraph + LangChain + DSPy</text>
+    <text x="410" y="564" font-size="12" fill="#334155">• bge-small + MiniLM · ops-authorize</text>
+    <rect x="410" y="576" width="88" height="16" rx="8" fill="#DCFCE7" />
+    <text x="454" y="588" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">● HEALTHY</text>
+    <rect x="506" y="576" width="128" height="16" rx="8" fill="#DBEAFE" />
+    <text x="570" y="588" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E40AF">≤20k TOKENS</text>
+  </g>
+
+  <!-- Agent -->
+  <g filter="url(#card-shadow)">
+    <rect x="766" y="456" width="264" height="144" rx="12" fill="#FFFFFF" stroke="#F472B6" stroke-width="1.8" />
+    <rect x="766" y="456" width="264" height="8" rx="4" fill="url(#g-pink)" />
+    <rect x="784" y="478" width="44" height="44" rx="10" fill="url(#g-pink)" />
+    <use href="#ic-bot" transform="translate(794,488) scale(1.04)" />
+    <text x="840" y="496" font-size="15" font-weight="800" fill="#0F172A">agent · v0.1.0</text>
+    <text x="840" y="515" font-size="12" fill="#64748B">:8092 · 2048 MiB</text>
+    <text x="784" y="544" font-size="12" fill="#334155">• Proactive Investigations</text>
+    <text x="784" y="564" font-size="12" fill="#334155">• Feed · Alerts · Reanalyze</text>
+    <rect x="784" y="576" width="88" height="16" rx="8" fill="#DCFCE7" />
+    <text x="828" y="588" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">● HEALTHY</text>
+  </g>
+
+  <!-- Access Control -->
+  <g filter="url(#card-shadow)">
+    <rect x="1110" y="456" width="382" height="144" rx="12" fill="#FFFFFF" stroke="#FBBF24" stroke-width="2" />
+    <rect x="1110" y="456" width="382" height="8" rx="4" fill="url(#g-amber)" />
+    <rect x="1128" y="478" width="44" height="44" rx="10" fill="url(#g-amber)" />
+    <use href="#ic-lock" transform="translate(1138,488) scale(1.04)" />
+    <text x="1184" y="496" font-size="15" font-weight="800" fill="#0F172A">access-control · v0.1.3</text>
+    <text x="1184" y="515" font-size="12" fill="#64748B">:8091 · 1024 MiB · central PDP</text>
+    <text x="1128" y="544" font-size="12" fill="#334155">• Policy Decisions &amp; Signed Scope Tokens</text>
+    <text x="1128" y="564" font-size="12" fill="#334155">• DB Epoch Cache (300s) · Native SN &amp; Jira ACLs</text>
+    <rect x="1128" y="576" width="88" height="16" rx="8" fill="#DCFCE7" />
+    <text x="1172" y="588" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">● HEALTHY</text>
+    <rect x="1224" y="576" width="124" height="16" rx="8" fill="#FEF3C7" />
+    <text x="1286" y="588" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E">FAIL-CLOSED</text>
+  </g>
+
+  <!-- ==================== ROW 2B: WORKERS, EVAL & LOGS ==================== -->
+  <!-- Ingestion API -->
+  <g filter="url(#card-shadow)">
+    <rect x="86" y="742" width="212" height="132" rx="12" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.6" />
+    <rect x="102" y="760" width="40" height="40" rx="10" fill="url(#g-teal)" />
+    <use href="#ic-upload" transform="translate(111,769) scale(0.95)" />
+    <text x="152" y="776" font-size="14" font-weight="800" fill="#0F172A">ingestion-api</text>
+    <text x="152" y="794" font-size="11.8" fill="#64748B">:8081 · 1024 MiB</text>
+    <text x="102" y="824" font-size="12" fill="#334155">Control plane API</text>
+    <text x="102" y="844" font-size="12" fill="#334155">Publishes SQS FIFO</text>
+    <text x="102" y="864" font-size="11.5" font-weight="700" fill="#15803D">● HEALTHY</text>
+  </g>
+
+  <!-- Ingestion Consumer -->
+  <g filter="url(#card-shadow)">
+    <rect x="326" y="742" width="248" height="132" rx="12" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.8" />
+    <rect x="342" y="760" width="40" height="40" rx="10" fill="url(#g-teal)" />
+    <use href="#ic-gear" transform="translate(351,769) scale(0.95)" />
+    <text x="392" y="776" font-size="14" font-weight="800" fill="#0F172A">ingestion-consumer</text>
+    <text x="392" y="794" font-size="11.8" fill="#64748B">4096 MiB · Fenced lease</text>
+    <text x="342" y="824" font-size="12" fill="#334155">PDF/DOCX/XLSX · RapidOCR</text>
+    <text x="342" y="844" font-size="12" fill="#334155">384d CPU embed · Outbox</text>
+    <text x="342" y="864" font-size="11.5" font-weight="700" fill="#15803D">● RUNNING</text>
+  </g>
+
+  <!-- Intel Relay -->
+  <g filter="url(#card-shadow)">
+    <rect x="602" y="742" width="174" height="132" rx="12" fill="#FFFFFF" stroke="#F472B6" stroke-width="1.6" />
+    <rect x="618" y="760" width="40" height="40" rx="10" fill="url(#g-pink)" />
+    <use href="#ic-relay" transform="translate(627,769) scale(0.95)" />
+    <text x="668" y="776" font-size="14" font-weight="800" fill="#0F172A">intel-relay</text>
+    <text x="668" y="794" font-size="11.8" fill="#64748B">512 MiB</text>
+    <text x="618" y="824" font-size="12" fill="#334155">Outbox → SQS</text>
+    <text x="618" y="844" font-size="12" fill="#334155">Intel publisher</text>
+    <text x="618" y="864" font-size="11.5" font-weight="700" fill="#15803D">● RUNNING</text>
+  </g>
+
+  <!-- Scheduler -->
+  <g filter="url(#card-shadow)">
+    <rect x="804" y="742" width="178" height="132" rx="12" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.6" />
+    <rect x="820" y="760" width="40" height="40" rx="10" fill="url(#g-teal)" />
+    <use href="#ic-clock" transform="translate(829,769) scale(0.95)" />
+    <text x="870" y="776" font-size="14" font-weight="800" fill="#0F172A">scheduler</text>
+    <text x="870" y="794" font-size="11.8" fill="#64748B">512 MiB</text>
+    <text x="820" y="824" font-size="12" fill="#334155">Daily 86,400s</text>
+    <text x="820" y="844" font-size="12" fill="#334155">Reconcile jobs</text>
+    <text x="820" y="864" font-size="11.5" font-weight="700" fill="#15803D">● RUNNING</text>
+  </g>
+
+  <!-- Evaluation -->
+  <g filter="url(#card-shadow)">
+    <rect x="1010" y="742" width="236" height="132" rx="12" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.8" />
+    <rect x="1026" y="760" width="40" height="40" rx="10" fill="url(#g-emerald)" />
+    <use href="#ic-check" transform="translate(1035,769) scale(0.95)" />
+    <text x="1076" y="776" font-size="14" font-weight="800" fill="#0F172A">evaluation · v0.1.0</text>
+    <text x="1076" y="794" font-size="11.8" fill="#64748B">:8093 · 512 MiB</text>
+    <text x="1026" y="824" font-size="12" fill="#334155">Live Query HTTP canary</text>
+    <text x="1026" y="844" font-size="12" fill="#334155">approved_live · trends</text>
+    <text x="1026" y="864" font-size="11.5" font-weight="700" fill="#15803D">● HEALTHY (/readyz)</text>
+  </g>
+
+  <!-- Log Reader -->
+  <g filter="url(#card-shadow)">
+    <rect x="1274" y="742" width="218" height="132" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6" />
+    <rect x="1290" y="760" width="40" height="40" rx="10" fill="url(#g-slate)" />
+    <use href="#ic-terminal" transform="translate(1299,769) scale(0.95)" />
+    <text x="1340" y="776" font-size="14" font-weight="800" fill="#0F172A">log-reader</text>
+    <text x="1340" y="794" font-size="11.8" fill="#64748B">:8094 · 1536 MiB</text>
+    <text x="1290" y="824" font-size="12" fill="#334155">Node 26 · EFS RO</text>
+    <text x="1290" y="844" font-size="12" fill="#334155">Logs &amp; Insights API</text>
+    <text x="1290" y="864" font-size="11.5" font-weight="700" fill="#15803D">● RUNNING</text>
+  </g>
+
+  <!-- ==================== RIGHT COLUMN: AI & SOURCES ==================== -->
+  <!-- Bedrock -->
+  <g filter="url(#card-shadow)">
+    <rect x="1656" y="426" width="474" height="106" rx="13" fill="#FFFFFF" stroke="#C084FC" stroke-width="2" />
+    <rect x="1676" y="454" width="50" height="50" rx="12" fill="url(#g-purple)" />
+    <use href="#ic-brain" transform="translate(1686,464) scale(1.24)" />
+    <text x="1742" y="466" font-size="16" font-weight="800" fill="#0F172A">Amazon Bedrock (ap-south-1)</text>
+    <text x="1742" y="489" font-size="13" font-weight="600" fill="#6B21A8">openai.gpt-oss-20b-1:0</text>
+    <text x="1742" y="512" font-size="12" fill="#475569">Shared model gateway · 20,000-token ceiling · Egress-gated</text>
+  </g>
+
+  <!-- Groq Vision -->
+  <g filter="url(#card-shadow)">
+    <rect x="1656" y="558" width="474" height="90" rx="13" fill="#FFFFFF" stroke="#E879F9" stroke-width="1.6" />
+    <rect x="1676" y="581" width="46" height="46" rx="11" fill="url(#g-pink)" />
+    <use href="#ic-eye" transform="translate(1686,591) scale(1.1)" />
+    <text x="1738" y="598" font-size="15" font-weight="800" fill="#0F172A">Groq Vision (Document OCR)</text>
+    <text x="1738" y="620" font-size="12.5" fill="#475569">qwen/qwen3.8-27b · classification policy · record_partial</text>
+  </g>
+
+  <!-- ServiceNow -->
+  <g filter="url(#card-shadow)">
+    <rect x="1656" y="674" width="474" height="94" rx="13" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.8" />
+    <rect x="1676" y="698" width="46" height="46" rx="11" fill="url(#g-green)" />
+    <use href="#ic-ticket" transform="translate(1686,708) scale(1.1)" />
+    <text x="1738" y="710" font-size="15" font-weight="800" fill="#0F172A">ServiceNow PDI (Active Source)</text>
+    <text x="1738" y="732" font-size="12.5" fill="#475569">incident · problem · change · req · ritm · attachments</text>
+    <text x="1738" y="752" font-size="12" font-weight="600" fill="#15803D">Native access-check · work_notes / comments gated</text>
+  </g>
+
+  <!-- Jira -->
+  <g filter="url(#card-shadow)">
+    <rect x="1656" y="792" width="474" height="68" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6" />
+    <rect x="1676" y="806" width="40" height="40" rx="10" fill="url(#g-blue)" />
+    <use href="#ic-jira" transform="translate(1685,815) scale(0.95)" />
+    <text x="1730" y="823" font-size="14.5" font-weight="800" fill="#0F172A">Jira Cloud (Active Source)</text>
+    <text x="1730" y="843" font-size="12" fill="#475569">Issues &amp; comments · per-ticket ACL verified</text>
+  </g>
+
+  <!-- Gated Sources -->
+  <rect x="1656" y="874" width="474" height="32" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-dasharray="4 3" stroke-width="1.3" />
+  <text x="1893" y="895" text-anchor="middle" font-size="12" font-weight="600" fill="#64748B">Library-ready (gated): Confluence · SharePoint · Managed Docs</text>
+
+  <!-- ==================== ROW 3: SQS + DATA & STORAGE ==================== -->
+  <!-- SQS Ingestion -->
+  <g filter="url(#card-shadow)">
+    <rect x="68" y="1062" width="256" height="156" rx="12" fill="#FFFFFF" stroke="#F472B6" stroke-width="1.7" />
+    <rect x="86" y="1080" width="44" height="44" rx="11" fill="url(#g-pink)" />
+    <use href="#ic-queue" transform="translate(96,1090) scale(1.04)" />
+    <text x="142" y="1098" font-size="15" font-weight="800" fill="#0F172A">Ingestion Queue</text>
+    <text x="142" y="1117" font-size="12" font-weight="600" fill="#BE185D">FIFO (.fifo) · SSE</text>
+    <text x="86" y="1148" font-size="12.2" fill="#334155">• Visibility: 600s · maxReceive: 5</text>
+    <text x="86" y="1170" font-size="12.2" fill="#334155">• Minimal trigger IDs only</text>
+    <text x="86" y="1196" font-size="12" font-weight="700" fill="#B45309">↳ Ingestion DLQ (14 days)</text>
+  </g>
+
+  <!-- SQS Intelligence -->
+  <g filter="url(#card-shadow)">
+    <rect x="344" y="1062" width="254" height="156" rx="12" fill="#FFFFFF" stroke="#F472B6" stroke-width="1.7" />
+    <rect x="362" y="1080" width="44" height="44" rx="11" fill="url(#g-rose)" />
+    <use href="#ic-queue" transform="translate(372,1090) scale(1.04)" />
+    <text x="418" y="1098" font-size="15" font-weight="800" fill="#0F172A">Intelligence Queue</text>
+    <text x="418" y="1117" font-size="12" font-weight="600" fill="#BE123C">Standard · SSE</text>
+    <text x="362" y="1148" font-size="12.2" fill="#334155">• Visibility: 600s · maxReceive: 5</text>
+    <text x="362" y="1170" font-size="12.2" fill="#334155">• Outbox revision events</text>
+    <text x="362" y="1196" font-size="12" font-weight="700" fill="#B45309">↳ Intel DLQ (14 days)</text>
+  </g>
+
+  <!-- PostgreSQL / Neon -->
+  <g filter="url(#card-shadow)">
+    <rect x="688" y="1062" width="372" height="156" rx="12" fill="#FFFFFF" stroke="#34D399" stroke-width="2" />
+    <rect x="706" y="1080" width="46" height="46" rx="11" fill="url(#g-blue)" />
+    <use href="#ic-db" transform="translate(716,1090) scale(1.08)" />
+    <text x="766" y="1098" font-size="15.5" font-weight="800" fill="#0F172A">PostgreSQL / Neon</text>
+    <text x="766" y="1118" font-size="12" font-weight="600" fill="#047857">Strictly behind backend APIs</text>
+    <text x="706" y="1148" font-size="12.2" fill="#334155">• <tspan font-weight="700">eai_corpus</tspan>: docs, chunks, 384d vectors</text>
+    <text x="706" y="1170" font-size="12.2" fill="#334155">• <tspan font-weight="700">eai_query</tspan>: chats, turns, bindings</text>
+    <text x="706" y="1192" font-size="12.2" fill="#334155">• <tspan font-weight="700">eai_acl</tspan>: policy epochs, outbox, findings</text>
+  </g>
+
+  <!-- DynamoDB -->
+  <g filter="url(#card-shadow)">
+    <rect x="1086" y="1062" width="286" height="156" rx="12" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.6" />
+    <rect x="1104" y="1080" width="44" height="44" rx="11" fill="url(#g-indigo)" />
+    <use href="#ic-bolt" transform="translate(1114,1090) scale(1.04)" />
+    <text x="1160" y="1098" font-size="15" font-weight="800" fill="#0F172A">Amazon DynamoDB</text>
+    <text x="1160" y="1117" font-size="12" fill="#64748B">3 Managed Tables</text>
+    <text x="1104" y="1148" font-size="12.2" fill="#334155">• governance-events (365d)</text>
+    <text x="1104" y="1170" font-size="12.2" fill="#334155">• observability-dev (30–180d)</text>
+    <text x="1104" y="1192" font-size="12.2" fill="#334155">• ingestion-job-status (90d)</text>
+  </g>
+
+  <!-- EFS -->
+  <g filter="url(#card-shadow)">
+    <rect x="1398" y="1062" width="268" height="156" rx="12" fill="#FFFFFF" stroke="#34D399" stroke-width="1.6" />
+    <rect x="1416" y="1080" width="44" height="44" rx="11" fill="url(#g-emerald)" />
+    <use href="#ic-folder" transform="translate(1426,1090) scale(1.04)" />
+    <text x="1472" y="1098" font-size="15" font-weight="800" fill="#0F172A">Amazon EFS (TLS)</text>
+    <text x="1472" y="1117" font-size="11.5" fill="#64748B">Deployment-specific filesystem</text>
+    <text x="1416" y="1148" font-size="12.2" fill="#334155">• /mnt/efs/logs (AP-1, RO)</text>
+    <text x="1416" y="1170" font-size="12.2" fill="#334155">• /mnt/efs/artifacts (AP-2)</text>
+    <text x="1416" y="1194" font-size="12" font-weight="600" fill="#047857">IAM-Authorized Access Points</text>
+  </g>
+
+  <!-- Secrets Manager -->
+  <g filter="url(#card-shadow)">
+    <rect x="1692" y="1062" width="214" height="156" rx="12" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.6" />
+    <rect x="1710" y="1080" width="42" height="42" rx="10" fill="url(#g-rose)" />
+    <use href="#ic-key" transform="translate(1720,1090) scale(0.98)" />
+    <text x="1762" y="1098" font-size="14.5" font-weight="800" fill="#0F172A">Secrets Mgr</text>
+    <text x="1762" y="1117" font-size="11.5" fill="#64748B">5 App Records</text>
+    <text x="1710" y="1148" font-size="12" fill="#334155">Injected at start</text>
+    <text x="1710" y="1170" font-size="12" fill="#334155">0 secrets in git</text>
+    <text x="1710" y="1192" font-size="12" fill="#334155">or image layers</text>
+  </g>
+
+  <!-- CloudWatch -->
+  <g filter="url(#card-shadow)">
+    <rect x="1932" y="1062" width="200" height="156" rx="12" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.6" />
+    <rect x="1950" y="1080" width="42" height="42" rx="10" fill="url(#g-orange)" />
+    <use href="#ic-pulse" transform="translate(1960,1090) scale(0.98)" />
+    <text x="2002" y="1098" font-size="14.5" font-weight="800" fill="#0F172A">CloudWatch</text>
+    <text x="2002" y="1117" font-size="11.5" fill="#64748B">14-day logs</text>
+    <text x="1950" y="1148" font-size="12" fill="#334155">/ecs/eai-fargate-</text>
+    <text x="1950" y="1170" font-size="12" fill="#334155">app stdout/stderr</text>
+    <text x="1950" y="1194" font-size="11.8" font-weight="600" fill="#C2410C">Live streams</text>
+  </g>
+
+  <!-- ==================== ROW 4: CI/CD CARDS ==================== -->
+  <g filter="url(#soft-shadow)">
+    <rect x="64" y="1316" width="294" height="74" rx="11" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+    <rect x="80" y="1332" width="42" height="42" rx="10" fill="url(#g-slate)" />
+    <use href="#ic-docs" transform="translate(90,1342) scale(0.98)" />
+    <text x="134" y="1350" font-size="14" font-weight="800" fill="#0F172A">27 Wheels + UI Source</text>
+    <text x="134" y="1370" font-size="12" fill="#475569">6 services · 22 framework libs</text>
+  </g>
+
+  <g filter="url(#soft-shadow)">
+    <rect x="404" y="1316" width="298" height="74" rx="11" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5" />
+    <rect x="420" y="1332" width="42" height="42" rx="10" fill="url(#g-green)" />
+    <use href="#ic-bucket" transform="translate(430,1342) scale(0.98)" />
+    <text x="474" y="1350" font-size="14" font-weight="800" fill="#0F172A">Amazon S3 (SSE-S3)</text>
+    <text x="474" y="1370" font-size="12" fill="#475569">source-simple.zip · SHA-256</text>
+  </g>
+
+  <g filter="url(#soft-shadow)">
+    <rect x="748" y="1316" width="318" height="74" rx="11" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5" />
+    <rect x="764" y="1332" width="42" height="42" rx="10" fill="url(#g-blue)" />
+    <use href="#ic-build" transform="translate(774,1342) scale(0.98)" />
+    <text x="818" y="1350" font-size="14" font-weight="800" fill="#0F172A">AWS CodeBuild (AMD64)</text>
+    <text x="818" y="1370" font-size="12" fill="#475569">Py 3.12 · torch+cpu · Node 26</text>
+  </g>
+
+  <g filter="url(#soft-shadow)">
+    <rect x="1112" y="1316" width="310" height="74" rx="11" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5" />
+    <rect x="1128" y="1332" width="42" height="42" rx="10" fill="url(#g-orange)" />
+    <use href="#ic-box" transform="translate(1138,1342) scale(0.98)" />
+    <text x="1182" y="1350" font-size="14" font-weight="800" fill="#0F172A">Amazon ECR (Immutable)</text>
+    <text x="1182" y="1370" font-size="12" fill="#475569">7 repos · @sha256 digests</text>
+  </g>
+
+  <g filter="url(#soft-shadow)">
+    <rect x="1468" y="1316" width="310" height="74" rx="11" fill="#FFF7ED" stroke="#FB923C" stroke-width="1.6" />
+    <rect x="1484" y="1332" width="42" height="42" rx="10" fill="url(#g-orange)" />
+    <use href="#ic-gear" transform="translate(1494,1342) scale(0.98)" />
+    <text x="1538" y="1350" font-size="14" font-weight="800" fill="#0F172A">ECS Rolling Deploy</text>
+    <text x="1538" y="1370" font-size="12" fill="#475569">eai-fargate-app:25 · Rollback</text>
+  </g>
+
+  <g filter="url(#soft-shadow)">
+    <rect x="1824" y="1316" width="310" height="74" rx="11" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.6" />
+    <rect x="1840" y="1332" width="42" height="42" rx="10" fill="url(#g-emerald)" />
+    <use href="#ic-check" transform="translate(1850,1342) scale(0.98)" />
+    <text x="1894" y="1350" font-size="14" font-weight="800" fill="#0F172A">Verified Healthy</text>
+    <text x="1894" y="1370" font-size="12" font-weight="600" fill="#15803D">7× HTTP 200 · 4× HTTP 401 OK</text>
+  </g>
+
+  <!-- ==================== FOOTER LEGEND ==================== -->
+  <rect x="44" y="1456" width="2112" height="72" rx="14" fill="#0F172A" />
+  <g font-size="13" font-weight="600" fill="#E2E8F0">
+    <circle cx="80" cy="1492" r="11" fill="#2563EB"/><text x="80" y="1496" text-anchor="middle" font-size="11.5" fill="#FFF">1</text>
+    <text x="98" y="1497">HTTPS Edge</text>
+
+    <circle cx="222" cy="1492" r="11" fill="#D97706"/><text x="222" y="1496" text-anchor="middle" font-size="11.5" fill="#FFF">2</text>
+    <text x="240" y="1497">PKCE Auth</text>
+
+    <circle cx="360" cy="1492" r="11" fill="#2563EB"/><text x="360" y="1496" text-anchor="middle" font-size="11.5" fill="#FFF">3</text>
+    <text x="378" y="1497">Proxy → Query</text>
+
+    <circle cx="526" cy="1492" r="11" fill="#D97706"/><text x="526" y="1496" text-anchor="middle" font-size="11.5" fill="#FFF">4</text>
+    <text x="544" y="1497">Central Field ACL</text>
+
+    <circle cx="716" cy="1492" r="11" fill="#7C3AED"/><text x="716" y="1496" text-anchor="middle" font-size="11.5" fill="#FFF">5</text>
+    <text x="734" y="1497">Bedrock Synthesis</text>
+
+    <circle cx="914" cy="1492" r="11" fill="#0D9488"/><text x="914" y="1496" text-anchor="middle" font-size="11.5" fill="#FFF">6</text>
+    <text x="932" y="1497">SQS FIFO Ingest</text>
+
+    <circle cx="1096" cy="1492" r="11" fill="#DB2777"/><text x="1096" y="1496" text-anchor="middle" font-size="11.5" fill="#FFF">7</text>
+    <text x="1114" y="1497">Outbox → Agent</text>
+
+    <circle cx="1276" cy="1492" r="11" fill="#059669"/><text x="1276" y="1496" text-anchor="middle" font-size="11.5" fill="#FFF">8</text>
+    <text x="1294" y="1497">Live Query Eval</text>
+
+    <circle cx="1454" cy="1492" r="11" fill="#475569"/><text x="1454" y="1496" text-anchor="middle" font-size="11.5" fill="#FFF">9</text>
+    <text x="1472" y="1497">Read-Only EFS Logs</text>
+
+    <rect x="1668" y="1474" width="460" height="36" rx="18" fill="#1E293B" stroke="#334155" />
+    <text x="1898" y="1497" text-anchor="middle" font-size="12.5" font-weight="600" fill="#93C5FD">
+      Read-only Query Runtime  ·  Fail-Closed ACL  ·  Immutable ECR Digests
+    </text>
+  </g>
+</svg>

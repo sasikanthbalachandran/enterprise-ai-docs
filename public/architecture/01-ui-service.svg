@@ -1,0 +1,337 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3200" height="2150" viewBox="0 0 3200 2150" role="img" aria-labelledby="title desc">
+<title id="title">01  UI / Enterprise Workspace</title>
+<desc id="desc">React + TypeScript | eai-ui 1.0.4 | Browser application; backend APIs remain the enforcement boundary</desc>
+<style>text{font-family:"Segoe UI",Arial,sans-serif} .edge{stroke-linejoin:round;stroke-linecap:round}</style>
+<rect width="3200" height="2150" fill="#F6F8FC"/>
+<defs><linearGradient id="hero" x2="1" y2="0"><stop stop-color="#101E37"/><stop offset="1" stop-color="#174F65"/></linearGradient><filter id="shadow" x="-10%" y="-10%" width="125%" height="135%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#17334C" flood-opacity="0.12"/></filter></defs>
+<defs><linearGradient id="colorful-header"><stop stop-color="#0F172A"/><stop offset=".5" stop-color="#1E3A8A"/><stop offset="1" stop-color="#5B21B6"/></linearGradient><pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#CBD5E1" opacity=".6"/></pattern></defs><rect width="3200" height="2150" fill="url(#dots)"/>
+<rect x="32" y="20" width="3136" height="125" rx="20" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1"/>
+<rect x="32" y="20" width="3136" height="125" rx="20" fill="url(#colorful-header)"/>
+<text x="64" y="34" font-size="14" font-weight="700" fill="#CBD5E1" dominant-baseline="text-before-edge">ENTERPRISE AI  /  IMPLEMENTATION BLUEPRINT</text>
+<text x="64" y="61" font-size="34" font-weight="700" fill="white" dominant-baseline="text-before-edge">01  UI  |  Enterprise Workspace</text>
+<text x="64" y="108" font-size="18" font-weight="400" fill="#E2E8F0" dominant-baseline="text-before-edge">Browser session, role-aware workspace, API routing, evidence presentation and real-time card refresh</text>
+<text x="2450" y="40" font-size="16" font-weight="700" fill="#C7D2FE" dominant-baseline="text-before-edge">REACT + TYPESCRIPT  |  LOCAL 5173  /  CLOUD 8080</text>
+<text x="64" y="165" font-size="18" font-weight="700" fill="#2563EB" dominant-baseline="text-before-edge">COMPONENT TOPOLOGY + DATA FLOWS</text>
+<text x="64" y="195" font-size="17" font-weight="400" fill="#52647A" dominant-baseline="text-before-edge">Follow the labeled arrows through the service core. Surrounding collaborators show identity, policy, data and output boundaries.</text>
+<rect x="610" y="400" width="1720" height="1110" rx="24" fill="#EAF1FF" stroke="#2563EB" stroke-width="2" stroke-dasharray="8 5"/>
+<rect x="630" y="384" width="650" height="36" rx="18" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<text x="648" y="390" font-size="17" font-weight="700" fill="white" dominant-baseline="text-before-edge">SERVICE CORE  /  owned internal modules</text>
+<rect x="643" y="446" width="460" height="260" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="640" y="440" width="460" height="260" rx="17" fill="white" stroke="#2563EB" stroke-width="2"/>
+<rect x="641" y="441" width="458" height="43" rx="16" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<rect x="641" y="464" width="458" height="21" rx="0" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<rect x="1042" y="453" width="40" height="40" rx="10" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<polyline points="1057,463 1050,473 1057,483" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="1067,463 1074,473 1067,483" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="662" y="452" font-size="13" font-weight="700" fill="#2563EB" dominant-baseline="text-before-edge">U-01  |  CONFIG</text>
+<text x="664" y="498" font-size="23" font-weight="700" fill="#2563EB" dominant-baseline="text-before-edge">Bootstrap + preferences</text>
+<text x="664" y="539" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Load the static bundle and API base paths.</text>
+<text x="664" y="564" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Read non-secret connection preferences; choose</text>
+<text x="664" y="589" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">real API mode.</text>
+<text x="664" y="614" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">config.ts / readConfig()</text>
+<rect x="642" y="488" width="5" height="195" rx="2" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<rect x="1243" y="446" width="460" height="260" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="1240" y="440" width="460" height="260" rx="17" fill="white" stroke="#2563EB" stroke-width="2"/>
+<rect x="1241" y="441" width="458" height="43" rx="16" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<rect x="1241" y="464" width="458" height="21" rx="0" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<rect x="1642" y="453" width="40" height="40" rx="10" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<polyline points="1662,460 1673,465 1671,478 1662,486 1653,478 1651,465 1662,460" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="1656,473 1660,477 1668,468" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1262" y="452" font-size="13" font-weight="700" fill="#2563EB" dominant-baseline="text-before-edge">U-02  |  AUTHENTICATION</text>
+<text x="1264" y="498" font-size="23" font-weight="700" fill="#2563EB" dominant-baseline="text-before-edge">OIDC session manager</text>
+<text x="1264" y="539" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Start Authorization Code + PKCE.</text>
+<text x="1264" y="564" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Complete callback, validate OIDC state and handle</text>
+<text x="1264" y="589" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">expiry.</text>
+<text x="1264" y="614" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">auth.ts / oidc-client-ts</text>
+<rect x="1242" y="488" width="5" height="195" rx="2" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<rect x="1843" y="446" width="460" height="260" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="1840" y="440" width="460" height="260" rx="17" fill="white" stroke="#2563EB" stroke-width="2"/>
+<rect x="1841" y="441" width="458" height="43" rx="16" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<rect x="1841" y="464" width="458" height="21" rx="0" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<rect x="2242" y="453" width="40" height="40" rx="10" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<polyline points="2262,460 2273,465 2271,478 2262,486 2253,478 2251,465 2262,460" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="2256,473 2260,477 2268,468" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1862" y="452" font-size="13" font-weight="700" fill="#2563EB" dominant-baseline="text-before-edge">U-03  |  TRUSTED IDENTITY</text>
+<text x="1864" y="498" font-size="23" font-weight="700" fill="#2563EB" dominant-baseline="text-before-edge">Trusted user identity</text>
+<text x="1864" y="539" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Call Query with the current bearer credential.</text>
+<text x="1864" y="564" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Load the verified tenant, roles and source</text>
+<text x="1864" y="589" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">capabilities.</text>
+<text x="1864" y="614" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">GET Query /v1/identity</text>
+<rect x="1842" y="488" width="5" height="195" rx="2" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<rect x="1843" y="826" width="460" height="260" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="1840" y="820" width="460" height="260" rx="17" fill="white" stroke="#2563EB" stroke-width="2"/>
+<rect x="1841" y="821" width="458" height="43" rx="16" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<rect x="1841" y="844" width="458" height="21" rx="0" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<rect x="2242" y="833" width="40" height="40" rx="10" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<rect x="2249" y="842" width="26" height="22" rx="3" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="2250,848 2274,848" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="2255,854 2260,858 2269,852" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1862" y="832" font-size="13" font-weight="700" fill="#2563EB" dominant-baseline="text-before-edge">U-04  |  COMPOSITION</text>
+<text x="1864" y="878" font-size="23" font-weight="700" fill="#2563EB" dominant-baseline="text-before-edge">Workspace composition</text>
+<text x="1864" y="919" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Bind the current user to navigation and saved</text>
+<text x="1864" y="944" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">views.</text>
+<text x="1864" y="969" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Keep protected result state separate from UI</text>
+<text x="1864" y="994" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">preferences.</text>
+<text x="1864" y="1019" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">IntelligenceWorkspace.tsx</text>
+<rect x="1842" y="868" width="5" height="195" rx="2" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<rect x="1243" y="826" width="460" height="260" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="1240" y="820" width="460" height="260" rx="17" fill="white" stroke="#2563EB" stroke-width="2"/>
+<rect x="1241" y="821" width="458" height="43" rx="16" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<rect x="1241" y="844" width="458" height="21" rx="0" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<rect x="1642" y="833" width="40" height="40" rx="10" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<polyline points="1657,843 1650,853 1657,863" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="1667,843 1674,853 1667,863" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1262" y="832" font-size="13" font-weight="700" fill="#2563EB" dominant-baseline="text-before-edge">U-05  |  FEATURE DISPATCH</text>
+<text x="1264" y="878" font-size="23" font-weight="700" fill="#2563EB" dominant-baseline="text-before-edge">Feature router</text>
+<text x="1264" y="919" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Choose chat, feed, search, analytics or an</text>
+<text x="1264" y="944" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">operational action.</text>
+<text x="1264" y="969" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Build the corresponding typed API request; actions</text>
+<text x="1264" y="994" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">are independent.</text>
+<text x="1264" y="1019" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Chat / Explorer / Studio / Feed</text>
+<rect x="1242" y="868" width="5" height="195" rx="2" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<rect x="643" y="826" width="460" height="260" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="640" y="820" width="460" height="260" rx="17" fill="white" stroke="#2563EB" stroke-width="2"/>
+<rect x="641" y="821" width="458" height="43" rx="16" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<rect x="641" y="844" width="458" height="21" rx="0" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<rect x="1042" y="833" width="40" height="40" rx="10" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<polyline points="1057,843 1050,853 1057,863" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="1067,843 1074,853 1067,863" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="662" y="832" font-size="13" font-weight="700" fill="#2563EB" dominant-baseline="text-before-edge">U-06  |  TRANSPORT</text>
+<text x="664" y="878" font-size="23" font-weight="700" fill="#2563EB" dominant-baseline="text-before-edge">Authenticated API client</text>
+<text x="664" y="919" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Attach the bearer token and request metadata.</text>
+<text x="664" y="944" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Use configured timeouts and AbortController</text>
+<text x="664" y="969" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">cancellation.</text>
+<text x="664" y="994" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">api.ts / Api.request()</text>
+<rect x="642" y="868" width="5" height="195" rx="2" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<rect x="643" y="1206" width="460" height="260" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="640" y="1200" width="460" height="260" rx="17" fill="white" stroke="#2563EB" stroke-width="2"/>
+<rect x="641" y="1201" width="458" height="43" rx="16" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<rect x="641" y="1224" width="458" height="21" rx="0" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<rect x="1042" y="1213" width="40" height="40" rx="10" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<polyline points="1057,1223 1050,1233 1057,1243" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="1067,1223 1074,1233 1067,1243" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="662" y="1212" font-size="13" font-weight="700" fill="#2563EB" dominant-baseline="text-before-edge">U-07  |  ASYNC CONTROL</text>
+<text x="664" y="1258" font-size="23" font-weight="700" fill="#2563EB" dominant-baseline="text-before-edge">Async result coordinator</text>
+<text x="664" y="1299" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Interpret HTTP and application status before</text>
+<text x="664" y="1324" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">rendering.</text>
+<text x="664" y="1349" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Discard stale async responses; expose retryable</text>
+<text x="664" y="1374" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">service errors.</text>
+<text x="664" y="1399" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">AbortController + generation guards</text>
+<rect x="642" y="1248" width="5" height="195" rx="2" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<rect x="1243" y="1206" width="460" height="260" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="1240" y="1200" width="460" height="260" rx="17" fill="white" stroke="#2563EB" stroke-width="2"/>
+<rect x="1241" y="1201" width="458" height="43" rx="16" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<rect x="1241" y="1224" width="458" height="21" rx="0" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<rect x="1642" y="1213" width="40" height="40" rx="10" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<rect x="1649" y="1222" width="26" height="22" rx="3" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="1650,1228 1674,1228" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="1655,1234 1660,1238 1669,1232" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1262" y="1212" font-size="13" font-weight="700" fill="#2563EB" dominant-baseline="text-before-edge">U-08  |  PRESENTATION</text>
+<text x="1264" y="1258" font-size="23" font-weight="700" fill="#2563EB" dominant-baseline="text-before-edge">Evidence + result renderer</text>
+<text x="1264" y="1299" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Show concise answers, source citations, tables and</text>
+<text x="1264" y="1324" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">charts.</text>
+<text x="1264" y="1349" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Open current investigation details and saved</text>
+<text x="1264" y="1374" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">conversations.</text>
+<text x="1264" y="1399" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">ReactMarkdown + charts + citations</text>
+<rect x="1242" y="1248" width="5" height="195" rx="2" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<rect x="1843" y="1206" width="460" height="260" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="1840" y="1200" width="460" height="260" rx="17" fill="white" stroke="#2563EB" stroke-width="2"/>
+<rect x="1841" y="1201" width="458" height="43" rx="16" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<rect x="1841" y="1224" width="458" height="21" rx="0" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<rect x="2242" y="1213" width="40" height="40" rx="10" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<rect x="2251" y="1224" width="22" height="21" rx="1" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<ellipse cx="2262.0" cy="1224.5" rx="11.0" ry="4.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<path d="M2251 1236 Q2262 1245 2273 1236" stroke="white" fill="none" stroke-width="2"/>
+<text x="1862" y="1212" font-size="13" font-weight="700" fill="#2563EB" dominant-baseline="text-before-edge">U-09  |  POLLING + STATE</text>
+<text x="1864" y="1258" font-size="23" font-weight="700" fill="#2563EB" dominant-baseline="text-before-edge">Feed and conversation lifecycle</text>
+<text x="1864" y="1299" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Poll the feed; keep paging, selection and history</text>
+<text x="1864" y="1324" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">coherent.</text>
+<text x="1864" y="1349" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Save read state or launch approved actions</text>
+<text x="1864" y="1374" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">through the owning API.</text>
+<text x="1864" y="1399" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">IntelligenceFeedPanel + Chat</text>
+<rect x="1842" y="1248" width="5" height="195" rx="2" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<polyline class="edge" points="1103,570 1237,570" fill="none" stroke="#2563EB" stroke-width="2.4"/>
+<polygon points="1237.00,570.00 1227.14,574.88 1227.14,565.12" fill="#2563EB"/>
+<text x="1156.5" y="537" font-size="14" font-weight="400" fill="#2563EB" dominant-baseline="text-before-edge">load</text>
+<polyline class="edge" points="1703,570 1837,570" fill="none" stroke="#2563EB" stroke-width="2.4"/>
+<polygon points="1837.00,570.00 1827.14,574.88 1827.14,565.12" fill="#2563EB"/>
+<text x="1753.0" y="537" font-size="14" font-weight="400" fill="#2563EB" dominant-baseline="text-before-edge">verify</text>
+<polyline class="edge" points="2070,703 2070,817" fill="none" stroke="#2563EB" stroke-width="2.4"/>
+<polygon points="2070.00,817.00 2065.12,807.14 2074.88,807.14" fill="#2563EB"/>
+<text x="2183.0" y="740" font-size="14" font-weight="400" fill="#2563EB" dominant-baseline="text-before-edge">compose</text>
+<polyline class="edge" points="1837,950 1703,950" fill="none" stroke="#2563EB" stroke-width="2.4"/>
+<polygon points="1703.00,950.00 1712.86,945.12 1712.86,954.88" fill="#2563EB"/>
+<text x="1751.5" y="917" font-size="14" font-weight="400" fill="#2563EB" dominant-baseline="text-before-edge">select</text>
+<polyline class="edge" points="1237,950 1103,950" fill="none" stroke="#2563EB" stroke-width="2.4"/>
+<polygon points="1103.00,950.00 1112.86,945.12 1112.86,954.88" fill="#2563EB"/>
+<text x="1143.5" y="917" font-size="14" font-weight="400" fill="#2563EB" dominant-baseline="text-before-edge">dispatch</text>
+<polyline class="edge" points="870,1083 870,1197" fill="none" stroke="#2563EB" stroke-width="2.4"/>
+<polygon points="870.00,1197.00 865.12,1187.14 874.88,1187.14" fill="#2563EB"/>
+<text x="989.0" y="1120" font-size="14" font-weight="400" fill="#2563EB" dominant-baseline="text-before-edge">resolve</text>
+<polyline class="edge" points="1103,1330 1237,1330" fill="none" stroke="#2563EB" stroke-width="2.4"/>
+<polygon points="1237.00,1330.00 1227.14,1334.88 1227.14,1325.12" fill="#2563EB"/>
+<text x="1149.0" y="1297" font-size="14" font-weight="400" fill="#2563EB" dominant-baseline="text-before-edge">render</text>
+<polyline class="edge" points="1703,1330 1837,1330" fill="none" stroke="#2563EB" stroke-width="2.4"/>
+<polygon points="1837.00,1330.00 1827.14,1334.88 1827.14,1325.12" fill="#2563EB"/>
+<text x="1747.5" y="1297" font-size="14" font-weight="400" fill="#2563EB" dominant-baseline="text-before-edge">refresh</text>
+<rect x="67" y="446" width="450" height="260" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="64" y="440" width="450" height="260" rx="17" fill="white" stroke="#475569" stroke-width="2"/>
+<rect x="65" y="441" width="448" height="43" rx="16" fill="#EEF2F7" stroke="#EEF2F7" stroke-width="1"/>
+<rect x="65" y="464" width="448" height="21" rx="0" fill="#EEF2F7" stroke="#EEF2F7" stroke-width="1"/>
+<rect x="456" y="453" width="40" height="40" rx="10" fill="#475569" stroke="#475569" stroke-width="1"/>
+<polyline points="471,463 464,473 471,483" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="481,463 488,473 481,483" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="86" y="452" font-size="13" font-weight="700" fill="#475569" dominant-baseline="text-before-edge">COLLABORATOR / PUBLIC EDGE</text>
+<text x="88" y="498" font-size="23" font-weight="700" fill="#475569" dominant-baseline="text-before-edge">CloudFront / ALB / nginx</text>
+<text x="88" y="539" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Public HTTPS entry; UI assets and reverse proxy.</text>
+<text x="88" y="564" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Only configured API paths are forwarded.</text>
+<rect x="66" y="488" width="5" height="195" rx="2" fill="#475569" stroke="#475569" stroke-width="1"/>
+<polyline class="edge" points="517,570.0 637,570" fill="none" stroke="#475569" stroke-width="2.4"/>
+<polygon points="637.00,570.00 627.14,574.88 627.14,565.12" fill="#475569"/>
+<text x="556.5" y="540.0" font-size="14" font-weight="400" fill="#475569" dominant-baseline="text-before-edge">assets</text>
+<rect x="1243" y="176" width="460" height="225" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="1240" y="170" width="460" height="225" rx="17" fill="white" stroke="#7C3AED" stroke-width="2"/>
+<rect x="1241" y="171" width="458" height="43" rx="16" fill="#EEE9FC" stroke="#EEE9FC" stroke-width="1"/>
+<rect x="1241" y="194" width="458" height="21" rx="0" fill="#EEE9FC" stroke="#EEE9FC" stroke-width="1"/>
+<rect x="1642" y="183" width="40" height="40" rx="10" fill="#7C3AED" stroke="#7C3AED" stroke-width="1"/>
+<polyline points="1662,190 1673,195 1671,208 1662,216 1653,208 1651,195 1662,190" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="1656,203 1660,207 1668,198" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1262" y="182" font-size="13" font-weight="700" fill="#7C3AED" dominant-baseline="text-before-edge">COLLABORATOR / ZITADEL / Z</text>
+<text x="1264" y="228" font-size="23" font-weight="700" fill="#7C3AED" dominant-baseline="text-before-edge">ZITADEL identity provider</text>
+<text x="1264" y="269" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Only identity and role authority.</text>
+<text x="1264" y="294" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Returns the verified browser sign-in session.</text>
+<rect x="1242" y="218" width="5" height="160" rx="2" fill="#7C3AED" stroke="#7C3AED" stroke-width="1"/>
+<polyline class="edge" points="1470.0,398 1470,437" fill="none" stroke="#7C3AED" stroke-width="2.4"/>
+<polygon points="1470.00,437.00 1465.12,427.14 1474.88,427.14" fill="#7C3AED"/>
+<polygon points="1470.00,398.00 1474.88,407.86 1465.12,407.86" fill="#7C3AED"/>
+<text x="1599.5" y="403" font-size="14" font-weight="400" fill="#7C3AED" dominant-baseline="text-before-edge">PKCE / tokens</text>
+<rect x="2503" y="446" width="630" height="260" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="2500" y="440" width="630" height="260" rx="17" fill="white" stroke="#0D9488" stroke-width="2"/>
+<rect x="2501" y="441" width="628" height="43" rx="16" fill="#E2F4F5" stroke="#E2F4F5" stroke-width="1"/>
+<rect x="2501" y="464" width="628" height="21" rx="0" fill="#E2F4F5" stroke="#E2F4F5" stroke-width="1"/>
+<rect x="3072" y="453" width="40" height="40" rx="10" fill="#0D9488" stroke="#0D9488" stroke-width="1"/>
+<polyline points="3087,463 3080,473 3087,483" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="3097,463 3104,473 3097,483" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="2522" y="452" font-size="13" font-weight="700" fill="#0D9488" dominant-baseline="text-before-edge">COLLABORATOR / TRUSTED QUERY ID</text>
+<text x="2524" y="498" font-size="23" font-weight="700" fill="#0D9488" dominant-baseline="text-before-edge">Query service [Q]</text>
+<text x="2524" y="539" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">GET /v1/identity</text>
+<text x="2524" y="564" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">GET /v1/workspace/capabilities</text>
+<rect x="2502" y="488" width="5" height="195" rx="2" fill="#0D9488" stroke="#0D9488" stroke-width="1"/>
+<polyline class="edge" points="2303,570 2497,570.0" fill="none" stroke="#0D9488" stroke-width="2.4"/>
+<polygon points="2497.00,570.00 2487.14,574.88 2487.14,565.12" fill="#0D9488"/>
+<polygon points="2303.00,570.00 2312.86,565.12 2312.86,574.88" fill="#0D9488"/>
+<text x="2377.0" y="539" font-size="14" font-weight="400" fill="#0D9488" dominant-baseline="text-before-edge">identity</text>
+<rect x="2503" y="826" width="630" height="260" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="2500" y="820" width="630" height="260" rx="17" fill="white" stroke="#2563EB" stroke-width="2"/>
+<rect x="2501" y="821" width="628" height="43" rx="16" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<rect x="2501" y="844" width="628" height="21" rx="0" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<rect x="3072" y="833" width="40" height="40" rx="10" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<polyline points="3087,843 3080,853 3087,863" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="3097,843 3104,853 3097,863" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="2522" y="832" font-size="13" font-weight="700" fill="#2563EB" dominant-baseline="text-before-edge">COLLABORATOR / BROWSER MODULES</text>
+<text x="2524" y="878" font-size="23" font-weight="700" fill="#2563EB" dominant-baseline="text-before-edge">React workspace modules</text>
+<text x="2524" y="919" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">IntelligenceWorkspace, Chat and shared components.</text>
+<text x="2524" y="944" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Existing Explorer and Studio paths are preserved.</text>
+<rect x="2502" y="868" width="5" height="195" rx="2" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<polyline class="edge" points="2303,950 2497,950.0" fill="none" stroke="#2563EB" stroke-width="2.4"/>
+<polygon points="2497.00,950.00 2487.14,954.88 2487.14,945.12" fill="#2563EB"/>
+<polygon points="2303.00,950.00 2312.86,945.12 2312.86,954.88" fill="#2563EB"/>
+<text x="2371.0" y="919" font-size="14" font-weight="400" fill="#2563EB" dominant-baseline="text-before-edge">compose</text>
+<rect x="67" y="826" width="450" height="260" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="64" y="820" width="450" height="260" rx="17" fill="white" stroke="#475569" stroke-width="2"/>
+<rect x="65" y="821" width="448" height="43" rx="16" fill="#EEF2F7" stroke="#EEF2F7" stroke-width="1"/>
+<rect x="65" y="844" width="448" height="21" rx="0" fill="#EEF2F7" stroke="#EEF2F7" stroke-width="1"/>
+<rect x="456" y="833" width="40" height="40" rx="10" fill="#475569" stroke="#475569" stroke-width="1"/>
+<polyline points="471,843 464,853 471,863" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="481,843 488,853 481,863" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="86" y="832" font-size="13" font-weight="700" fill="#475569" dominant-baseline="text-before-edge">COLLABORATOR / API GATEWAY</text>
+<text x="88" y="878" font-size="23" font-weight="700" fill="#475569" dominant-baseline="text-before-edge">Backend API gateway</text>
+<text x="88" y="919" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">/query-api, /agent-api, /ingestion-api</text>
+<text x="88" y="944" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">/evaluation-api and ACL health routes.</text>
+<rect x="66" y="868" width="5" height="195" rx="2" fill="#475569" stroke="#475569" stroke-width="1"/>
+<polyline class="edge" points="517,950.0 637,950" fill="none" stroke="#475569" stroke-width="2.4"/>
+<polygon points="637.00,950.00 627.14,954.88 627.14,945.12" fill="#475569"/>
+<polygon points="517.00,950.00 526.86,945.12 526.86,954.88" fill="#475569"/>
+<text x="553.0" y="920.0" font-size="14" font-weight="400" fill="#475569" dominant-baseline="text-before-edge">request</text>
+<rect x="67" y="1206" width="450" height="260" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="64" y="1200" width="450" height="260" rx="17" fill="white" stroke="#475569" stroke-width="2"/>
+<rect x="65" y="1201" width="448" height="43" rx="16" fill="#EEF2F7" stroke="#EEF2F7" stroke-width="1"/>
+<rect x="65" y="1224" width="448" height="21" rx="0" fill="#EEF2F7" stroke="#EEF2F7" stroke-width="1"/>
+<rect x="456" y="1213" width="40" height="40" rx="10" fill="#475569" stroke="#475569" stroke-width="1"/>
+<polyline points="476,1220 487,1225 485,1238 476,1246 467,1238 465,1225 476,1220" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="470,1233 474,1237 482,1228" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="86" y="1212" font-size="13" font-weight="700" fill="#475569" dominant-baseline="text-before-edge">COLLABORATOR / HTTP STATUS</text>
+<text x="88" y="1258" font-size="23" font-weight="700" fill="#475569" dominant-baseline="text-before-edge">Authenticated backend response</text>
+<text x="88" y="1299" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">A 401/403 is not an empty successful result.</text>
+<text x="88" y="1324" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">No browser-side ACL override or direct SQL</text>
+<text x="88" y="1349" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">fallback.</text>
+<rect x="66" y="1248" width="5" height="195" rx="2" fill="#475569" stroke="#475569" stroke-width="1"/>
+<polyline class="edge" points="517,1330.0 637,1330" fill="none" stroke="#475569" stroke-width="2.4"/>
+<polygon points="637.00,1330.00 627.14,1334.88 627.14,1325.12" fill="#475569"/>
+<polygon points="517.00,1330.00 526.86,1325.12 526.86,1334.88" fill="#475569"/>
+<text x="554.0" y="1300.0" font-size="14" font-weight="400" fill="#475569" dominant-baseline="text-before-edge">resolve</text>
+<rect x="2503" y="1206" width="630" height="260" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="2500" y="1200" width="630" height="260" rx="17" fill="white" stroke="#059669" stroke-width="2"/>
+<rect x="2501" y="1201" width="628" height="43" rx="16" fill="#E5F4ED" stroke="#E5F4ED" stroke-width="1"/>
+<rect x="2501" y="1224" width="628" height="21" rx="0" fill="#E5F4ED" stroke="#E5F4ED" stroke-width="1"/>
+<rect x="3072" y="1213" width="40" height="40" rx="10" fill="#059669" stroke="#059669" stroke-width="1"/>
+<polyline points="3087,1223 3080,1233 3087,1243" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="3097,1223 3104,1233 3097,1243" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="2522" y="1212" font-size="13" font-weight="700" fill="#059669" dominant-baseline="text-before-edge">COLLABORATOR / AGENT + QUERY</text>
+<text x="2524" y="1258" font-size="23" font-weight="700" fill="#059669" dominant-baseline="text-before-edge">Agent [A] and Query [Q]</text>
+<text x="2524" y="1299" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Agent owns investigation/read/ack/retry state.</text>
+<text x="2524" y="1324" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Query owns the existing conversation path.</text>
+<rect x="2502" y="1248" width="5" height="195" rx="2" fill="#059669" stroke="#059669" stroke-width="1"/>
+<polyline class="edge" points="2303,1330 2497,1330.0" fill="none" stroke="#059669" stroke-width="2.4"/>
+<polygon points="2497.00,1330.00 2487.14,1334.88 2487.14,1325.12" fill="#059669"/>
+<text x="2356.0" y="1299" font-size="14" font-weight="400" fill="#059669" dominant-baseline="text-before-edge">refresh / state</text>
+<rect x="67" y="1586" width="980" height="470" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="64" y="1580" width="980" height="470" rx="17" fill="white" stroke="#2563EB" stroke-width="2"/>
+<rect x="65" y="1581" width="978" height="43" rx="16" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<rect x="65" y="1604" width="978" height="21" rx="0" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<rect x="986" y="1593" width="40" height="40" rx="10" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<rect x="993" y="1602" width="26" height="22" rx="3" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="994,1608 1018,1608" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="999,1614 1004,1618 1013,1612" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="86" y="1592" font-size="13" font-weight="700" fill="#2563EB" dominant-baseline="text-before-edge">INTERFACES</text>
+<text x="88" y="1638" font-size="23" font-weight="700" fill="#2563EB" dominant-baseline="text-before-edge">API SURFACE / ENTRY CONTRACTS</text>
+<text x="88" y="1679" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Query: /query-api/v1/query, /v1/conversations, workspace search/aggregate APIs.</text>
+<text x="88" y="1704" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Agent: /agent-api/v1/intelligence/workspace, /{reference}, read/retry/reanalyze.</text>
+<text x="88" y="1729" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Ingestion: /ingestion-api/v1/ingestion/jobs and status lookup.</text>
+<text x="88" y="1754" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Evaluation: /evaluation-api/v1/eval/runs and /v1/eval/trends.</text>
+<text x="88" y="1779" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Ingress: CloudFront HTTPS -&gt; ALB -&gt; nginx; allowlisted reverse-proxy paths.</text>
+<rect x="66" y="1628" width="5" height="405" rx="2" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<rect x="1113" y="1586" width="980" height="470" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="1110" y="1580" width="980" height="470" rx="17" fill="white" stroke="#2563EB" stroke-width="2"/>
+<rect x="1111" y="1581" width="978" height="43" rx="16" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<rect x="1111" y="1604" width="978" height="21" rx="0" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<rect x="2032" y="1593" width="40" height="40" rx="10" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<rect x="2039" y="1602" width="26" height="22" rx="3" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="2040,1608 2064,1608" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="2045,1614 2050,1618 2059,1612" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1132" y="1592" font-size="13" font-weight="700" fill="#2563EB" dominant-baseline="text-before-edge">STATE + PROVENANCE</text>
+<text x="1134" y="1638" font-size="23" font-weight="700" fill="#2563EB" dominant-baseline="text-before-edge">DATA CONTRACTS / OWNERSHIP</text>
+<text x="1134" y="1679" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Session tokens are not source ACL decisions. Every protected backend validates the current caller.</text>
+<text x="1134" y="1704" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">UI preferences are separate from protected in-memory records and conversation results.</text>
+<text x="1134" y="1729" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Citations retain source/document/field/version bindings; source content is rendered safely.</text>
+<text x="1134" y="1754" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Feed cards reflect backend lifecycle state, not a browser-created investigation.</text>
+<text x="1134" y="1779" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">No direct browser SQL, queue, model-provider or secret-store connection.</text>
+<rect x="1112" y="1628" width="5" height="405" rx="2" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<rect x="2159" y="1586" width="980" height="470" rx="17" fill="#E1E8F1" stroke="#E1E8F1" stroke-width="1"/>
+<rect x="2156" y="1580" width="980" height="470" rx="17" fill="white" stroke="#2563EB" stroke-width="2"/>
+<rect x="2157" y="1581" width="978" height="43" rx="16" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<rect x="2157" y="1604" width="978" height="21" rx="0" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<rect x="3078" y="1593" width="40" height="40" rx="10" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<rect x="3085" y="1602" width="26" height="22" rx="3" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="3086,1608 3110,1608" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="3091,1614 3096,1618 3105,1612" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<text x="2178" y="1592" font-size="13" font-weight="700" fill="#2563EB" dominant-baseline="text-before-edge">GUARDRAILS</text>
+<text x="2180" y="1638" font-size="23" font-weight="700" fill="#2563EB" dominant-baseline="text-before-edge">LIMITS / FAILURE + RECOVERY</text>
+<text x="2180" y="1679" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">401/403: lose access; discard protected content rather than treating denial as an empty success.</text>
+<text x="2180" y="1704" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Abort superseded requests; preserve the active selection and already-loaded feed pages.</text>
+<text x="2180" y="1729" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Generic feed error means timeout OR service failure; it does not identify database geography.</text>
+<text x="2180" y="1754" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">The separate investigation-updates banner is removed; card polling still updates the feed.</text>
+<text x="2180" y="1779" font-size="18" font-weight="400" fill="#172D46" dominant-baseline="text-before-edge">Role checks in React control visibility only; they do not grant backend permissions.</text>
+<rect x="2158" y="1628" width="5" height="405" rx="2" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<text x="64" y="2080" font-size="17" font-weight="400" fill="#52647A" dominant-baseline="text-before-edge">CODE-DERIVED DESIGN  |  Detailed message sequences: Architecture_Notes.md  |  Colors identify ownership; arrows identify exchanges.</text>
+</svg>
