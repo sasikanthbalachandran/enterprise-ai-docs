@@ -88,7 +88,7 @@
   <!-- ==================== HEADER BANNER ==================== -->
   <rect x="44" y="24" width="2112" height="90" rx="16" fill="url(#hdr-grad)" filter="url(#card-shadow)" />
   <use href="#ic-sparkles" transform="translate(68,46) scale(1.9)" />
-  <text x="132" y="64" font-size="31" font-weight="800" fill="#FFFFFF" letter-spacing="-0.02em">Enterprise AI Platform — End-to-End Architecture</text>
+  <text x="132" y="64" font-size="31" font-weight="800" fill="#FFFFFF" letter-spacing="-0.02em">Enterprise AI Platform: End to End Architecture</text>
   <text x="132" y="94" font-size="15" font-weight="500" fill="#CBD5E1">
     Governed RAG &amp; Conversational AI  ·  Central Field-Level ACL  ·  Async Ingestion &amp; Proactive Intelligence  ·  AWS ECS Fargate (ap-south-1)
   </text>

@@ -181,7 +181,7 @@ export function FlowPlayer({ initialFlowId = 'F03' }: { initialFlowId?: string }
 
       <div className="grid-2" style={{ marginTop: 14 }}>
         <div className="card">
-          <h3 style={{ fontSize: 14.5, marginBottom: 4 }}>Steps (1–{flow.steps.length})</h3>
+          <h3 style={{ fontSize: 14.5, marginBottom: 4 }}>Steps (1 to {flow.steps.length})</h3>
           <div className="step-list" role="list">
             {flow.steps.map((s, idx) => (
               <button

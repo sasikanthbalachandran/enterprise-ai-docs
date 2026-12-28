@@ -14,7 +14,7 @@ export function FlowsPage({ initialFlowId }: { initialFlowId?: string }) {
     <div className="page-container wide">
       <div className="page-header">
         <div className="page-kicker">Interactive Execution Traces</div>
-        <h1>End-to-End Flow Explorer (F01–F10)</h1>
+        <h1>Flow Explorer (F01 to F10)</h1>
         <p>
           Step through all ten documented workflows manually or with illustrative replay. Internal library steps are
           distinct from network hops. No autoplay on page load.
@@ -116,7 +116,7 @@ export function DemoPage() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
           <h2 style={{ margin: 0, fontSize: 16.5 }}>Disclosed Synthetic Analytics Dataset</h2>
           <span className="chip" style={{ background: '#fffbeb', color: '#b45309', borderColor: '#fde68a' }}>
-            Fabricated example — NOT live telemetry
+            Fabricated example. Not live telemetry.
           </span>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>

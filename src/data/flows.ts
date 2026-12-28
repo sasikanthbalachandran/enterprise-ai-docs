@@ -4,7 +4,7 @@ import type { FlowRecord } from './types';
 export const FLOWS: FlowRecord[] = [
   {
     "id": "F01",
-    "title": "F01 — Sign-in and trusted identity",
+    "title": "F01: Sign-in and trusted identity",
     "shortTitle": "Sign-in & Identity",
     "summary": "Browser Authorization Code + PKCE sign-in followed by fresh backend bearer verification.",
     "trigger": "A visitor opens the Enterprise AI application workspace.",
@@ -112,7 +112,7 @@ export const FLOWS: FlowRecord[] = [
   },
   {
     "id": "F02",
-    "title": "F02 — Source ingestion to indexed corpus",
+    "title": "F02: Source ingestion to indexed corpus",
     "shortTitle": "Ingestion Pipeline",
     "summary": "Durable SQS handoff, fenced source read, canonical extraction/embedding, and atomic outbox commit.",
     "trigger": "Authorized manual ingestion POST or configured scheduled trigger.",
@@ -248,7 +248,7 @@ export const FLOWS: FlowRecord[] = [
   },
   {
     "id": "F03",
-    "title": "F03 — Question to governed answer",
+    "title": "F03: Question to governed answer",
     "shortTitle": "Governed Answer",
     "summary": "Synthetic DEMO-101 lookup with batch ACL, read-only retrieval, whole-wire model gateway, and fresh release fence.",
     "trigger": "“Summarize DEMO-101 and distinguish evidence from possible causes.”",
@@ -375,11 +375,11 @@ export const FLOWS: FlowRecord[] = [
       "Budget failure rejects conservatively; it does not silently switch provider or truncate the primary record into a misleading answer.",
       "Root cause remains a hypothesis unless evidence establishes it."
     ],
-    "speakerNote": "Highlight the final ACL fence before release—access is checked both before retrieval and right before returning the answer."
+    "speakerNote": "Highlight the final ACL fence before release. Access is checked both before retrieval and right before returning the answer."
   },
   {
     "id": "F04",
-    "title": "F04 — Field ACL and revocation",
+    "title": "F04: Field ACL and revocation",
     "shortTitle": "ACL & Revocation",
     "summary": "Two synthetic readers see different fields; permission revocation invalidates previously available findings.",
     "trigger": "Query or Agent requests access decisions for tenant/principal/resource/fields/version.",
@@ -472,7 +472,7 @@ export const FLOWS: FlowRecord[] = [
   },
   {
     "id": "F05",
-    "title": "F05 — Corpus change to proactive investigation",
+    "title": "F05: Corpus change to proactive investigation",
     "shortTitle": "Proactive Feed",
     "summary": "Outbox -> Intelligence SQS -> fenced Agent investigation -> authorized polling feed.",
     "trigger": "Eligible ingestion transaction commits minimal outbox intent with source revision.",
@@ -608,11 +608,11 @@ export const FLOWS: FlowRecord[] = [
       "Reported Fargate feed timeout remains unresolved in this handoff.",
       "SQS send and database commit are not atomic; a crash after send can redeliver the same event, so Agent deduplication remains necessary."
     ],
-    "speakerNote": "Emphasize that every stage—outbox, queue, lease, finding, and feed—is a distinct observable boundary."
+    "speakerNote": "Emphasize that each stage has a distinct observable boundary: outbox, queue, lease, finding, and feed."
   },
   {
     "id": "F06",
-    "title": "F06 — Intelligence detail to conversation",
+    "title": "F06: Intelligence detail to conversation",
     "shortTitle": "Feed to Chat",
     "summary": "Moving from an authorized feed card into a reauthorized grounded conversation.",
     "trigger": "User selects an authorized feed card and starts an investigation chat.",
@@ -679,7 +679,7 @@ export const FLOWS: FlowRecord[] = [
   },
   {
     "id": "F07",
-    "title": "F07 — Explorer and Analytics",
+    "title": "F07: Explorer and Analytics",
     "shortTitle": "Explorer & Analytics",
     "summary": "Capability-scoped browsing and server-computed aggregates rendered with ECharts.",
     "trigger": "User opens Data Explorer or Analytics Studio.",
@@ -770,7 +770,7 @@ export const FLOWS: FlowRecord[] = [
   },
   {
     "id": "F08",
-    "title": "F08 — Live Query evaluation",
+    "title": "F08: Live Query evaluation",
     "shortTitle": "Live Evaluation",
     "summary": "Explicit signed-in operator canary run with delegated identity and sanitized tenant reports.",
     "trigger": "Authorized operator submits POST /v1/eval/runs with approved_live mode.",
@@ -847,7 +847,7 @@ export const FLOWS: FlowRecord[] = [
   },
   {
     "id": "F09",
-    "title": "F09 — Operational diagnosis",
+    "title": "F09: Operational diagnosis",
     "shortTitle": "Ops Diagnosis",
     "summary": "Operator diagnostic checklist, not one automated application request: correlate health, logs, queues, outbox, and lifecycle.",
     "trigger": "User reports a symptom with request ID, route, and timestamp (no private content).",
@@ -878,7 +878,7 @@ export const FLOWS: FlowRecord[] = [
         "from": "ui",
         "to": "query",
         "title": "Capture safe symptom metadata",
-        "action": "Record request_id, service, route, status, and timestamp—redact tokens and bodies.",
+        "action": "Record request_id, service, route, status, and timestamp. Redact tokens and bodies.",
         "payload": "request_id=demo-request-001.",
         "authBoundary": "Public docs are not an operator console.",
         "stateChange": "None.",
@@ -917,7 +917,7 @@ export const FLOWS: FlowRecord[] = [
   },
   {
     "id": "F10",
-    "title": "F10 — Build and release provenance",
+    "title": "F10: Build and release provenance",
     "shortTitle": "Build & Release",
     "summary": "Recorded build/release procedure: hashed wheels, offline installs and immutable digests; not a newly executed deployment.",
     "trigger": "Approved build in CodeBuild using prepared first-party wheels.",

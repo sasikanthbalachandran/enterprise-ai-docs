@@ -261,7 +261,7 @@ export const TECHNOLOGIES: TechnologyRecord[] = [
     whyItFits: 'Exercises async contracts and UI behavior in existing workflows.',
     rationaleType: 'design interpretation',
     tradeOff: 'Test counts are scoped historical evidence, not product quality scores.',
-    alternativesContext: 'Unit/contract suites complement—rather than replace—live operator acceptance.',
+    alternativesContext: 'Unit and contract suites complement live operator acceptance.',
     status: 'verified',
     services: ['ui', 'query', 'access-control', 'ingestion', 'agent', 'evaluation'],
   },

@@ -74,7 +74,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   {
     term: 'Polling (Feed Refresh)',
     short: 'Periodic HTTP pulls for feed updates.',
-    definition: 'The UI periodically requests GET /v1/intelligence/workspace to refresh cards. Persisted notifications are backend state—not evidence of WebSocket or push delivery.',
+    definition: 'The UI periodically requests GET /v1/intelligence/workspace to refresh cards. Persisted notifications are backend state. They do not imply WebSocket or push delivery.',
     category: 'Architecture',
     relatedRoute: '/services/ui',
   },

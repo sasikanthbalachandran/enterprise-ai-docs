@@ -14,7 +14,7 @@ export const DEMO_SCENARIOS: DemoScenario[] = [
     content: 'Invented DEMO-101 record with a summary, permitted investigation notes, and one restricted field masked for standard readers.',
     outcome: 'Show authorized evidence, concise grounded answer, and exact citation quotes.',
     flowId: 'F03',
-    syntheticNote: 'Illustrative synthetic record — not a real ticket.',
+    syntheticNote: 'Illustrative synthetic record. This is not a real ticket.',
   },
   {
     id: 'two-readers',
@@ -22,7 +22,7 @@ export const DEMO_SCENARIOS: DemoScenario[] = [
     content: 'Demo Analyst and Demo Operator query the same synthetic record with different permitted fields.',
     outcome: 'Explain source/field authorization independent of app navigation.',
     flowId: 'F04',
-    syntheticNote: 'Synthetic roles — UI visibility never grants access.',
+    syntheticNote: 'Synthetic roles. UI visibility never grants access.',
   },
   {
     id: 'new-revision',
@@ -38,7 +38,7 @@ export const DEMO_SCENARIOS: DemoScenario[] = [
     content: 'Illustrative outbox -> published -> running -> completed timeline across Ingestion, Relay, SQS, and Agent.',
     outcome: 'Explain where processing actually occurs and why queued is backend state.',
     flowId: 'F05',
-    syntheticNote: 'Not live telemetry — illustrative step sequence.',
+    syntheticNote: 'Illustrative step sequence. This is not live telemetry.',
   },
   {
     id: 'retry-failure',
@@ -62,7 +62,7 @@ export const DEMO_SCENARIOS: DemoScenario[] = [
     content: 'Versioned generic-canary example report ("Hello" and "Thank you") showing HTTP status, presence, and illustrative latency.',
     outcome: 'Distinguish response presence from model quality or retrieval accuracy.',
     flowId: 'F08',
-    syntheticNote: 'Illustrative example report — signed-in live run remains unverified.',
+    syntheticNote: 'Illustrative example report. A live run by a signed in user remains unverified.',
   },
 ];
 
@@ -75,11 +75,11 @@ export const SYNTHETIC_ANALYTICS_BARS = [
 ];
 
 export const FIVE_MIN_SCRIPT = [
-  { time: '0:00 – 0:45', title: 'Problem and value', note: 'Open Business Value. Choose an outcome: less context gathering, earlier investigation candidates, better-supported resolution decisions, or answer validity. Explain the measure that would prove the benefit.' },
-  { time: '0:45 – 1:45', title: 'Architecture', note: 'Show six services; switch logical/deployment views; identify browser, API, source, and model boundaries.' },
-  { time: '1:45 – 3:15', title: 'Question flow (DEMO-101)', note: 'Use DEMO-101 to separate the observed timeout, an unconfirmed pool-exhaustion hypothesis, and the metrics needed to validate it. Show the supporting quote and a useful analyst handoff.' },
-  { time: '3:15 – 4:15', title: 'Proactive intelligence', note: 'Follow a source change to an authorized finding. Explain how analysts decide whether it deserves attention, and why completed analysis is not a resolved incident.' },
-  { time: '4:15 – 5:00', title: 'Engineering depth & limits', note: 'Finish with permission, freshness, and evidence validity. Distinguish implementation checks from diagnostic accuracy; show pilot measures for investigation effort, MTTR, and reopen rate.' },
+  { time: '0:00 to 0:45', title: 'Problem and value', note: 'Open Business Value. Choose an outcome: less context gathering, earlier investigation candidates, better-supported resolution decisions, or answer validity. Explain the measure that would prove the benefit.' },
+  { time: '0:45 to 1:45', title: 'Architecture', note: 'Show six services; switch logical/deployment views; identify browser, API, source, and model boundaries.' },
+  { time: '1:45 to 3:15', title: 'Question flow (DEMO-101)', note: 'Use DEMO-101 to separate the observed timeout, an unconfirmed pool-exhaustion hypothesis, and the metrics needed to validate it. Show the supporting quote and a useful analyst handoff.' },
+  { time: '3:15 to 4:15', title: 'Proactive intelligence', note: 'Follow a source change to an authorized finding. Explain how analysts decide whether it deserves attention, and why completed analysis is not a resolved incident.' },
+  { time: '4:15 to 5:00', title: 'Engineering depth & limits', note: 'Finish with permission, freshness, and evidence validity. Distinguish implementation checks from diagnostic accuracy; show pilot measures for investigation effort, MTTR, and reopen rate.' },
 ];
 
 export const TWELVE_MIN_ADDITIONS = [

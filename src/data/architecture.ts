@@ -463,7 +463,7 @@ export const ARCH_NODES: ArchNode[] = [
     lenses: ['security', 'deployment'],
     description: 'Single Fargate task (4 vCPU, 16 GiB) shares task IAM across 10 containers / 7 images. Secrets injected at runtime.',
     owner: 'AWS Platform',
-    securityBoundary: 'Shared task IAM — not per-service cloud IAM isolation.',
+    securityBoundary: 'Shared task IAM. Cloud IAM is not isolated by service.',
     status: 'configured',
   },
 ];

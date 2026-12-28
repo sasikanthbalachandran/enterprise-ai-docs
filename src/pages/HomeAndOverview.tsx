@@ -82,7 +82,7 @@ export function HomePage() {
             <h1>Enterprise AI</h1>
             <p className="min-lead">
               Bring <strong>ServiceNow</strong> and <strong>Jira</strong> evidence into one investigation workspace.
-              Surface issues, build context, and choose better-supported next steps—with current field-level authorization.
+              Surface issues, build context, and choose next steps supported by evidence and current field level authorization.
             </p>
             <div className="btn-row">
               <a href={hrefFor('/value')} className="btn btn-primary">Explore Business Value <ArrowRight size={15} /></a>

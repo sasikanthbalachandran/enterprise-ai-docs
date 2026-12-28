@@ -21,7 +21,7 @@ export function TechnologyPage() {
         <h1>Technology Register</h1>
         <p>
           Tool role, rationale, trade-offs, and alternative context. Entries marked “design interpretation” explain how
-          an implemented tool fits the architecture—not a claim of a completed benchmark study.
+          an implemented tool fits the architecture. It does not claim a completed benchmark study.
         </p>
       </div>
 
@@ -282,7 +282,7 @@ export function DeploymentPage() {
             <li>Approved build bypasses CodeArtifact; CodeBuild resolves hashes and builds offline.</li>
             <li>Only approved platform exception: <code>torch 2.15.0+cpu</code>; GPU deps rejected.</li>
             <li>UI uses unchanged <code>package-lock.json</code> via <code>npm ci</code>.</li>
-            <li>Immutable ECR digests deployed under operator identity—not broad CodeBuild rights.</li>
+            <li>Immutable ECR digests deployed under operator identity, without broad CodeBuild rights.</li>
           </ul>
         </div>
       </section>
@@ -297,7 +297,7 @@ export function ValidationPage() {
         <div className="page-kicker">Evidence &amp; Limitations</div>
         <h1>Validation &amp; Scoped Evidence</h1>
         <p>
-          Historical local results from repository reports—not new runtime verification and not a live cloud status page.
+          Historical local results from repository reports. These are not new runtime checks or live cloud status.
         </p>
       </div>
 
