@@ -82,14 +82,15 @@ body { font-size: 14px; }
   min-width: 0;
   margin-top: var(--topbar-h);
   padding-bottom: 32px;
-  background-color: #f6f9fe;
+  background-color: #f7faff;
   background-image:
-    radial-gradient(ellipse 65% 45% at 88% 4%, rgba(219, 234, 254, 0.55), transparent 70%),
-    radial-gradient(ellipse 50% 40% at 8% 18%, rgba(224, 231, 255, 0.40), transparent 68%),
-    radial-gradient(circle, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
-    linear-gradient(180deg, #f8fbff 0%, #f1f5fc 100%);
-  background-size: auto, auto, 24px 24px, auto;
-  background-attachment: fixed;
+    radial-gradient(ellipse 62% 72% at 84% 18%, rgba(147, 197, 253, 0.30), transparent 68%),
+    radial-gradient(ellipse 52% 60% at 14% 88%, rgba(167, 243, 208, 0.22), transparent 66%),
+    radial-gradient(ellipse 46% 52% at 48% 8%, rgba(199, 210, 254, 0.28), transparent 65%),
+    linear-gradient(rgba(148, 163, 184, 0.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.11) 1px, transparent 1px),
+    linear-gradient(180deg, #f9fbff 0%, #eff5ff 100%);
+  background-size: auto, auto, auto, 32px 32px, 32px 32px, auto;
 }
 .page-container, .page-container.wide { max-width: 1600px; padding: 24px 28px 0; }
 .page-header { padding-bottom: 0; margin-bottom: 18px; border-bottom: 0; }
@@ -705,13 +706,21 @@ button strong {
    HERO V2 — REFINED VISUAL HIERARCHY & BALANCED COMPOSITION
    ===================================================================== */
 .hero-v2 {
-  background:
-    radial-gradient(ellipse 68% 72% at 82% 24%, rgba(219, 234, 254, 0.52), transparent 70%),
-    radial-gradient(circle, rgba(148, 163, 184, 0.16) 1px, transparent 1px),
-    #ffffff;
-  background-size: auto, 22px 22px, auto;
-  border-bottom: 1px solid #e2e8f0;
+  background-color: #f7faff;
+  background-image:
+    radial-gradient(ellipse 62% 72% at 84% 18%, rgba(147, 197, 253, 0.34), transparent 68%),
+    radial-gradient(ellipse 52% 60% at 14% 88%, rgba(167, 243, 208, 0.24), transparent 66%),
+    radial-gradient(ellipse 46% 52% at 48% 8%, rgba(199, 210, 254, 0.30), transparent 65%),
+    linear-gradient(rgba(148, 163, 184, 0.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.11) 1px, transparent 1px),
+    linear-gradient(180deg, #f9fbff 0%, #eff5ff 100%);
+  background-size: auto, auto, auto, 32px 32px, 32px 32px, auto;
+  border-bottom: 1px solid #dbe4f2;
   padding: 36px 28px 34px;
+}
+.hero-feature {
+  font-weight: 600;
+  color: #0f172a;
 }
 .hero-v2-inner {
   grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);

@@ -96,9 +96,11 @@ export function HomePage() {
             </div>
             <h1>Enterprise AI</h1>
             <p className="hero-v2-lead">
-              A governed workspace uniting conversational answers, the proactive Intelligence Feed,
-              Data Explorer, Analytics Studio, AI log analysis, and observability, backed by fresh
-              field-level access checks on every release.
+              A governed workspace uniting <span className="hero-feature">conversational answers</span>, the proactive{' '}
+              <span className="hero-feature">Intelligence Feed</span>, <span className="hero-feature">Data Explorer</span>,{' '}
+              <span className="hero-feature">Analytics Studio</span>, <span className="hero-feature">AI log analysis</span>,
+              and <span className="hero-feature">observability</span>, backed by fresh{' '}
+              <span className="hero-feature">field-level access checks</span> on every release.
             </p>
 
             <div className="hero-source-strip" aria-label="Configured and extensible sources">
