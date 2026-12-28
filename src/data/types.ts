@@ -112,10 +112,12 @@ export interface FlowStep {
   isInternal?: boolean;
   example?: string;
   edgeId?: string;
+  interaction?: 'acknowledgement' | 'redirect';
 }
 
 export interface FlowRecord {
   id: string;
+  kind: 'runtime' | 'checklist' | 'procedure';
   title: string;
   shortTitle: string;
   summary: string;

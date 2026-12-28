@@ -37,7 +37,7 @@ export function ArchitecturePage() {
         <div className="page-kicker">System Map</div>
         <h1>System Architecture</h1>
         <p>
-          Select a component to inspect its named connections. Data Flow shows logical application dependencies; Deployment shows the recorded cloud route. Use the flow explorer for execution order.
+          Start with a walkthrough to see execution order. The reference map below shows component dependencies: select one component to inspect its numbered connections. Data Flow collapses cloud routing; Deployment retains the recorded cloud route.
         </p>
         <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
           <button
@@ -56,6 +56,12 @@ export function ArchitecturePage() {
           </button>
         </div>
       </div>
+
+      <section className="architecture-journeys" aria-label="Architecture walkthroughs">
+        <a href={hrefFor('/flows?flow=F03')}><span>01</span><strong>Get a governed answer</strong><p>Follow the question, field authorization, evidence retrieval and response.</p><small>Open F03 →</small></a>
+        <a href={hrefFor('/flows?flow=F02')}><span>02</span><strong>Index source changes</strong><p>Follow the trigger, ingestion queue, source read, commit and acknowledgement.</p><small>Open F02 →</small></a>
+        <a href={hrefFor('/flows?flow=F05')}><span>03</span><strong>Investigate a change</strong><p>Follow the outbox relay, investigation, saved finding and authorized feed read.</p><small>Open F05 →</small></a>
+      </section>
 
       <section className="section">
         {view === 'progressive' ? (
@@ -228,9 +234,10 @@ export function ServiceDetailPage({ serviceId }: { serviceId: string }) {
 
       <section className="section card">
         <h2 style={{ fontSize: 16.5, marginBottom: 10 }}>Execution Sequence</h2>
+        <p className="value-copy">Representative operations for this service. Separate requests and conditional branches are not mandatory steps in every call. A self loop means processing within the same component.</p>
         <SequenceDiagram
           key={service.id}
-          steps={service.trace.map((t) => ({ from: t.from, to: t.to, label: t.label }))}
+          steps={service.trace.map((t) => ({ from: t.from, to: t.to, label: t.label, isInternal: t.from === t.to }))}
           accentColor={service.color}
           title={`${service.name} sequence diagram`}
         />

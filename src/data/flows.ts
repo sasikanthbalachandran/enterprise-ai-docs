@@ -1,6 +1,6 @@
 import type { FlowRecord } from './types';
 
-// Illustrative implementation traces; source review is recorded in FLOW_REVIEW.md.
+// Illustrative implementation traces; source review is recorded in DIAGRAM_SEMANTICS_REVIEW.md.
 export const FLOWS: FlowRecord[] = [
   {
     "id": "F01",
@@ -40,7 +40,8 @@ export const FLOWS: FlowRecord[] = [
         "authBoundary": "PKCE protects the public-client authorization exchange.",
         "stateChange": "Transient redirect state stored in sessionStorage.",
         "observableOutcome": "Browser redirects to ZITADEL login screen.",
-        "edgeId": "e-ui-zitadel"
+        "edgeId": "e-ui-zitadel",
+        "interaction": "redirect"
       },
       {
         "stepNumber": 2,
@@ -48,14 +49,39 @@ export const FLOWS: FlowRecord[] = [
         "to": "ui",
         "title": "Complete callback",
         "action": "Identity provider returns authorization code to configured callback.",
-        "payload": "Authorization code exchanged for access token.",
+        "payload": "Authorization code and state at the registered callback.",
         "authBoundary": "Verified OIDC callback matches configured redirect URL.",
-        "stateChange": "Access token retained in memory only.",
-        "observableOutcome": "User returns to workspace shell.",
-        "edgeId": "e-ui-zitadel"
+        "stateChange": "Callback state is checked; the code must still be exchanged.",
+        "observableOutcome": "The browser has a code, not yet an established application session.",
+        "edgeId": "e-ui-zitadel",
+        "interaction": "redirect"
       },
       {
         "stepNumber": 3,
+        "from": "ui",
+        "to": "zitadel",
+        "title": "Exchange the authorization code",
+        "action": "The browser OIDC client exchanges the code at the issuer token endpoint with its PKCE verifier.",
+        "payload": "Authorization code, code verifier and registered redirect URI.",
+        "authBoundary": "Public client code exchange is performed by the browser OIDC library.",
+        "stateChange": "Token request is sent to ZITADEL.",
+        "observableOutcome": "Successful exchange is required before the workspace session is available.",
+        "edgeId": "e-ui-zitadel"
+      },
+      {
+        "stepNumber": 4,
+        "from": "zitadel",
+        "to": "ui",
+        "title": "Receive the token response",
+        "action": "ZITADEL returns the token response to the browser OIDC client after the successful code exchange.",
+        "payload": "OIDC token response, retained by the configured in-memory user store.",
+        "authBoundary": "Every protected backend still verifies the bearer credential independently.",
+        "stateChange": "The OIDC client can establish its in-memory session.",
+        "observableOutcome": "The UI can now request the trusted backend identity.",
+        "edgeId": "e-ui-zitadel"
+      },
+      {
+        "stepNumber": 5,
         "from": "ui",
         "to": "ui",
         "title": "Separate session vs preferences",
@@ -67,7 +93,7 @@ export const FLOWS: FlowRecord[] = [
         "isInternal": true
       },
       {
-        "stepNumber": 4,
+        "stepNumber": 6,
         "from": "ui",
         "to": "query",
         "title": "Fetch trusted identity",
@@ -80,7 +106,7 @@ export const FLOWS: FlowRecord[] = [
         "example": "{\"tenant\":\"demo-tenant\",\"roles\":[\"ANALYST\"],\"request_id\":\"demo-request-001\"}"
       },
       {
-        "stepNumber": 5,
+        "stepNumber": 7,
         "from": "query",
         "to": "query",
         "title": "Verify token claims",
@@ -92,7 +118,7 @@ export const FLOWS: FlowRecord[] = [
         "isInternal": true
       },
       {
-        "stepNumber": 6,
+        "stepNumber": 8,
         "from": "query",
         "to": "ui",
         "title": "Render eligible navigation",
@@ -108,7 +134,8 @@ export const FLOWS: FlowRecord[] = [
       "Expired identity, wrong tenant, or denied role clears/withholds protected content rather than treating denial as empty success.",
       "UI role checks control visibility only; hiding a button never grants or replaces backend authorization."
     ],
-    "speakerNote": "Open with the boundary: PKCE proves who the user is, not which ticket fields they may read."
+    "speakerNote": "Open with the boundary: PKCE proves who the user is, not which ticket fields they may read.",
+    "kind": "runtime"
   },
   {
     "id": "F02",
@@ -230,13 +257,26 @@ export const FLOWS: FlowRecord[] = [
         "stepNumber": 8,
         "from": "ing-con",
         "to": "dynamodb",
-        "title": "Update status projection & ACK",
-        "action": "Publish terminal status projection; the consumer acknowledges the SQS delivery only after durable terminal execution and required governance succeed.",
+        "title": "Update status projection",
+        "action": "Attempt the terminal DynamoDB status projection. This is operational status, separate from the durable PostgreSQL execution record.",
         "payload": "Status: completed / skipped / failed.",
-        "authBoundary": "ACK happens only after terminal commit + required governance.",
-        "stateChange": "Queue message deleted; console status updated.",
-        "observableOutcome": "Job visible as terminal.",
+        "authBoundary": "Workload credentials; status projection is best effort.",
+        "stateChange": "DynamoDB status is updated if projection succeeds; projection errors are logged.",
+        "observableOutcome": "A projection attempt does not itself acknowledge the queue.",
         "edgeId": "e-con-ddb"
+      },
+      {
+        "stepNumber": 9,
+        "from": "ing-con",
+        "to": "sqs-ing",
+        "title": "Acknowledge the ingestion message",
+        "action": "After durable terminal execution and required governance succeed, the consumer deletes the SQS message using its receipt handle.",
+        "payload": "SQS receipt handle; no source record body.",
+        "authBoundary": "Retryable execution or governance failure leaves the message available for retry.",
+        "stateChange": "The acknowledged delivery is removed from ingestion SQS.",
+        "observableOutcome": "This is a consumer-to-queue operation, not a DynamoDB write.",
+        "edgeId": "e-sqs-con",
+        "interaction": "acknowledgement"
       }
     ],
     "failureBranches": [
@@ -244,13 +284,14 @@ export const FLOWS: FlowRecord[] = [
       "Duplicate delivery reuses deterministic job ID (at-least-once delivery, not exactly-once).",
       "Expired lease cannot commit as current.",
       "Retryable infrastructure or governance failure leaves SQS message for retry/DLQ."
-    ]
+    ],
+    "kind": "runtime"
   },
   {
     "id": "F03",
     "title": "F03: Question to governed answer",
     "shortTitle": "Governed Answer",
-    "summary": "Synthetic DEMO-101 lookup with batch ACL, read-only retrieval, whole-wire model gateway, and fresh release fence.",
+    "summary": "Representative indexed-answer walkthrough for synthetic DEMO-101: field authorization, read-only evidence retrieval, bounded generation and fresh release checks. Other intents can take different branches.",
     "trigger": "“Summarize DEMO-101 and distinguish evidence from possible causes.”",
     "outcome": "Reviewed, citation-linked answer with permitted evidence only.",
     "status": "verified",
@@ -375,13 +416,14 @@ export const FLOWS: FlowRecord[] = [
       "Budget failure rejects conservatively; it does not silently switch provider or truncate the primary record into a misleading answer.",
       "Root cause remains a hypothesis unless evidence establishes it."
     ],
-    "speakerNote": "Highlight the final ACL fence before release. Access is checked both before retrieval and right before returning the answer."
+    "speakerNote": "Highlight the final ACL fence before release. Access is checked both before retrieval and right before returning the answer.",
+    "kind": "runtime"
   },
   {
     "id": "F04",
     "title": "F04: Field ACL and revocation",
     "shortTitle": "ACL & Revocation",
-    "summary": "Two synthetic readers see different fields; permission revocation invalidates previously available findings.",
+    "summary": "A Query authorization decision followed by an independent Agent recheck. These are separate callers using the same ACL boundary, not one distributed transaction.",
     "trigger": "Query or Agent requests access decisions for tenant/principal/resource/fields/version.",
     "outcome": "Scoped decision or fail-closed denial; no stale derived release.",
     "status": "implemented",
@@ -468,7 +510,8 @@ export const FLOWS: FlowRecord[] = [
     "failureBranches": [
       "Empty result and authorization outage must never share the same success label.",
       "ServiceNow assignment groups are not standalone ACL grants."
-    ]
+    ],
+    "kind": "runtime"
   },
   {
     "id": "F05",
@@ -520,6 +563,18 @@ export const FLOWS: FlowRecord[] = [
       {
         "stepNumber": 2,
         "from": "ing-rel",
+        "to": "postgres",
+        "title": "Read and lock the committed outbox row",
+        "action": "The relay selects one unpublished intelligence_outbox row with FOR UPDATE SKIP LOCKED inside a database transaction.",
+        "payload": "Committed minimal InvestigationEvent.",
+        "authBoundary": "Backend database access; source content is not placed on the queue.",
+        "stateChange": "The relay holds the row lock for publication.",
+        "observableOutcome": "The relay obtained the event from PostgreSQL, not directly from the ingestion consumer.",
+        "edgeId": "e-rel-pg"
+      },
+      {
+        "stepNumber": 3,
+        "from": "ing-rel",
         "to": "sqs-intel",
         "title": "Relay to intelligence queue",
         "action": "Relay locks one unpublished row with FOR UPDATE SKIP LOCKED, sends to dedicated standard SQS, then sets published_at in the transaction.",
@@ -530,19 +585,31 @@ export const FLOWS: FlowRecord[] = [
         "edgeId": "e-rel-sqsintel"
       },
       {
-        "stepNumber": 3,
+        "stepNumber": 4,
         "from": "sqs-intel",
         "to": "agent",
-        "title": "Consume & claim issue lease",
-        "action": "Agent receives event, deduplicates, and claims tenant/issue lease in lifecycle ledger.",
+        "title": "Receive the investigation event",
+        "action": "The Agent long polls the separate intelligence SQS queue and receives the minimal event.",
         "payload": "Long poll 20s, visibility 120s, attempt deadline 100s.",
         "authBoundary": "Obsolete lease/revision cannot overwrite current.",
-        "stateChange": "Run attempt recorded.",
-        "observableOutcome": "Status: running.",
+        "stateChange": "SQS delivery is in flight; database lease acquisition follows.",
+        "observableOutcome": "Queue delivery alone does not claim an issue lease.",
         "edgeId": "e-sqsintel-agent"
       },
       {
-        "stepNumber": 4,
+        "stepNumber": 5,
+        "from": "agent",
+        "to": "postgres",
+        "title": "Deduplicate and claim the issue lease",
+        "action": "Check the saved investigation key and claim the tenant and issue lease in the PostgreSQL lifecycle ledger.",
+        "payload": "Event deduplication key, issue key and source revision.",
+        "authBoundary": "The current lease token fences later publication.",
+        "stateChange": "A new eligible run holds the issue lease.",
+        "observableOutcome": "Duplicate or obsolete work exits without replacing current findings.",
+        "edgeId": "e-agent-pg"
+      },
+      {
+        "stepNumber": 6,
         "from": "agent",
         "to": "acl",
         "title": "Verify workload field ACL",
@@ -554,7 +621,19 @@ export const FLOWS: FlowRecord[] = [
         "edgeId": "e-agent-acl"
       },
       {
-        "stepNumber": 5,
+        "stepNumber": 7,
+        "from": "agent",
+        "to": "postgres",
+        "title": "Read the permitted investigation evidence",
+        "action": "Load current indexed evidence through backend projections for the authorized target and bounded related records.",
+        "payload": "Authorized evidence projections and their source revisions.",
+        "authBoundary": "Workload field access and current revisions remain required.",
+        "stateChange": "None; evidence read.",
+        "observableOutcome": "The investigator has permitted evidence for the bounded model request.",
+        "edgeId": "e-agent-pg"
+      },
+      {
+        "stepNumber": 8,
         "from": "agent",
         "to": "bedrock",
         "title": "Whole-wire admission & analysis",
@@ -566,7 +645,7 @@ export const FLOWS: FlowRecord[] = [
         "edgeId": "e-agent-bedrock"
       },
       {
-        "stepNumber": 6,
+        "stepNumber": 9,
         "from": "agent",
         "to": "acl",
         "title": "Fresh cited-ref release check",
@@ -578,7 +657,7 @@ export const FLOWS: FlowRecord[] = [
         "edgeId": "e-agent-acl"
       },
       {
-        "stepNumber": 7,
+        "stepNumber": 10,
         "from": "agent",
         "to": "postgres",
         "title": "Persist fenced finding & lifecycle",
@@ -590,7 +669,7 @@ export const FLOWS: FlowRecord[] = [
         "edgeId": "e-agent-pg"
       },
       {
-        "stepNumber": 8,
+        "stepNumber": 11,
         "from": "ui",
         "to": "agent",
         "title": "Human feed polling",
@@ -598,7 +677,43 @@ export const FLOWS: FlowRecord[] = [
         "payload": "Human bearer token.",
         "authBoundary": "Independent per-reader ACL check on contributing evidence.",
         "stateChange": "None (read path).",
-        "observableOutcome": "Authorized cards rendered (polling, not WebSocket push).",
+        "observableOutcome": "The feed request requires its own reader checks; it is not a server push.",
+        "edgeId": "e-ui-agent"
+      },
+      {
+        "stepNumber": 12,
+        "from": "agent",
+        "to": "postgres",
+        "title": "Read current saved feed candidates",
+        "action": "Load saved findings, lifecycle and current source versions for the requested tenant and page.",
+        "payload": "Bounded feed candidates; not yet permission to display them.",
+        "authBoundary": "Backend-owned feed state; current contributing evidence must still be authorized.",
+        "stateChange": "None; feed candidate read.",
+        "observableOutcome": "Candidates are ready for reader-specific authorization.",
+        "edgeId": "e-agent-pg"
+      },
+      {
+        "stepNumber": 13,
+        "from": "agent",
+        "to": "acl",
+        "title": "Authorize the human reader",
+        "action": "Check the human reader against the contributing records and fields, independently of the earlier workload authorization.",
+        "payload": "Reader identity, current source revisions and field requirements.",
+        "authBoundary": "Denied or stale contributing evidence prevents release.",
+        "stateChange": "None; read authorization.",
+        "observableOutcome": "Only currently permitted cards can be returned.",
+        "edgeId": "e-agent-acl"
+      },
+      {
+        "stepNumber": 14,
+        "from": "agent",
+        "to": "ui",
+        "title": "Return the authorized feed page",
+        "action": "Return permitted cards in the response to the UI polling request.",
+        "payload": "Authorized page of saved findings and pagination metadata.",
+        "authBoundary": "Publication authority does not replace the human reader check.",
+        "stateChange": "The browser renders the returned page.",
+        "observableOutcome": "The UI displays saved investigations; no WebSocket push is implied.",
         "edgeId": "e-ui-agent"
       }
     ],
@@ -608,13 +723,14 @@ export const FLOWS: FlowRecord[] = [
       "Reported Fargate feed timeout remains unresolved in this handoff.",
       "SQS send and database commit are not atomic; a crash after send can redeliver the same event, so Agent deduplication remains necessary."
     ],
-    "speakerNote": "Emphasize that each stage has a distinct observable boundary: outbox, queue, lease, finding, and feed."
+    "speakerNote": "Emphasize that each stage has a distinct observable boundary: outbox, queue, lease, finding, and feed.",
+    "kind": "runtime"
   },
   {
     "id": "F06",
     "title": "F06: Intelligence detail to conversation",
     "shortTitle": "Feed to Chat",
-    "summary": "Moving from an authorized feed card into a reauthorized grounded conversation.",
+    "summary": "Open saved investigation context through Agent, verify its evidence in Query, and open an owned conversation. Later questions use the governed answer path.",
     "trigger": "User selects an authorized feed card and starts an investigation chat.",
     "outcome": "Concise narrative with evidence links; no duplicate raw analysis dump.",
     "status": "implemented",
@@ -627,13 +743,17 @@ export const FLOWS: FlowRecord[] = [
       "ui",
       "agent",
       "query",
-      "acl"
+      "acl",
+      "postgres"
     ],
     "edgeIds": [
       "e-ui-agent",
       "e-ui-query",
       "e-query-acl",
-      "e-agent-acl"
+      "e-agent-acl",
+      "e-query-agent",
+      "e-query-pg",
+      "e-query-state"
     ],
     "steps": [
       {
@@ -663,19 +783,80 @@ export const FLOWS: FlowRecord[] = [
       {
         "stepNumber": 3,
         "from": "query",
+        "to": "agent",
+        "title": "Resolve the authorized investigation",
+        "action": "Query requests the Agent workspace detail endpoint with the caller bearer token to resolve the opaque investigation reference.",
+        "payload": "GET /v1/intelligence/workspace/{reference}.",
+        "authBoundary": "The Agent independently checks this human reader.",
+        "stateChange": "None; delegated read.",
+        "observableOutcome": "Query receives the permitted saved investigation context.",
+        "edgeId": "e-query-agent"
+      },
+      {
+        "stepNumber": 4,
+        "from": "query",
+        "to": "postgres",
+        "title": "Check the current indexed evidence",
+        "action": "Read the contributing indexed records and source revisions through the read-only corpus boundary.",
+        "payload": "Current investigation evidence views.",
+        "authBoundary": "No arbitrary browser SQL or source business writes.",
+        "stateChange": "None; corpus read.",
+        "observableOutcome": "Evidence revisions and fields are ready for Query authorization.",
+        "edgeId": "e-query-pg"
+      },
+      {
+        "stepNumber": 5,
+        "from": "query",
         "to": "acl",
-        "title": "Reauthorize evidence & context",
-        "action": "Query verifies current field access before drafting and releasing narrative.",
+        "title": "Reauthorize the conversation evidence",
+        "action": "Query verifies current source revisions and field access before making the saved investigation available in conversation context.",
         "payload": "Contributing evidence refs.",
         "authBoundary": "Saved analysis is not permanent authority.",
         "stateChange": "Governed turn saved.",
         "observableOutcome": "Concise answer with links (extra updates banner removed).",
         "edgeId": "e-query-acl"
+      },
+      {
+        "stepNumber": 6,
+        "from": "query",
+        "to": "postgres",
+        "title": "Open or create the owned conversation",
+        "action": "Reuse or create the caller-owned investigation conversation through the backend conversation-state interface. Corpus access remains read only; conversation state has separate ownership.",
+        "payload": "Opaque investigation reference and owned conversation context.",
+        "authBoundary": "Fresh evidence authorization and conversation ownership checks.",
+        "stateChange": "Conversation state is reused or created outside the corpus read boundary.",
+        "observableOutcome": "A conversation can be linked to the investigation.",
+        "edgeId": "e-query-state"
+      },
+      {
+        "stepNumber": 7,
+        "from": "query",
+        "to": "agent",
+        "title": "Link a newly created conversation when needed",
+        "action": "For a newly created conversation, Query conditionally updates the Agent investigation conversation link using the same human identity. Existing links are reused.",
+        "payload": "PUT /v1/intelligence/workspace/{reference}/conversation when needed.",
+        "authBoundary": "Expected previous link and reader ownership remain enforced.",
+        "stateChange": "The investigation references the permitted conversation.",
+        "observableOutcome": "This optional link operation does not write source business records.",
+        "edgeId": "e-query-agent"
+      },
+      {
+        "stepNumber": 8,
+        "from": "query",
+        "to": "ui",
+        "title": "Return the investigation conversation",
+        "action": "Return the authorized conversation view to the browser. A later question follows the governed answer path; opening a conversation alone does not require generation.",
+        "payload": "Conversation view and saved messages.",
+        "authBoundary": "Query rechecks the conversation and investigation access.",
+        "stateChange": "The browser opens the conversation.",
+        "observableOutcome": "The user can ask a grounded follow-up question.",
+        "edgeId": "e-ui-query"
       }
     ],
     "failureBranches": [
       "Read markers, retry, and reanalysis are protected application-state operations, separate from source business writes."
-    ]
+    ],
+    "kind": "runtime"
   },
   {
     "id": "F07",
@@ -693,14 +874,12 @@ export const FLOWS: FlowRecord[] = [
       "ui",
       "query",
       "acl",
-      "postgres",
-      "acl"
+      "postgres"
     ],
     "edgeIds": [
       "e-ui-query",
       "e-query-acl",
-      "e-query-pg",
-      "e-query-acl"
+      "e-query-pg"
     ],
     "steps": [
       {
@@ -766,7 +945,8 @@ export const FLOWS: FlowRecord[] = [
     ],
     "failureBranches": [
       "Missing capability discovery must report unavailable/partial rather than claiming the user has zero resources."
-    ]
+    ],
+    "kind": "runtime"
   },
   {
     "id": "F08",
@@ -843,7 +1023,8 @@ export const FLOWS: FlowRecord[] = [
     "failureBranches": [
       "Canaries do NOT qualify retrieval quality, overall model accuracy, provider cost, or internal plans.",
       "Readiness and synthetic adapter tests do not prove a signed-in live run happened."
-    ]
+    ],
+    "kind": "runtime"
   },
   {
     "id": "F09",
@@ -851,7 +1032,7 @@ export const FLOWS: FlowRecord[] = [
     "shortTitle": "Ops Diagnosis",
     "summary": "Operator diagnostic checklist, not one automated application request: correlate health, logs, queues, outbox, and lifecycle.",
     "trigger": "User reports a symptom with request ID, route, and timestamp (no private content).",
-    "outcome": "Isolated failing boundary and scoped, tested fix.",
+    "outcome": "Evidence for an operator to identify the failing boundary; this checklist does not apply a fix.",
     "status": "implemented",
     "environment": "Local / Recorded Fargate",
     "evidenceRefs": [
@@ -913,7 +1094,8 @@ export const FLOWS: FlowRecord[] = [
     "failureBranches": [
       "For feed listing timeouts, inspect SQL/pool and ACL latency separately from generation and vector retrieval.",
       "Cross-region vector DB latency remains an unproven hypothesis for the reported Fargate timeout."
-    ]
+    ],
+    "kind": "checklist"
   },
   {
     "id": "F10",
@@ -973,8 +1155,9 @@ export const FLOWS: FlowRecord[] = [
     ],
     "failureBranches": [
       "A successful image build does not imply functional acceptance or healthy source/ACL/provider access."
-    ]
+    ],
+    "kind": "procedure"
   }
 ];
 
-export const FLOW_BY_ID: Record<string, FlowRecord> = Object.fromEntries(FLOWS.map(flow => [flow.id, flow]));
+export const FLOW_BY_ID: Record<string, FlowRecord> = Object.fromEntries(FLOWS.map((flow) => [flow.id, flow]));

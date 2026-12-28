@@ -1,7 +1,8 @@
 import { useModalFocus } from './useModalFocus';
 import { useEffect, useId, useMemo, useState } from 'react';
 import { Download, Expand, Maximize2, X, ZoomIn, ZoomOut } from 'lucide-react';
-import { architectureView } from '../data/architecture-view';
+import { architectureView, connectionBadgePoint, displayedConnections } from '../data/architecture-view';
+import { componentName } from '../data/flow-presentation';
 import { ARCH_EDGES, ARCH_NODES, ARCH_ZONES } from '../data/architecture';
 import type { ArchEdge, ArchNode, ArchitectureLens, NodeKind } from '../data/types';
 import { hrefFor } from '../router';
@@ -69,6 +70,7 @@ export function ArchitectureCanvas({
   const [inspecting, setInspecting] = useState(false);
   const selectNode = (id: string) => { setSelectedId(id); setInspecting(true); };
   const [expanded, setExpanded] = useState<boolean>(false);
+  const [showAllConnections, setShowAllConnections] = useState(false);
 
   const modalRef = useModalFocus(expanded);
 
@@ -89,27 +91,26 @@ export function ArchitectureCanvas({
   const visibleSelectedId = visibleNodes.some(node => node.id === selectedId) ? selectedId : visibleNodes[0]?.id;
   const selectedNode: ArchNode | undefined = visibleNodes.find(node => node.id === visibleSelectedId);
   const connections = visibleEdges.filter(edge => edge.from === visibleSelectedId || edge.to === visibleSelectedId);
+  const renderedEdges = displayedConnections(visibleEdges, visibleSelectedId, showAllConnections, isFlowMode, activeEdgeId && (!highlightEdgeIds || highlightEdgeIds.includes(activeEdgeId)) ? activeEdgeId : undefined);
+  const badgePositions = new Map<string, [number, number]>();
+  if (!isFlowMode && !showAllConnections) {
+    for (const edge of renderedEdges) {
+      const point = connectionBadgePoint(edge, [...badgePositions.values()]);
+      if (point) badgePositions.set(edge.id, point);
+    }
+  }
 
   const baseUrl = import.meta.env.BASE_URL;
 
   const isNodeActive = (id: string) =>
-    !isFlowMode || id === activeFromId || id === activeToId || highlightNodeIds?.includes(id);
+    isFlowMode ? id === activeFromId || id === activeToId : showAllConnections || id === visibleSelectedId || connections.some(edge => edge.from === id || edge.to === id);
 
   const isNodeFocal = (id: string) => id === activeFromId || id === activeToId;
 
   const isEdgeHighlighted = (edge: ArchEdge) => {
     if (!isFlowMode) return edge.from === visibleSelectedId || edge.to === visibleSelectedId;
-    if (activeEdgeId && edge.id === activeEdgeId) return true;
-    if (activeFromId && activeToId) {
-      return (
-        (edge.from === activeFromId && edge.to === activeToId) ||
-        (edge.from === activeToId && edge.to === activeFromId)
-      );
-    }
-    return false;
+    return edge.id === activeEdgeId;
   };
-
-  const isEdgeInFlow = (edge: ArchEdge) => !isFlowMode || highlightEdgeIds?.includes(edge.id);
 
   const renderSvg = (idPrefix: string, currentZoom: number) => (
     <svg
@@ -159,15 +160,16 @@ export function ArchitectureCanvas({
       ))}
 
       {/* Clean neutral / cobalt edges (no overlapping floating pills!) */}
-      {visibleEdges.map((edge) => {
+      {renderedEdges.map((edge) => {
         const highlighted = isEdgeHighlighted(edge);
-        const inFlow = isEdgeInFlow(edge);
-        const opacity = !isFlowMode ? (highlighted ? 1 : 0.55) : highlighted ? 1 : inFlow ? 0.55 : 0.2;
+        const opacity = highlighted ? 1 : 0.4;
+        const badge = badgePositions.get(edge.id);
+        const number = connections.findIndex(item => item.id === edge.id) + 1;
         const reverse = isFlowMode && highlighted && activeFromId === edge.to && activeToId === edge.from;
 
         return (
+          <g key={edge.id}>
           <path
-            key={edge.id}
             data-edge-id={edge.id}
             data-from={reverse ? edge.to : edge.from}
             data-to={reverse ? edge.from : edge.to}
@@ -180,8 +182,10 @@ export function ArchitectureCanvas({
             opacity={opacity}
             className={isFlowMode && highlighted && animateFlow ? 'edge-active' : undefined}
           >
-            <title>{`${reverse ? edge.to : edge.from} → ${reverse ? edge.from : edge.to}: ${edge.label}`}</title>
+            <title>{`${componentName(reverse ? edge.to : edge.from, ARCH_NODES)} → ${componentName(reverse ? edge.from : edge.to, ARCH_NODES)}: ${edge.label}`}</title>
           </path>
+          {badge && <g pointerEvents="none" aria-hidden="true"><circle cx={badge[0]} cy={badge[1]} r={8} fill="#fff" stroke="#4263d7"/><text x={badge[0]} y={badge[1] + 3} textAnchor="middle" fontSize={9} fontWeight={700} fill="#304e9a">{number}</text></g>}
+          </g>
         );
       })}
 
@@ -268,10 +272,10 @@ export function ArchitectureCanvas({
           {selectedNode.portLocal && <li><strong>Local port</strong><code>{selectedNode.portLocal}</code></li>}
           {selectedNode.portCloud && <li><strong>Cloud role / port</strong><code>{selectedNode.portCloud}</code></li>}
         </ul>
-        {!isFlowMode && <div className="connection-list"><h4>Connections in this view</h4>{connections.length ? connections.map(edge => {
+        {!isFlowMode && <div className="connection-list"><h4>Connections in this view</h4>{connections.length ? connections.map((edge, index) => {
           const otherId = edge.from === selectedNode.id ? edge.to : edge.from;
           const other = visibleNodes.find(node => node.id === otherId);
-          return <button key={edge.id} type="button" onClick={() => selectNode(otherId)}><strong>{edge.from === selectedNode.id ? 'Calls / sends to' : 'Called / read by'}: {other?.label}</strong><span>{edge.label} · {edge.kind.toUpperCase()}</span></button>;
+          return <button key={edge.id} type="button" onClick={() => selectNode(otherId)}><strong><span className="connection-number">{index + 1}</span>{edge.from === selectedNode.id ? selectedNode.label : other?.label} → {edge.from === selectedNode.id ? other?.label : selectedNode.label}</strong><span>{edge.label} · {edge.kind === 'queue' ? 'MESSAGE DIRECTION' : edge.kind.toUpperCase()}</span></button>;
         }) : <p>No direct connections in this view. Select another lens or reveal the next layer.</p>}</div>}
         {selectedNode.serviceId && (
           <div style={{ marginTop: 14 }}>
@@ -335,8 +339,10 @@ export function ArchitectureCanvas({
             </div>
           </div>
 
-          {!isFlowMode && <div className="arch-view-note">{lens === 'data-flow' ? 'Logical data dependencies: Browser User → UI Workspace. Cloud routing is collapsed; see Deployment for the recorded CloudFront → ALB → nginx path.' : lens === 'deployment' ? 'Recorded cloud topology, not current health. Local development uses the UI dev proxy. Containers share task networking and IAM.' : 'Arrows show the caller, reader, or producer → its dependency. Responses return on the same connection; this is not a chronological trace.'}</div>}
+          {!isFlowMode && <div className="arch-view-note">{lens === 'data-flow' ? 'Logical data dependencies: Browser User → UI Workspace. Cloud routing is collapsed; see Deployment for the recorded CloudFront → ALB → nginx path.' : lens === 'deployment' ? 'Recorded cloud topology, not current health. Local development uses the UI dev proxy. Containers share task networking and IAM.' : 'This is a dependency map. API and database arrows point from caller to target; queue arrows show message delivery. Crossings are not junctions. Use Flow Explorer for execution order.'}</div>}
           {isFlowMode && <div className="arch-view-note">Select a component for its details. Use the step list or sequence arrows to change the replay step.</div>}
+          {!isFlowMode && <div className="connection-focus"><span>Connections for <strong>{selectedNode?.label}</strong></span><label><input type="checkbox" checked={showAllConnections} onChange={event => setShowAllConnections(event.target.checked)}/> Show all connections</label></div>}
+          {isFlowMode && <div className="connection-focus"><strong>{activeFromId === activeToId ? `Within ${ARCH_NODES.find(node => node.id === activeFromId)?.label}` : `${ARCH_NODES.find(node => node.id === activeFromId)?.label} → ${ARCH_NODES.find(node => node.id === activeToId)?.label}`}</strong><span>{activeFromId === activeToId ? 'Internal processing; no network arrow.' : 'Only the current step arrow is drawn.'}</span></div>}
           <div className="arch-viewport" role="region" aria-label="Architecture diagram">
             {renderSvg(`${instanceId}-map`, zoom)}
           </div>
@@ -344,7 +350,7 @@ export function ArchitectureCanvas({
           <div className="arch-legend">
             <span className="legend-item"><span className="legend-line" style={{ background: '#4263d7' }} />Active / selected path</span>
             <span className="legend-item"><span className="legend-line" style={{ background: '#9ca3af' }} />Connected dependency</span>
-            <span className="legend-item">Dashed = polling / async / conditional · Select a node for named connections</span>
+            <span className="legend-item">Numbers match the connection list. Other components remain selectable.</span>
           </div>
           {!showDrawer && inspecting && !expanded && selectedNode && <section className="component-inspector" aria-label="Selected component details" aria-live="polite"><div className="component-inspector-header"><strong>Component details</strong><button type="button" className="btn btn-secondary btn-sm" aria-label="Close component details" onClick={() => setInspecting(false)}><X size={14}/></button></div>{renderDetails()}</section>}
         </div>

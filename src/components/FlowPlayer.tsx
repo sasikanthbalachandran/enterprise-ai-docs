@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from 'lucide-react';
 import { navigate } from '../router';
 import { FLOWS, FLOW_BY_ID } from '../data/flows';
+import { ARCH_EDGES, ARCH_NODES } from '../data/architecture';
+import { componentName, describeFlowStep } from '../data/flow-presentation';
+import { FlowStepDiagram } from './FlowStepDiagram';
 import { ArchitectureCanvas } from './ArchitectureCanvas';
 import { SequenceDiagram } from './SequenceDiagram';
 
@@ -11,7 +14,7 @@ export function FlowPlayer({ initialFlowId = 'F03' }: { initialFlowId?: string }
   const [stepIndex, setStepIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [speedMs, setSpeedMs] = useState(2200);
-  const [viewMode, setViewMode] = useState<'map' | 'sequence'>('map');
+  const [viewMode, setViewMode] = useState<'step' | 'map' | 'sequence'>('step');
 
   useEffect(() => {
     if (validInitial !== flowId) {
@@ -24,6 +27,8 @@ export function FlowPlayer({ initialFlowId = 'F03' }: { initialFlowId?: string }
 
   const flow = FLOW_BY_ID[flowId] || FLOWS[0];
   const step = flow.steps[stepIndex] || flow.steps[0];
+  const mode = flow.kind === 'runtime' ? viewMode : 'step';
+  const presentation = describeFlowStep(step, flow.kind, ARCH_NODES, ARCH_EDGES);
 
   useEffect(() => {
     if (!playing) return;
@@ -117,6 +122,7 @@ export function FlowPlayer({ initialFlowId = 'F03' }: { initialFlowId?: string }
 
       <div className="card" style={{ marginBottom: 14, display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: 14 }}>
         <div style={{ maxWidth: '72ch' }}>
+          <div className="flow-kind">{flow.kind === 'runtime' ? 'Runtime walkthrough' : flow.kind === 'checklist' ? 'Operator checklist' : 'Historical release procedure'}</div>
           <h2 style={{ margin: 0, fontSize: 18 }}>{flow.title}</h2>
           <p style={{ margin: '4px 0 0', fontSize: 13.5, color: '#475569' }}>{flow.summary}</p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginTop: 10, fontSize: 12.6, color: '#334155' }}>
@@ -124,20 +130,23 @@ export function FlowPlayer({ initialFlowId = 'F03' }: { initialFlowId?: string }
             <span><strong>Outcome:</strong> {flow.outcome}</span>
           </div>
         </div>
-        <div style={{ display: 'flex', gap: 6 }}>
-          <button type="button" className={`chip btn-chip ${viewMode === 'map' ? 'active' : ''}`} onClick={() => setViewMode('map')}>
-            System Map
+        {flow.kind === 'runtime' && <div className="flow-view-switch" role="group" aria-label="Flow presentation">
+          <button type="button" className={`chip btn-chip ${mode === 'step' ? 'active' : ''}`} aria-pressed={mode === 'step'} onClick={() => setViewMode('step')}>Step view</button>
+          <button type="button" className={`chip btn-chip ${mode === 'map' ? 'active' : ''}`} aria-pressed={mode === 'map'} onClick={() => setViewMode('map')}>
+            System context
           </button>
-          <button type="button" className={`chip btn-chip ${viewMode === 'sequence' ? 'active' : ''}`} onClick={() => setViewMode('sequence')}>
-            Sequence Diagram
+          <button type="button" className={`chip btn-chip ${mode === 'sequence' ? 'active' : ''}`} aria-pressed={mode === 'sequence'} onClick={() => setViewMode('sequence')}>
+            Sequence diagram
           </button>
-        </div>
+        </div>}
       </div>
 
+      <div className="flow-reading-guide">{flow.kind === 'runtime' ? 'Read one operation at a time: FROM → TO names the direction of this step. A response reverses the earlier request; internal processing stays inside one component. The replay is illustrative, not live traffic.' : 'Read these as ordered operator tasks. They are not a chain of service calls, and this demo performs none of these operations.'}</div>
       <div className="arch-shell">
-        {viewMode === 'map' ? (
+        {mode === 'step' ? <FlowStepDiagram key={`${flow.id}-${stepIndex}`} step={step} kind={flow.kind} playing={playing}/> : mode === 'map' ? (
           <ArchitectureCanvas
             showLensSwitch={false}
+            revealNodeIds={flow.nodeIds}
             showDrawer={false}
             highlightNodeIds={flow.nodeIds}
             highlightEdgeIds={flow.edgeIds}
@@ -151,8 +160,8 @@ export function FlowPlayer({ initialFlowId = 'F03' }: { initialFlowId?: string }
           <div className="card" style={{ padding: 14 }}>
             <SequenceDiagram
               steps={flow.steps.map((s) => ({
-                from: s.from,
-                to: s.to,
+                from: componentName(s.from, ARCH_NODES),
+                to: componentName(s.to, ARCH_NODES),
                 label: s.title,
                 isInternal: s.isInternal,
               }))}
@@ -170,7 +179,7 @@ export function FlowPlayer({ initialFlowId = 'F03' }: { initialFlowId?: string }
           <h3 style={{ margin: '6px 0 4px', fontSize: 16.5 }}>{step.title}</h3>
           <p style={{ margin: 0, fontSize: 13.2, color: '#374151' }}>{step.action}</p>
           <ul className="drawer-kv">
-            <li><strong>Path</strong><code>{step.from}</code> → <code>{step.to}</code></li>
+            <li><strong>{flow.kind === 'runtime' ? presentation.label : 'Scope'}</strong>{presentation.from}{step.from !== step.to ? `${flow.kind === 'runtime' ? ' → ' : ', '}${presentation.to}` : ''}</li>
             <li><strong>Payload</strong>{step.payload}</li>
             <li><strong>Authorization</strong>{step.authBoundary}</li>
             <li><strong>State change</strong>{step.stateChange}</li>
@@ -195,7 +204,7 @@ export function FlowPlayer({ initialFlowId = 'F03' }: { initialFlowId?: string }
                 <span>
                   <strong style={{ display: 'block', fontSize: 13 }}>{s.title}</strong>
                   <span style={{ fontSize: 12, color: '#6b7280' }}>
-                    {s.from} → {s.to}{s.isInternal ? ' · internal' : ''}
+                    {componentName(s.from, ARCH_NODES)}{s.from === s.to ? ' · within component' : `${flow.kind === 'runtime' ? ' → ' : ', '}${componentName(s.to, ARCH_NODES)}`}
                   </span>
                 </span>
               </button>

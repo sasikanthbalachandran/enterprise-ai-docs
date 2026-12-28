@@ -16,8 +16,7 @@ export function FlowsPage({ initialFlowId }: { initialFlowId?: string }) {
         <div className="page-kicker">Interactive Execution Traces</div>
         <h1>Flow Explorer (F01 to F10)</h1>
         <p>
-          Step through all ten documented workflows manually or with illustrative replay. Internal library steps are
-          distinct from network hops. No autoplay on page load.
+          Follow one named operation at a time, or open the sequence diagram for the full order. F01 to F08 are runtime walkthroughs; F09 is an operator checklist and F10 is a historical release procedure. Replay is illustrative, with no autoplay or live requests.
         </p>
       </div>
       <FlowPlayer initialFlowId={initialFlowId || 'F03'} />
