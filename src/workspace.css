@@ -504,6 +504,12 @@ body,
 /* =====================================================================
    DARK BACKGROUND TEXT CONTRAST GUARANTEE
    ===================================================================== */
+.chip.btn-chip.active,
+.chip.btn-chip.active:hover {
+  color: #1d4ed8 !important;
+  background: #eff6ff !important;
+  border-color: #93b4f5 !important;
+}
 .btn-primary,
 .btn-primary:hover,
 .btn-primary:visited,
@@ -514,8 +520,6 @@ body,
 .btn-accent,
 .btn-accent:hover,
 .btn-accent *,
-.chip.btn-chip.active,
-.chip.btn-chip.active:hover,
 .parch-step-btn.current,
 .parch-step-btn.current:hover,
 .mock-q,
