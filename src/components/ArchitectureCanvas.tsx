@@ -1,5 +1,5 @@
 import { useModalFocus } from './useModalFocus';
-import { useEffect, useId, useMemo, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Download, Expand, Maximize2, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { architectureView, connectionBadgePoint, displayedConnections } from '../data/architecture-view';
 import { assignDistinctEdgeColors, baseEdgeColor, colorMarkerKey } from '../data/arrow-colors';
@@ -41,6 +41,16 @@ const KIND_LABELS: Record<NodeKind, string> = {
   storage: 'STORAGE',
 };
 
+// Matte layer colors keep component grouping visible without competing with arrows.
+const LAYER_COLORS: Record<string, { fill: string; frame: string; stroke: string; label: string }> = {
+  'zone-edge': { fill: '#edf3fa', frame: '#f7f9fc', stroke: '#c4d2e3', label: '#405a78' },
+  'zone-sources': { fill: '#f6f1e7', frame: '#fbf9f4', stroke: '#d9ceb7', label: '#746044' },
+  'zone-services': { fill: '#f0edf7', frame: '#f9f7fc', stroke: '#d0c8e0', label: '#605078' },
+  'zone-ingestion': { fill: '#faeee5', frame: '#fdf8f4', stroke: '#e2cbb8', label: '#805b40' },
+  'zone-data': { fill: '#eaf4f1', frame: '#f5faf8', stroke: '#bfd7ce', label: '#40695b' },
+  'zone-support': { fill: '#eef1f4', frame: '#f8f9fb', stroke: '#cbd2db', label: '#526173' },
+};
+
 function edgePath(edge: ArchEdge, reverse = false): string {
   if (edge.points && edge.points.length >= 2) {
     return (reverse ? [...edge.points].reverse() : edge.points).map(([x, y], i) => `${i === 0 ? 'M' : 'L'} ${x} ${y}`).join(' ');
@@ -74,16 +84,65 @@ export function ArchitectureCanvas({
   const [expanded, setExpanded] = useState<boolean>(false);
   const [showAllConnections, setShowAllConnections] = useState(false);
 
+  const [hoveredEdgeId, setHoveredEdgeId] = useState<string>();
+  const [focusedEdgeId, setFocusedEdgeId] = useState<string>();
+  const [pinnedEdgeId, setPinnedEdgeId] = useState<string>();
+  const [connectionKind, setConnectionKind] = useState('all');
+  const [showReferences, setShowReferences] = useState(false);
+  useEffect(() => { setHoveredEdgeId(undefined); setFocusedEdgeId(undefined); setPinnedEdgeId(undefined); }, [lens, selectedId, connectionKind, showAllConnections, expanded, activeEdgeId]);
   const modalRef = useModalFocus(expanded);
+  const ownsFullscreen = useRef(false);
+  const fullscreenRequest = useRef(0);
+  const modalCanvasRef = useRef<HTMLDivElement>(null);
+  const [canvasSize, setCanvasSize] = useState({ width: 0, height: 0 });
+  const closeExpanded = useCallback(() => {
+    fullscreenRequest.current += 1;
+    setExpanded(false);
+    if (ownsFullscreen.current && document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+    ownsFullscreen.current = false;
+  }, []);
+  const openFullscreen = () => {
+    setFitMode('fill'); setZoom(1); setConnectionKind('all'); setExpanded(true);
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+      ownsFullscreen.current = true;
+      const request = ++fullscreenRequest.current;
+      void document.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => {
+        if (request !== fullscreenRequest.current && document.fullscreenElement === document.documentElement) void document.exitFullscreen().catch(() => {});
+      }).catch(() => { if (request === fullscreenRequest.current) ownsFullscreen.current = false; });
+    }
+  };
+  useEffect(() => {
+    const onFullscreenChange = () => {
+      if (ownsFullscreen.current && !document.fullscreenElement) { ownsFullscreen.current = false; setExpanded(false); }
+    };
+    document.addEventListener('fullscreenchange', onFullscreenChange);
+    return () => {
+      fullscreenRequest.current += 1;
+      document.removeEventListener('fullscreenchange', onFullscreenChange);
+      if (ownsFullscreen.current && document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+    };
+  }, []);
 
   useEffect(() => {
     if (!expanded) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setExpanded(false);
+      if (e.key === 'Escape') closeExpanded();
     };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [expanded]);
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [expanded, closeExpanded]);
+
+  useEffect(() => {
+    if (!expanded || !modalCanvasRef.current) return;
+    const canvas = modalCanvasRef.current;
+    const measure = () => {
+      const style = getComputedStyle(canvas);
+      setCanvasSize({ width: canvas.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight), height: canvas.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom) });
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(canvas); measure();
+    return () => observer.disconnect();
+  }, [expanded, fitMode]);
 
   const isFlowMode = Boolean(highlightNodeIds && highlightNodeIds.length > 0);
   const { nodes: visibleNodes, edges: visibleEdges } = useMemo(
@@ -93,18 +152,24 @@ export function ArchitectureCanvas({
   const visibleSelectedId = visibleNodes.some(node => node.id === selectedId) ? selectedId : visibleNodes[0]?.id;
   const selectedNode: ArchNode | undefined = visibleNodes.find(node => node.id === visibleSelectedId);
   const connections = visibleEdges.filter(edge => edge.from === visibleSelectedId || edge.to === visibleSelectedId);
-  const renderedEdges = displayedConnections(visibleEdges, visibleSelectedId, showAllConnections, isFlowMode, activeEdgeId && (!highlightEdgeIds || highlightEdgeIds.includes(activeEdgeId)) ? activeEdgeId : undefined);
+  const candidateEdges = displayedConnections(visibleEdges, visibleSelectedId, showAllConnections, isFlowMode, activeEdgeId && (!highlightEdgeIds || highlightEdgeIds.includes(activeEdgeId)) ? activeEdgeId : undefined);
+  const renderedEdges = candidateEdges.filter(edge => isFlowMode || (expanded && fitMode === 'fill') || connectionKind === 'all' || edge.kind === connectionKind);
+  const inspectedEdge = renderedEdges.find(edge => edge.id === (hoveredEdgeId ?? focusedEdgeId ?? pinnedEdgeId));
+  const inspectionReverse = Boolean(isFlowMode && inspectedEdge && activeFromId === inspectedEdge.to && activeToId === inspectedEdge.from);
+  const inspectionFrom = inspectedEdge && (inspectionReverse ? inspectedEdge.to : inspectedEdge.from);
+  const inspectionTo = inspectedEdge && (inspectionReverse ? inspectedEdge.from : inspectedEdge.to);
   const flowContextEdges = useMemo(
     () => (isFlowMode ? visibleEdges.filter((edge) => (!highlightEdgeIds || highlightEdgeIds.includes(edge.id)) && edge.id !== activeEdgeId) : []),
     [isFlowMode, visibleEdges, highlightEdgeIds, activeEdgeId]
   );
   const edgeColors = useMemo(
-    () => assignDistinctEdgeColors(isFlowMode ? visibleEdges.filter((e) => !highlightEdgeIds || highlightEdgeIds.includes(e.id)) : showAllConnections ? renderedEdges : connections),
+    () => assignDistinctEdgeColors(isFlowMode ? visibleEdges.filter((e) => !highlightEdgeIds || highlightEdgeIds.includes(e.id)) : showAllConnections ? visibleEdges : connections),
     [isFlowMode, visibleEdges, highlightEdgeIds, showAllConnections, renderedEdges, connections]
   );
+  const inspectionColor = inspectedEdge ? edgeColors.get(inspectedEdge.id) || baseEdgeColor(inspectedEdge) : '#2563EB';
   const uniqueColors = useMemo(
-    () => Array.from(new Set([...renderedEdges.map((edge) => edgeColors.get(edge.id) || baseEdgeColor(edge)), ...flowContextEdges.map((edge) => edgeColors.get(edge.id) || baseEdgeColor(edge)), '#9ca3af', '#4263d7'])),
-    [renderedEdges, flowContextEdges, edgeColors]
+    () => Array.from(new Set([...renderedEdges.map((edge) => edgeColors.get(edge.id) || baseEdgeColor(edge)), ...flowContextEdges.map((edge) => edgeColors.get(edge.id) || baseEdgeColor(edge)), '#9ca3af', '#4263d7', '#94a3b8', inspectionColor])),
+    [renderedEdges, flowContextEdges, edgeColors, inspectionColor]
   );
   const badgePositions = new Map<string, [number, number]>();
   if (!isFlowMode && !showAllConnections) {
@@ -117,7 +182,7 @@ export function ArchitectureCanvas({
   const baseUrl = import.meta.env.BASE_URL;
 
   const isNodeActive = (id: string) =>
-    isFlowMode ? id === activeFromId || id === activeToId : showAllConnections || id === visibleSelectedId || connections.some(edge => edge.from === id || edge.to === id);
+    isFlowMode ? id === activeFromId || id === activeToId : id === visibleSelectedId || renderedEdges.some(edge => edge.from === id || edge.to === id);
 
   const isNodeFocal = (id: string) => id === activeFromId || id === activeToId;
 
@@ -127,11 +192,13 @@ export function ArchitectureCanvas({
   };
 
   const renderSvg = (idPrefix: string, currentZoom: number, inModal = false) => {
+    const fittedScale = Math.min(canvasSize.width / 1200, canvasSize.height / 916);
     const svgStyle =
       fitMode === 'fill' && inModal
         ? {
-            width: currentZoom <= 1 ? '100%' : `${currentZoom * 100}%`,
-            height: currentZoom <= 1 ? 'calc(100vh - 76px)' : `${currentZoom * 100}%`,
+            width: fittedScale > 0 ? `${1200 * fittedScale * currentZoom}px` : '100%',
+            height: fittedScale > 0 ? `${916 * fittedScale * currentZoom}px` : '100%',
+            flexShrink: 0,
             display: 'block',
             margin: '0 auto',
           }
@@ -152,6 +219,7 @@ export function ArchitectureCanvas({
       style={svgStyle}
       role="group"
       aria-label="Enterprise AI system architecture map"
+      onMouseLeave={() => setHoveredEdgeId(undefined)}
     >
       <defs>
         {uniqueColors.map((hex) => (
@@ -180,8 +248,8 @@ export function ArchitectureCanvas({
             width={z.w}
             height={z.h}
             rx={10}
-            fill="#f9fafb"
-            stroke="#e5e7eb"
+            fill={LAYER_COLORS[z.id]?.frame || z.fill}
+            stroke={LAYER_COLORS[z.id]?.stroke || z.stroke}
             strokeWidth={1}
           />
           <text
@@ -219,17 +287,31 @@ export function ArchitectureCanvas({
       })}
 
       {/* Distinct matching colors for visible arrows so incoming/outgoing paths stay easy to trace */}
-      {renderedEdges.map((edge) => {
+      {[...renderedEdges].sort((a, b) => Number(a.id === inspectedEdge?.id) - Number(b.id === inspectedEdge?.id)).map((edge) => {
         const highlighted = isEdgeHighlighted(edge);
         const edgeColor = edgeColors.get(edge.id) || baseEdgeColor(edge);
-        const strokeColor = highlighted || showAllConnections ? edgeColor : '#9ca3af';
-        const opacity = highlighted ? 1 : showAllConnections ? 0.72 : 0.4;
+        const inspectingEdge = inspectedEdge?.id === edge.id;
+        const strokeColor = edgeColor;
+        const opacity = inspectedEdge ? inspectingEdge ? 1 : 0.45 : 1;
         const badge = badgePositions.get(edge.id);
-        const number = connections.findIndex(item => item.id === edge.id) + 1;
+        const reference = `C${connections.findIndex(item => item.id === edge.id) + 1}`;
         const reverse = isFlowMode && highlighted && activeFromId === edge.to && activeToId === edge.from;
 
         return (
-          <g key={edge.id}>
+          <g key={edge.id} className="arch-connection" data-inspected={inspectingEdge || undefined}
+            role="button" tabIndex={0} aria-pressed={pinnedEdgeId === edge.id}
+            aria-label={componentName(reverse ? edge.to : edge.from, ARCH_NODES) + ' → ' + componentName(reverse ? edge.from : edge.to, ARCH_NODES) + ': ' + edge.label}
+            onMouseEnter={() => setHoveredEdgeId(edge.id)} onMouseLeave={() => setHoveredEdgeId(undefined)}
+            onFocus={() => setFocusedEdgeId(edge.id)} onBlur={() => setFocusedEdgeId(undefined)}
+            onClick={() => setPinnedEdgeId(pinnedEdgeId === edge.id ? undefined : edge.id)}
+            onKeyDown={event => {
+              if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setPinnedEdgeId(pinnedEdgeId === edge.id ? undefined : edge.id); }
+              if (event.key === 'Escape') { event.stopPropagation(); setPinnedEdgeId(undefined); setFocusedEdgeId(undefined); setHoveredEdgeId(undefined); }
+            }}>
+          <title>{`${componentName(reverse ? edge.to : edge.from, ARCH_NODES)} → ${componentName(reverse ? edge.from : edge.to, ARCH_NODES)}: ${edge.label}`}</title>
+          {/* Give straight SVG arrows a nonzero focus box without intercepting the pointer. */}
+          {edge.points?.[0] && <rect x={edge.points[0][0] - 7} y={edge.points[0][1] - 7} width={14} height={14} fill="none" pointerEvents="none"/>}
+          <path d={edgePath(edge, reverse)} fill="none" stroke="transparent" strokeWidth={14} pointerEvents="stroke" />
           <path
             data-edge-id={edge.id}
             data-from={reverse ? edge.to : edge.from}
@@ -237,7 +319,8 @@ export function ArchitectureCanvas({
             d={edgePath(edge, reverse)}
             fill="none"
             stroke={strokeColor}
-            strokeWidth={highlighted ? 1.45 : showAllConnections ? 1.15 : 1.0}
+            strokeWidth={inspectingEdge ? 3 : isFlowMode && highlighted ? 1.8 : 1.1}
+            pointerEvents="none"
             strokeLinecap="round"
             strokeLinejoin="round"
             strokeDasharray={!highlighted && edge.dashed ? '4 4' : undefined}
@@ -247,16 +330,18 @@ export function ArchitectureCanvas({
           >
             <title>{`${componentName(reverse ? edge.to : edge.from, ARCH_NODES)} → ${componentName(reverse ? edge.from : edge.to, ARCH_NODES)}: ${edge.label}`}</title>
           </path>
-          {badge && <g pointerEvents="none" aria-hidden="true"><circle cx={badge[0]} cy={badge[1]} r={7.5} fill="#fff" stroke={strokeColor} strokeWidth={1.1}/><text x={badge[0]} y={badge[1] + 2.8} textAnchor="middle" fontSize={8.5} fontWeight={700} fill={strokeColor}>{number}</text></g>}
+          {badge && (showReferences || inspectingEdge) && <g pointerEvents="none" aria-hidden="true"><circle cx={badge[0]} cy={badge[1]} r={10} fill="#fff" stroke={strokeColor} strokeWidth={1.1}/><text x={badge[0]} y={badge[1] + 2.8} textAnchor="middle" fontSize={7.5} fontWeight={700} fill={strokeColor}>{reference}</text></g>}
           </g>
         );
       })}
 
-      {/* Minimalist white nodes */}
+      {/* Matte layer fills stay stable when selection or hover changes. */}
       {visibleNodes.map((node) => {
+        const theme = LAYER_COLORS[node.zone] || LAYER_COLORS['zone-support'];
         const selected = visibleSelectedId === node.id && (!isFlowMode || inspecting);
         const focal = isFlowMode && isNodeFocal(node.id);
-        const active = isNodeActive(node.id);
+        const endpoint = node.id === inspectionFrom || node.id === inspectionTo;
+        const active = inspectedEdge ? endpoint : isNodeActive(node.id);
         const portLabel = lens === 'deployment' && node.portCloud ? node.portCloud : node.portLocal;
 
         return (
@@ -268,7 +353,7 @@ export function ArchitectureCanvas({
             tabIndex={0}
             aria-pressed={selected}
             aria-label={`${node.label}: ${node.subtitle}`}
-            opacity={active ? 1 : 0.5}
+            opacity={active ? 1 : inspectedEdge ? 0.48 : 0.9}
             onClick={() => selectNode(node.id)}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
@@ -283,16 +368,16 @@ export function ArchitectureCanvas({
               width={node.w}
               height={node.h}
               rx={8}
-              fill={selected || focal ? '#eef2ff' : '#ffffff'}
-              stroke={selected || focal ? '#4263d7' : '#d1d5db'}
-              strokeWidth={selected || focal ? 2 : 1.1}
+              fill={theme.fill}
+              stroke={endpoint ? inspectionColor : selected || focal ? '#4263d7' : theme.stroke}
+              strokeWidth={endpoint ? 2.8 : selected || focal ? 2 : 1.15}
             />
             <text
               x={node.x + 12}
               y={node.y + 22}
               fontSize={9}
               fontWeight={600}
-              fill="#6b7280"
+              fill={theme.label}
               letterSpacing="0.05em"
             >
               {KIND_LABELS[node.kind]}
@@ -318,6 +403,12 @@ export function ArchitectureCanvas({
           </g>
         );
       })}
+      {inspectedEdge?.points && <g pointerEvents="none" aria-hidden="true">
+        {[inspectedEdge.points[0], inspectedEdge.points.at(-1)!].map(([x, y], index) => <g key={index}>
+          <circle cx={x} cy={y} r={8} fill="white" stroke={inspectionColor} strokeWidth={2}/>
+          <circle cx={x} cy={y} r={3} fill={inspectionColor}/>
+        </g>)}
+      </g>}
     </svg>
     );
   };
@@ -336,11 +427,11 @@ export function ArchitectureCanvas({
           {selectedNode.portLocal && <li><strong>Local port</strong><code>{selectedNode.portLocal}</code></li>}
           {selectedNode.portCloud && <li><strong>Cloud role / port</strong><code>{selectedNode.portCloud}</code></li>}
         </ul>
-        {!isFlowMode && <div className="connection-list"><h4>Connections in this view</h4>{connections.length ? connections.map((edge, index) => {
+        {!isFlowMode && <div className="connection-list"><h4>Connection references in this view</h4>{connections.length ? connections.map((edge, index) => {
           const otherId = edge.from === selectedNode.id ? edge.to : edge.from;
           const other = visibleNodes.find(node => node.id === otherId);
           const color = edgeColors.get(edge.id) || baseEdgeColor(edge);
-          return <button key={edge.id} type="button" onClick={() => selectNode(otherId)}><strong><span className="connection-number" style={{ borderColor: color, color, background: `${color}14` }}>{index + 1}</span>{edge.from === selectedNode.id ? selectedNode.label : other?.label} → {edge.from === selectedNode.id ? other?.label : selectedNode.label}</strong><span>{edge.label} · {edge.kind === 'queue' ? 'MESSAGE DIRECTION' : edge.kind.toUpperCase()}</span></button>;
+          return <button key={edge.id} type="button" onMouseEnter={() => setHoveredEdgeId(edge.id)} onMouseLeave={() => setHoveredEdgeId(undefined)} onFocus={() => setFocusedEdgeId(edge.id)} onBlur={() => setFocusedEdgeId(undefined)} onClick={() => selectNode(otherId)}><strong><span className="connection-number" style={{ borderColor: color, color, background: `${color}14` }}>{`C${index + 1}`}</span>{edge.from === selectedNode.id ? selectedNode.label : other?.label} → {edge.from === selectedNode.id ? other?.label : selectedNode.label}</strong><span>{edge.label} · {edge.kind === 'queue' ? 'MESSAGE DIRECTION' : edge.kind.toUpperCase()}</span></button>;
         }) : <p>No direct connections in this view. Select another lens or reveal the next layer.</p>}</div>}
         {selectedNode.serviceId && (
           <div style={{ marginTop: 14 }}>
@@ -348,7 +439,7 @@ export function ArchitectureCanvas({
               className="btn btn-secondary btn-sm"
               style={{ width: '100%', justifyContent: 'center' }}
               href={hrefFor(`/services/${selectedNode.serviceId}`)}
-              onClick={() => setExpanded(false)}
+              onClick={closeExpanded}
             >
               Service reference
             </a>
@@ -356,6 +447,15 @@ export function ArchitectureCanvas({
         )}
       </>
     );
+
+  const renderConnectionControls = () => !isFlowMode && <div className="arch-connection-controls">
+    <label>Connection type <select aria-label="Connection type" value={connectionKind} onChange={event => setConnectionKind(event.target.value)}>
+      <option value="all">All types</option>{[...new Set(visibleEdges.map(edge => edge.kind))].map(kind => <option key={kind} value={kind}>{({ http: 'API / HTTP', auth: 'Identity / ACL', sql: 'SQL / Store', queue: 'Queue', model: 'Model', source: 'Source', ops: 'Operations', internal: 'Internal' })[kind]}</option>)}
+    </select></label>
+    <label><input type="checkbox" checked={showReferences} onChange={event => setShowReferences(event.target.checked)}/> Show C references</label>
+    <span>{renderedEdges.length} connections visible</span>
+    {pinnedEdgeId && <button type="button" className="btn btn-secondary btn-sm" onClick={() => { setPinnedEdgeId(undefined); setFocusedEdgeId(undefined); setHoveredEdgeId(undefined); }}>Clear pinned connection</button>}
+  </div>;
 
   return (
     <>
@@ -397,9 +497,9 @@ export function ArchitectureCanvas({
                 type="button"
                 className={`btn btn-sm ${fitMode === 'fill' ? 'btn-primary' : 'btn-secondary'}`}
                 aria-pressed={fitMode === 'fill'}
-                onClick={() => { setFitMode('fill'); setZoom(1); setExpanded(true); }}
+                onClick={openFullscreen}
               >
-                Fill window
+                Full screen
               </button>
               <button type="button" className="btn btn-secondary btn-sm" onClick={() => setExpanded(true)}>
                 <Expand size={13} /> Expand
@@ -414,20 +514,15 @@ export function ArchitectureCanvas({
 
           {!isFlowMode && <div className="arch-view-note">{lens === 'data-flow' ? 'Logical data dependencies: Browser User → UI Workspace. Cloud routing is collapsed; see Deployment for the recorded CloudFront → ALB → nginx path.' : lens === 'deployment' ? 'Recorded cloud topology, not current health. Local development uses the UI dev proxy. Containers share task networking and IAM.' : 'This is a dependency map. API and database arrows point from caller to target; queue arrows show message delivery. Crossings are not junctions. Use Flow Explorer for execution order.'}</div>}
           {isFlowMode && <div className="arch-view-note">Select a component for its details. Use the step list or sequence arrows to change the replay step.</div>}
+          {!isFlowMode && <div className="arch-view-note"><strong>How to read the arrows:</strong> C1, C2, … match entries in the selected component's connection list; they are not sequence steps and change when you select another component or lens. API / SQL arrows point from caller to dependency; responses and returned data travel back. Queue arrows show message delivery. Service prefixes (01–06) identify services. For operation order, open <a href={hrefFor('/flows')}>Flow Explorer</a> and choose a scenario.</div>}
           {!isFlowMode && <div className="connection-focus"><span>Connections for <strong>{selectedNode?.label}</strong></span><label><input type="checkbox" checked={showAllConnections} onChange={event => setShowAllConnections(event.target.checked)}/> Show all connections</label></div>}
           {isFlowMode && <div className="connection-focus"><strong>{activeFromId === activeToId ? `Within ${ARCH_NODES.find(node => node.id === activeFromId)?.label}` : `${ARCH_NODES.find(node => node.id === activeFromId)?.label} → ${ARCH_NODES.find(node => node.id === activeToId)?.label}`}</strong><span>{activeFromId === activeToId ? 'Internal processing; no network arrow.' : 'Active step solid · other flow paths dashed.'}</span></div>}
+          {renderConnectionControls()}
           <div className="arch-viewport" role="region" aria-label="Architecture diagram">
             {renderSvg(`${instanceId}-map`, zoom)}
           </div>
 
-          <div className="arch-legend">
-            <span className="legend-item"><span className="legend-line" style={{ background: '#2563EB' }} />API / HTTP</span>
-            <span className="legend-item"><span className="legend-line" style={{ background: '#7C3AED' }} />ACL / Auth</span>
-            <span className="legend-item"><span className="legend-line" style={{ background: '#EA580C' }} />Queue</span>
-            <span className="legend-item"><span className="legend-line" style={{ background: '#0284C7' }} />SQL / Store</span>
-            <span className="legend-item"><span className="legend-line" style={{ background: '#4F46E5' }} />Model</span>
-            <span className="legend-item">Multiple arrows use distinct colors matching the numbered connection list.</span>
-          </div>
+          <div className="arch-legend"><span>Thin colored arrows show the selected component’s connections. The highlighted arrow and endpoint rings show the connection you are tracing. Crossings are not junctions.</span></div>
           {!showDrawer && inspecting && !expanded && selectedNode && <section className="component-inspector" aria-label="Selected component details" aria-live="polite"><div className="component-inspector-header"><strong>Component details</strong><button type="button" className="btn btn-secondary btn-sm" aria-label="Close component details" onClick={() => setInspecting(false)}><X size={14}/></button></div>{renderDetails()}</section>}
         </div>
 
@@ -439,11 +534,12 @@ export function ArchitectureCanvas({
       </div>
 
       {expanded && (
-        <div ref={modalRef} className="diagram-modal-backdrop" role="dialog" aria-label="Expanded system architecture" aria-modal="true" onClick={() => setExpanded(false)}>
-          <div className="diagram-modal-panel" onClick={(e) => e.stopPropagation()}>
+        <div ref={modalRef} className="diagram-modal-backdrop" role="dialog" aria-label="Expanded system architecture" aria-modal="true" onClick={closeExpanded}>
+          <div className={`diagram-modal-panel ${fitMode === 'fill' ? 'architecture-fullscreen' : ''}`} onClick={(e) => e.stopPropagation()}>
             <div className="diagram-modal-header">
               <strong style={{ fontSize: 15 }}>System Architecture</strong>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                {pinnedEdgeId && <button type="button" className="btn btn-secondary btn-sm" onClick={() => { setPinnedEdgeId(undefined); setFocusedEdgeId(undefined); setHoveredEdgeId(undefined); }}>Clear pinned connection</button>}
                 {showLensSwitch && !isFlowMode && LENS_OPTIONS.map((opt) => (
                   <button
                     key={opt.id}
@@ -455,6 +551,10 @@ export function ArchitectureCanvas({
                     {opt.label}
                   </button>
                 ))}
+                {!isFlowMode && <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, margin: '0 8px', fontSize: 12, color: '#475569', cursor: 'pointer' }}>
+                  <input type="checkbox" checked={showAllConnections} onChange={event => setShowAllConnections(event.target.checked)}/>
+                  Show all connections
+                </label>}
                 <button type="button" className="btn btn-secondary btn-sm" aria-label="Zoom out" onClick={() => setZoom((z) => Math.max(0.6, Number((z - 0.15).toFixed(2))))}>
                   <ZoomOut size={13} />
                 </button>
@@ -476,22 +576,24 @@ export function ArchitectureCanvas({
                   type="button"
                   className={`btn btn-sm ${fitMode === 'fill' ? 'btn-primary' : 'btn-secondary'}`}
                   aria-pressed={fitMode === 'fill'}
-                  onClick={() => { setFitMode('fill'); setZoom(1); }}
+                  onClick={openFullscreen}
                 >
-                  Fill window
+                  Full screen
                 </button>
-                <button type="button" className="btn btn-secondary btn-sm" onClick={() => setExpanded(false)}>
-                  <X size={14} /> Close
+                <button type="button" className="btn btn-secondary btn-sm" onClick={closeExpanded}>
+                  <X size={14} /> Close · Esc
                 </button>
               </div>
             </div>
+            {fitMode !== 'fill' && renderConnectionControls()}
             <div
               className="diagram-modal-body"
               style={fitMode === 'fill' ? { gridTemplateColumns: '1fr' } : undefined}
             >
               <div
+                ref={modalCanvasRef}
                 className="diagram-modal-canvas"
-                style={fitMode === 'fill' ? { padding: '8px 12px', display: 'flex', alignItems: 'center', justifyContent: 'center' } : undefined}
+                style={fitMode === 'fill' ? { padding: '8px 12px', minHeight: 0, overflow: 'auto' } : undefined}
               >
                 {renderSvg(`${instanceId}-modal`, zoom, true)}
               </div>

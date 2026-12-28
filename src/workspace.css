@@ -1505,3 +1505,11 @@ button strong {
     max-height: 360px;
   }
 }
+.arch-connection { cursor: pointer; outline: none; }
+.arch-connection:focus-visible > path:first-of-type { stroke: #2563eb; stroke-opacity: .12; }
+.arch-connection-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 10px 16px; border-bottom: 1px solid var(--border); font-size: 12px; color: var(--ink-muted); }
+.arch-connection-controls label { display: inline-flex; align-items: center; gap: 7px; }
+.arch-connection-controls select { border: 1px solid var(--border); border-radius: 6px; background: #fff; color: #334155; padding: 6px 9px; font: inherit; }
+.diagram-modal-panel > .arch-connection-controls { flex-shrink: 0; }
+.arch-node { transition: opacity 100ms ease; }
+@media (prefers-reduced-motion: reduce) { .arch-node { transition: none; } }

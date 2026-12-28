@@ -39,7 +39,7 @@ export function ArchitecturePage() {
         <div className="page-kicker">System Map</div>
         <h1>System Architecture</h1>
         <p>
-          Start with a walkthrough to see execution order. The reference map below shows component dependencies: select one component to inspect its numbered connections. Data Flow collapses cloud routing; Deployment retains the recorded cloud route.
+          Start with a walkthrough to see execution order. The reference map below shows component dependencies: select one component to inspect its connections and hover an arrow to trace its endpoints. Data Flow collapses cloud routing; Deployment retains the recorded cloud route.
         </p>
         <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
           <button
