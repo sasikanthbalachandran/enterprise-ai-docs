@@ -1,5 +1,5 @@
-import { type ReactNode, useEffect, useRef, useState } from 'react';
-import { ChevronDown, Menu, Search, X } from 'lucide-react';
+import { type ReactNode, useEffect, useState } from 'react';
+import { Activity, BookOpen, Boxes, ChartNoAxesCombined, Cloud, Compass, FlaskConical, GitBranch, Home, Layers, Map, Menu, Network, Play, Search, ShieldCheck, X } from 'lucide-react';
 import { hrefFor } from '../router';
 import { SearchDialog } from './SearchDialog';
 
@@ -9,23 +9,23 @@ interface LayoutProps {
 }
 
 const PRIMARY_LINKS = [
-  { label: 'Home', path: '/' },
-  { label: 'Business Value', path: '/value' },
-  { label: 'Architecture', path: '/architecture' },
-  { label: 'Flows', path: '/flows' },
-  { label: 'Services', path: '/services' },
-  { label: 'Technology', path: '/technology' },
-  { label: 'Security', path: '/security' },
+  { icon: Home, label: 'Home', path: '/' },
+  { icon: ChartNoAxesCombined, label: 'Business Value', path: '/value' },
+  { icon: Network, label: 'Architecture', path: '/architecture' },
+  { icon: GitBranch, label: 'Flows', path: '/flows' },
+  { icon: Boxes, label: 'Services', path: '/services' },
+  { icon: Layers, label: 'Technology', path: '/technology' },
+  { icon: ShieldCheck, label: 'Security', path: '/security' },
 ];
 
 const MORE_LINKS = [
-  { label: 'Overview', path: '/overview' },
-  { label: 'Deployment', path: '/deployment' },
-  { label: 'Observability', path: '/observability' },
-  { label: 'Validation', path: '/validation' },
-  { label: 'Roadmap', path: '/roadmap' },
-  { label: 'Glossary', path: '/glossary' },
-  { label: 'Guided Walkthrough', path: '/demo' },
+  { icon: Compass, label: 'Overview', path: '/overview' },
+  { icon: Cloud, label: 'Deployment', path: '/deployment' },
+  { icon: Activity, label: 'Observability', path: '/observability' },
+  { icon: FlaskConical, label: 'Validation', path: '/validation' },
+  { icon: Map, label: 'Roadmap', path: '/roadmap' },
+  { icon: BookOpen, label: 'Glossary', path: '/glossary' },
+  { icon: Play, label: 'Guided Walkthrough', path: '/demo' },
 ];
 
 export function BrandLogo({ size = 26 }: { size?: number }) {
@@ -48,9 +48,7 @@ export function BrandLogo({ size = 26 }: { size?: number }) {
 
 export function Layout({ currentPath, children }: LayoutProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const moreRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -58,25 +56,18 @@ export function Layout({ currentPath, children }: LayoutProps) {
         e.preventDefault();
         setSearchOpen(true);
       }
-      if (e.key === 'Escape') { setMoreOpen(false); setMobileOpen(false); }
-    };
-    const onClick = (e: MouseEvent) => {
-      if (moreRef.current && !moreRef.current.contains(e.target as Node)) {
-        setMoreOpen(false);
-      }
+      if (e.key === 'Escape') setMobileOpen(false);
     };
     window.addEventListener('keydown', onKey);
-    window.addEventListener('mousedown', onClick);
     return () => {
       window.removeEventListener('keydown', onKey);
-      window.removeEventListener('mousedown', onClick);
     };
   }, []);
 
   const isActive = (path: string) =>
     path === '/' ? currentPath === '/' : currentPath === path || currentPath.startsWith(`${path}/`);
 
-  const moreActive = MORE_LINKS.some((l) => isActive(l.path));
+  useEffect(() => { setMobileOpen(false); }, [currentPath]);
 
   return (
     <div className="app-shell">
@@ -90,6 +81,7 @@ export function Layout({ currentPath, children }: LayoutProps) {
               className="mobile-menu-btn"
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
+              aria-controls="workspace-navigation"
               onClick={() => setMobileOpen((v) => !v)}
             >
               {mobileOpen ? <X size={18} /> : <Menu size={18} />}
@@ -100,44 +92,6 @@ export function Layout({ currentPath, children }: LayoutProps) {
             </a>
           </div>
 
-          <nav className="topbar-nav" aria-label="Primary navigation">
-            {PRIMARY_LINKS.map((link) => (
-              <a
-                key={link.path}
-                href={hrefFor(link.path)}
-                aria-current={isActive(link.path) ? 'page' : undefined}
-                className={`topbar-link ${isActive(link.path) ? 'active' : ''}`}
-              >
-                {link.label}
-              </a>
-            ))}
-            <div className="nav-dropdown" ref={moreRef}>
-              <button
-                type="button"
-                className={`topbar-link ${moreActive ? 'active' : ''}`}
-                aria-expanded={moreOpen}
-                onClick={() => setMoreOpen((v) => !v)}
-              >
-                More <ChevronDown size={13} />
-              </button>
-              {moreOpen && (
-                <div className="nav-dropdown-menu" role="menu">
-                  {MORE_LINKS.map((link) => (
-                    <a
-                      key={link.path}
-                      href={hrefFor(link.path)}
-                      className={`nav-dropdown-item ${isActive(link.path) ? 'active' : ''}`}
-                      role="menuitem"
-                      onClick={() => setMoreOpen(false)}
-                    >
-                      {link.label}
-                    </a>
-                  ))}
-                </div>
-              )}
-            </div>
-          </nav>
-
           <div className="topbar-actions">
             <button
               type="button"
@@ -145,7 +99,7 @@ export function Layout({ currentPath, children }: LayoutProps) {
               onClick={() => setSearchOpen(true)}
               aria-label="Open search"
             >
-              <Search size={13} aria-hidden="true" />
+              <Search size={17} aria-hidden="true" />
               <span>Search</span>
               <span className="kbd">Ctrl K</span>
             </button>
@@ -153,17 +107,23 @@ export function Layout({ currentPath, children }: LayoutProps) {
         </div>
       </header>
 
-      <nav className={`mobile-drawer ${mobileOpen ? 'open' : ''}`} aria-label="Mobile navigation">
-        {[...PRIMARY_LINKS, ...MORE_LINKS].map((link) => (
-          <a
-            key={link.path}
-            href={hrefFor(link.path)}
-            className={isActive(link.path) ? 'active' : ''}
-            onClick={() => setMobileOpen(false)}
-          >
-            {link.label}
-          </a>
-        ))}
+      {mobileOpen && <button type="button" className="sidebar-scrim" aria-label="Close navigation" onClick={() => setMobileOpen(false)} />}
+      <nav id="workspace-navigation" className={`workspace-sidebar ${mobileOpen ? 'is-open' : ''}`} aria-label="Primary navigation">
+        <div className="sidebar-links">
+          {PRIMARY_LINKS.map(({ icon: Icon, ...link }) => (
+            <a key={link.path} href={hrefFor(link.path)} aria-current={isActive(link.path) ? 'page' : undefined} className={`sidebar-link ${isActive(link.path) ? 'active' : ''}`} onClick={() => setMobileOpen(false)}>
+              <Icon size={18} strokeWidth={1.7} aria-hidden="true" /><span>{link.label}</span>
+            </a>
+          ))}
+        </div>
+        <div className="sidebar-secondary">
+          <div className="sidebar-label">More</div>
+          {MORE_LINKS.map(({ icon: Icon, ...link }) => (
+            <a key={link.path} href={hrefFor(link.path)} aria-current={isActive(link.path) ? 'page' : undefined} className={`sidebar-link ${isActive(link.path) ? 'active' : ''}`} onClick={() => setMobileOpen(false)}>
+              <Icon size={17} strokeWidth={1.7} aria-hidden="true" /><span>{link.label}</span>
+            </a>
+          ))}
+        </div>
       </nav>
 
       <main id="main-content" className="main-content" tabIndex={-1}>
