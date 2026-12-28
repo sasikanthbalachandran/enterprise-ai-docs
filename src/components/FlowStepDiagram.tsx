@@ -30,7 +30,7 @@ export function FlowStepDiagram({ step, kind, playing }: { step: FlowStep; kind:
       <div className="flow-step-heading"><span className="chip">{info.label}</span><strong>{step.title}</strong></div>
       {kind === 'runtime' ? (
         <div className="flow-step-canvas">
-          <svg className="step-svg-wide" viewBox="0 0 800 230" role="group" aria-label={step.isInternal ? `${info.from}: internal processing` : `${info.from} to ${info.to}: ${info.label}`}>
+          <svg className="step-svg-wide" viewBox="0 40 800 162" role="group" aria-label={step.isInternal ? `${info.from}: internal processing` : `${info.from} to ${info.to}: ${info.label}`}>
             <defs><marker id={marker} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1967d2" /></marker></defs>
             {step.isInternal ? <>
               <path d="M 530 138 L 600 138 L 600 54 L 400 54 L 400 90" fill="none" stroke="#1967d2" strokeWidth={2} markerEnd={`url(#${marker})`} className={playing ? 'edge-active' : undefined}/>
@@ -42,7 +42,7 @@ export function FlowStepDiagram({ step, kind, playing }: { step: FlowStep; kind:
               {node(step.from, info.from, 40)}{node(step.to, info.to, 500)}
             </>}
           </svg>
-          <svg className="step-svg-narrow" viewBox="0 0 360 380" role="group" aria-label={step.isInternal ? `${info.from}: internal processing` : `${info.from} to ${info.to}: ${info.label}`}>
+          <svg className="step-svg-narrow" viewBox={step.isInternal ? '20 84 336 168' : '20 18 336 344'} role="group" aria-label={step.isInternal ? `${info.from}: internal processing` : `${info.from} to ${info.to}: ${info.label}`}>
             <defs><marker id={`${marker}-mobile`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1967d2" /></marker></defs>
             {step.isInternal ? <>
               <path d="M 310 188 L 340 188 L 340 100 L 180 100 L 180 140" fill="none" stroke="#1967d2" strokeWidth={2} markerEnd={`url(#${marker}-mobile)`} className={playing ? 'edge-active' : undefined}/>

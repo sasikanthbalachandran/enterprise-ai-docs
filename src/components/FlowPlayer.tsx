@@ -120,12 +120,12 @@ export function FlowPlayer({ initialFlowId = 'F03' }: { initialFlowId?: string }
         </div>
       </div>
 
-      <div className="card" style={{ marginBottom: 14, display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: 14 }}>
-        <div style={{ maxWidth: '72ch' }}>
+      <div className="card flow-summary">
+        <div className="flow-summary-copy">
           <div className="flow-kind">{flow.kind === 'runtime' ? 'Runtime walkthrough' : flow.kind === 'checklist' ? 'Operator checklist' : 'Historical release procedure'}</div>
           <h2 style={{ margin: 0, fontSize: 18 }}>{flow.title}</h2>
           <p style={{ margin: '4px 0 0', fontSize: 13.5, color: '#475569' }}>{flow.summary}</p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginTop: 10, fontSize: 12.6, color: '#334155' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 16px', marginTop: 8, fontSize: 12.6, color: '#334155' }}>
             <span><strong>Trigger:</strong> {flow.trigger}</span>
             <span><strong>Outcome:</strong> {flow.outcome}</span>
           </div>
