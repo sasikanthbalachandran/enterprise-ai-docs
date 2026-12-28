@@ -1,5 +1,5 @@
 import { type ReactNode, useEffect, useState } from 'react';
-import { Activity, ArrowUp, BookOpen, Boxes, ChartNoAxesCombined, Cloud, FlaskConical, GitBranch, Home, Layers, Map, Menu, Network, Search, ShieldCheck, X } from 'lucide-react';
+import { Activity, ArrowUp, BookOpen, Boxes, ChartNoAxesCombined, Cloud, FlaskConical, GitBranch, Home, Layers, Map, Menu, Network, Search, ShieldAlert, ShieldCheck, X } from 'lucide-react';
 import { hrefFor } from '../router';
 import { SearchDialog } from './SearchDialog';
 
@@ -16,6 +16,7 @@ const PRIMARY_LINKS = [
   { icon: Boxes, label: 'Services', path: '/services' },
   { icon: Layers, label: 'Technology', path: '/technology' },
   { icon: ShieldCheck, label: 'Security', path: '/security' },
+  { icon: ShieldAlert, label: 'Guardrails', path: '/guardrails' },
 ];
 
 const MORE_LINKS = [

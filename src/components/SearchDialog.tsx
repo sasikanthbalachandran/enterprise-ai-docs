@@ -5,6 +5,7 @@ import { SERVICES } from '../data/services';
 import { FLOWS } from '../data/flows';
 import { TECHNOLOGIES } from '../data/technologies';
 import { GLOSSARY_TERMS } from '../data/glossary';
+import { GUARDRAILS } from '../data/guardrails';
 import { hrefFor } from '../router';
 
 interface SearchItem {
@@ -22,6 +23,7 @@ const STATIC_PAGES: SearchItem[] = [
   { title: 'Flow Explorer', subtitle: 'Interactive step-by-step replay of F01 through F10', kind: 'Page', route: '/flows' },
   { title: 'Technology Decisions', subtitle: 'Tool roles, design rationale, trade-offs, and alternatives', kind: 'Page', route: '/technology' },
   { title: 'Security & Trust Model', subtitle: 'Identity, tenant isolation, field ACL, egress, secrets', kind: 'Page', route: '/security' },
+  { title: 'Guardrails', subtitle: 'All 28 audited guardrails: identity, ACL, grounding, ingestion, agent, eval, gateway, and gaps', kind: 'Page', route: '/guardrails' },
   { title: 'Observability & Reliability', subtitle: 'Correlation, logs, readiness, troubleshooting matrix', kind: 'Page', route: '/observability' },
   { title: 'Deployment', subtitle: 'Local Windows venvs vs recorded shared-task Fargate', kind: 'Page', route: '/deployment' },
   { title: 'Validation & Evidence', subtitle: 'Scoped historical checks, status vocabulary, open gates', kind: 'Page', route: '/validation' },
@@ -68,6 +70,14 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
         subtitle: g.short,
         kind: 'Glossary',
         route: `/glossary?search=${encodeURIComponent(g.term)}`,
+      });
+    }
+    for (const gr of GUARDRAILS) {
+      items.push({
+        title: gr.title,
+        subtitle: `${gr.category} · ${gr.status} — ${gr.summary}`,
+        kind: 'Guardrail',
+        route: '/guardrails',
       });
     }
     return items;

@@ -15,6 +15,7 @@ import {
   ValidationPage,
 } from './pages/EngineeringPages';
 import { FlowsPage } from './pages/FlowsAndDemo';
+import { GuardrailsPage } from './pages/GuardrailsPage';
 import { HomePage } from './pages/HomeAndOverview';
 import { useHashRoute } from './router';
 
@@ -39,6 +40,8 @@ export function App() {
     page = <TechnologyPage />;
   } else if (path === '/security') {
     page = <SecurityPage />;
+  } else if (path === '/guardrails') {
+    page = <GuardrailsPage />;
   } else if (path === '/observability') {
     page = <ObservabilityPage />;
   } else if (path === '/deployment') {
