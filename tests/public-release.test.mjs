@@ -28,6 +28,7 @@ const checks = {
 test('built release has no recognized credential or deployment identifier patterns', () => {
   const failures = [];
   for (const file of releaseFiles) {
+    if (path.extname(file) === '.woff2') continue;
     const text = fs.readFileSync(file, 'utf8');
     for (const [name, expression] of Object.entries(checks)) {
       if (expression.test(text)) failures.push(`${path.relative(root, file)}: ${name}`);
@@ -37,7 +38,12 @@ test('built release has no recognized credential or deployment identifier patter
 });
 test('release contains only intended static file types, without maps or env files', () => {
   assert.ok(releaseFiles.length > 0);
-  for (const file of releaseFiles) assert.ok(['.html', '.js', '.css', '.svg'].includes(path.extname(file)), path.relative(root, file));
+  for (const file of releaseFiles) {
+    const relative = path.relative(path.join(root, 'dist'), file).replaceAll('\\', '/');
+    assert.ok(['.html', '.js', '.css', '.svg', '.woff2'].includes(path.extname(file)) || relative === 'fonts/OFL-Manrope.txt', relative);
+    if (file.endsWith('.woff2')) assert.equal(fs.readFileSync(file).subarray(0, 4).toString(), 'wOF2');
+  }
+  assert.ok(fs.existsSync(path.join(root, 'dist/fonts/OFL-Manrope.txt')), 'Bundled font includes its license');
 });
 test('downloadable SVGs contain no active content or remote dependencies', () => {
   const svgs = releaseFiles.filter(file => file.endsWith('.svg'));

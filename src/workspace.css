@@ -14,10 +14,17 @@
   --radius: 12px;
   --radius-sm: 8px;
   --topbar-h: 64px;
-  --sidebar-w: 216px;
+  --sidebar-w: 264px;
   --elev-sm: 0 2px 8px #24385804;
   --elev-md: 0 4px 16px #24385809;
   --shadow: var(--elev-sm);
+  --product-surface: radial-gradient(ellipse 62% 72% at 84% 18%, rgba(147, 197, 253, 0.34), transparent 68%),
+    radial-gradient(ellipse 52% 60% at 14% 88%, rgba(167, 243, 208, 0.24), transparent 66%),
+    radial-gradient(ellipse 46% 52% at 48% 8%, rgba(199, 210, 254, 0.30), transparent 65%),
+    linear-gradient(rgba(148, 163, 184, 0.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.11) 1px, transparent 1px),
+    linear-gradient(180deg, #f9fbff 0%, #eff5ff 100%);
+  --product-surface-size: auto, auto, auto, 32px 32px, 32px 32px, auto;
 }
 
 body { font-size: 14px; }
@@ -83,14 +90,8 @@ body { font-size: 14px; }
   margin-top: var(--topbar-h);
   padding-bottom: 32px;
   background-color: #f7faff;
-  background-image:
-    radial-gradient(ellipse 62% 72% at 84% 18%, rgba(147, 197, 253, 0.30), transparent 68%),
-    radial-gradient(ellipse 52% 60% at 14% 88%, rgba(167, 243, 208, 0.22), transparent 66%),
-    radial-gradient(ellipse 46% 52% at 48% 8%, rgba(199, 210, 254, 0.28), transparent 65%),
-    linear-gradient(rgba(148, 163, 184, 0.11) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.11) 1px, transparent 1px),
-    linear-gradient(180deg, #f9fbff 0%, #eff5ff 100%);
-  background-size: auto, auto, auto, 32px 32px, 32px 32px, auto;
+  background-image: var(--product-surface);
+  background-size: var(--product-surface-size);
 }
 .page-container, .page-container.wide { max-width: 1600px; padding: 24px 28px 0; }
 .page-header { padding-bottom: 0; margin-bottom: 18px; border-bottom: 0; }
@@ -707,14 +708,8 @@ button strong {
    ===================================================================== */
 .hero-v2 {
   background-color: #f7faff;
-  background-image:
-    radial-gradient(ellipse 62% 72% at 84% 18%, rgba(147, 197, 253, 0.34), transparent 68%),
-    radial-gradient(ellipse 52% 60% at 14% 88%, rgba(167, 243, 208, 0.24), transparent 66%),
-    radial-gradient(ellipse 46% 52% at 48% 8%, rgba(199, 210, 254, 0.30), transparent 65%),
-    linear-gradient(rgba(148, 163, 184, 0.11) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.11) 1px, transparent 1px),
-    linear-gradient(180deg, #f9fbff 0%, #eff5ff 100%);
-  background-size: auto, auto, auto, 32px 32px, 32px 32px, auto;
+  background-image: var(--product-surface);
+  background-size: var(--product-surface-size);
   border-bottom: 1px solid #dbe4f2;
   padding: 36px 28px 34px;
 }

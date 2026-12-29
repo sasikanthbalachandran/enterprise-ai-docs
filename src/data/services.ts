@@ -20,7 +20,7 @@ export const SERVICES: ServiceRecord[] = [
     owns: 'Client rendering, in-memory session state, request cancellation, and non-secret view preferences.',
     calls: ['ZITADEL (OIDC PKCE)', 'Query Runtime (/query-api)', 'Agent (/agent-api)', 'Ingestion (/ingestion-api)', 'Evaluation (/evaluation-api)'],
     stores: 'Non-secret UI preferences only; transient OIDC redirect state in session storage. Never holds DB or provider credentials.',
-    returns: 'Accessible feature screens, safe Markdown answers, citations, ECharts aggregates, and polled feed cards.',
+    returns: 'Feature screens, controlled Markdown rendering, citations, ECharts aggregates, and polled feed cards.',
     refuses: 'Direct SQL, queue, model-provider, or secret-store connections; treating 401/403 as empty success.',
     howItFails: 'Expired session clears protected content; aborted requests preserve active selection; generic feed error means timeout OR service failure.',
     operatorSignals: 'Browser HTTP status, captured request_id from API responses, and nginx/ALB routing health.',
@@ -45,7 +45,7 @@ export const SERVICES: ServiceRecord[] = [
     dataContracts: [
       'Session tokens are not source ACL decisions. Every protected backend validates the current caller.',
       'UI preferences are separate from protected in-memory records and conversation results.',
-      'Citations retain source/document/field/version bindings; source content is rendered safely.',
+      'Citations retain source/document/field/version bindings; the renderer treats source content as untrusted input.',
       'Feed cards reflect backend lifecycle state, not a browser-created investigation.',
       'No direct browser SQL, queue, model-provider or secret-store connection.',
     ],
@@ -111,6 +111,7 @@ export const SERVICES: ServiceRecord[] = [
     ],
     apis: [
       'POST /v1/query and /v1/query/stream; GET /v1/identity.',
+      'POST /v1/log-intelligence/diagnose and /v1/log-intelligence/follow-up: selected-log diagnosis and caller-bound diagnostic conversation under operations role checks.',
       'Conversation create/list/restore/delete endpoints preserve existing ownership checks.',
       'Workspace search, aggregate, aggregate-batch and capability endpoints back Explorer / Studio.',
       'Investigation references resolve through the Agent and independently reauthorize evidence.',

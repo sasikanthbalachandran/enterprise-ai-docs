@@ -52,6 +52,7 @@ export function FlowPlayer({ initialFlowId = 'F03' }: { initialFlowId?: string }
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+
       {/* Top toolbar: Capability dropdown + manual step controls */}
       <div className="flow-controls" role="region" aria-label="Flow controls" style={{ position: 'static' }}>
         <label htmlFor="flow-select" style={{ fontSize: 12.5, fontWeight: 600, color: '#4b5563' }}>
@@ -108,8 +109,13 @@ export function FlowPlayer({ initialFlowId = 'F03' }: { initialFlowId?: string }
         </div>
       </div>
 
+      <section className="doc-flow-overview card" aria-label="Selected operation overview">
+        <div className="doc-eyebrow">Understand the operation before its steps</div><h2>{flow.title}</h2><p>{flow.summary}</p>
+        <div className="doc-flow-context"><div><strong>What starts it</strong><p>{flow.trigger}</p></div><div><strong>Expected result</strong><p>{flow.outcome}</p></div><div><strong>Scope</strong><p>{flow.environment}. This walkthrough illustrates the operation; it does not run it.</p></div></div>
+      </section>
+
       {/* Two-section layout: LEFT = steps list, RIGHT = explanation of selected step */}
-      <div
+      <div className="doc-flow-browser"
         style={{
           display: 'grid',
           gridTemplateColumns: 'minmax(260px, 340px) minmax(0, 1fr)',
@@ -211,7 +217,7 @@ export function FlowPlayer({ initialFlowId = 'F03' }: { initialFlowId?: string }
             <div style={{ height: '100%', width: `${pct}%`, background: activeColor, transition: 'width 0.2s ease' }} />
           </div>
 
-          <div style={{ padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <div className="doc-detail-body" style={{ padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: 16 }}>
             <div>
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginBottom: 6 }}>
                 <span style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: activeColor }}>
@@ -254,7 +260,7 @@ export function FlowPlayer({ initialFlowId = 'F03' }: { initialFlowId?: string }
               {step.action}
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
+            <div className="doc-fact-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
               <div style={{ padding: '12px 14px', borderRadius: 10, background: '#f8fafc', border: '1px solid #e2e8f0' }}>
                 <div style={{ fontSize: 10.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: '#64748b' }}>Payload</div>
                 <div style={{ fontSize: 13.2, color: '#0f172a', marginTop: 4 }}>{step.payload}</div>
@@ -271,11 +277,6 @@ export function FlowPlayer({ initialFlowId = 'F03' }: { initialFlowId?: string }
                 <div style={{ fontSize: 10.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: '#64748b' }}>Outcome</div>
                 <div style={{ fontSize: 13.2, color: '#0f172a', marginTop: 4 }}>{step.observableOutcome}</div>
               </div>
-            </div>
-
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10, paddingTop: 12, borderTop: '1px solid #e2e8f0', fontSize: 12.6, color: '#475569' }}>
-              <div><strong style={{ color: '#0f172a' }}>Trigger:</strong> {flow.trigger}</div>
-              <div><strong style={{ color: '#0f172a' }}>End outcome:</strong> {flow.outcome}</div>
             </div>
 
             {flow.failureBranches.length > 0 && (

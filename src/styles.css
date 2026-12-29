@@ -1,3 +1,11 @@
+@font-face {
+  font-family: 'Manrope';
+  src: url('./assets/fonts/Manrope-Latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
 :root {
   /* Minimalistic Enterprise AI palette (matches official logo.svg) */
   --ink: #111827;
@@ -15,7 +23,7 @@
 
   --radius: 12px;
   --radius-sm: 8px;
-  --font-sans: Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  --font-sans: 'Manrope', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
   --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --topbar-h: 60px;

@@ -16,14 +16,17 @@ interface SearchItem {
 }
 
 const STATIC_PAGES: SearchItem[] = [
-  { title: 'Business Value & Operational Outcomes', subtitle: 'Operational efficiency, issue identification, resolution support, answer validity, MTTR and pilot measures', kind: 'Page', route: '/value' },
-  { title: 'Project Story & Home', subtitle: 'Problem, capabilities, architecture preview, and limitations', kind: 'Page', route: '/' },
+  { title: 'Proactive intelligence', subtitle: 'Eligible source changes, background analysis, Intelligence Feed findings, evidence and follow up', kind: 'Page', route: '/intelligence' },
+  { title: 'AI log troubleshooting', subtitle: 'Selected logs, exact identifier correlation, computed metrics, evidence IDs, AI diagnosis and diagnostic follow ups', kind: 'Page', route: '/log-intelligence' },
+  { title: 'Self walkthrough', subtitle: 'Three paths: proactive intelligence, AI log troubleshooting and cited answers, with evidence and human checks', kind: 'Page', route: '/walkthrough' },
+  { title: 'Business Value & Operational Outcomes', subtitle: 'Proactive findings, AI log diagnosis, cited answers, record analytics, evidence quality and operational measures', kind: 'Page', route: '/value' },
+  { title: 'Enterprise AI product overview', subtitle: 'Product purpose, operational value, capabilities, technical architecture and evidence', kind: 'Page', route: '/' },
   { title: 'System Architecture', subtitle: 'Interactive diagram, logical layers, trust boundaries, lenses', kind: 'Page', route: '/architecture' },
   { title: 'Services Index', subtitle: 'All six logical services and ownership map', kind: 'Page', route: '/services' },
-  { title: 'Flow Explorer', subtitle: 'Interactive step-by-step replay of F01 through F10', kind: 'Page', route: '/flows' },
+  { title: 'Flow Explorer', subtitle: 'Trace runtime operations, conditional paths and operator procedures', kind: 'Page', route: '/flows' },
   { title: 'Technology Decisions', subtitle: 'Tool roles, design rationale, trade-offs, and alternatives', kind: 'Page', route: '/technology' },
   { title: 'Security & Trust Model', subtitle: 'Identity, tenant isolation, field ACL, egress, secrets', kind: 'Page', route: '/security' },
-  { title: 'Guardrails', subtitle: 'All 28 audited guardrails: identity, ACL, grounding, ingestion, agent, eval, gateway, and gaps', kind: 'Page', route: '/guardrails' },
+  { title: 'Guardrails', subtitle: 'Documented controls for identity, permissions, evidence, ingestion, investigations and operations; implementation details and open gaps', kind: 'Page', route: '/guardrails' },
   { title: 'Observability & Reliability', subtitle: 'Correlation, logs, readiness, troubleshooting matrix', kind: 'Page', route: '/observability' },
   { title: 'Deployment', subtitle: 'Local Windows venvs vs recorded shared-task Fargate', kind: 'Page', route: '/deployment' },
   { title: 'Validation & Evidence', subtitle: 'Scoped historical checks, status vocabulary, open gates', kind: 'Page', route: '/validation' },
@@ -129,7 +132,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
             ref={inputRef}
             className="modal-input"
             type="text"
-            placeholder="Search pages, services, flows (F01-F10), tools, glossary..."
+            placeholder="Search pages, services, flow IDs, tools, glossary..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             aria-label="Search documentation query"

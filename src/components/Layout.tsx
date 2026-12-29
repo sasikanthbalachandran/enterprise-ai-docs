@@ -1,7 +1,8 @@
 import { type ReactNode, useEffect, useState } from 'react';
-import { Activity, ArrowUp, BookOpen, Boxes, ChartNoAxesCombined, Cloud, FlaskConical, GitBranch, Home, Layers, Map, Menu, Network, Search, ShieldAlert, ShieldCheck, X } from 'lucide-react';
+import { Activity, ArrowUp, BookOpen, Boxes, ChartNoAxesCombined, Cloud, FlaskConical, GitBranch, Home, Layers, Map, Menu, Network, Search, ShieldAlert, ShieldCheck, Terminal, Workflow, X } from 'lucide-react';
 import { hrefFor } from '../router';
 import { SearchDialog } from './SearchDialog';
+import { DocContinuation } from './DocumentationReading';
 
 interface LayoutProps {
   currentPath: string;
@@ -11,6 +12,9 @@ interface LayoutProps {
 const PRIMARY_LINKS = [
   { icon: Home, label: 'Home', path: '/' },
   { icon: ChartNoAxesCombined, label: 'Business Value', path: '/value' },
+  { icon: Workflow, label: 'Proactive intelligence', path: '/intelligence' },
+  { icon: Terminal, label: 'AI log troubleshooting', path: '/log-intelligence' },
+  { icon: Map, label: 'Self walkthrough', path: '/walkthrough' },
   { icon: Network, label: 'Architecture', path: '/architecture' },
   { icon: GitBranch, label: 'Flows', path: '/flows' },
   { icon: Boxes, label: 'Services', path: '/services' },
@@ -131,8 +135,9 @@ export function Layout({ currentPath, children }: LayoutProps) {
         </div>
       </nav>
 
-      <main id="main-content" className="main-content" tabIndex={-1}>
+      <main id="main-content" className={`main-content${currentPath === '/' ? '' : ' docs-content'}`} tabIndex={-1}>
         {children}
+        <DocContinuation path={currentPath} />
       </main>
 
       <footer className="site-footer">
@@ -150,7 +155,9 @@ export function Layout({ currentPath, children }: LayoutProps) {
             <div className="footer-col">
               <h4>Explore</h4>
               <a href={hrefFor('/value')}>Business Value</a>
-              <a href={hrefFor('/overview')}>Overview</a>
+              <a href={hrefFor('/intelligence')}>Proactive intelligence</a>
+              <a href={hrefFor('/log-intelligence')}>AI log troubleshooting</a>
+              <a href={hrefFor('/walkthrough')}>Self walkthrough</a>
               <a href={hrefFor('/architecture')}>Architecture</a>
               <a href={hrefFor('/flows')}>Flows</a>
             </div>
@@ -170,7 +177,7 @@ export function Layout({ currentPath, children }: LayoutProps) {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>Enterprise AI · Documentation &amp; synthetic demo</span>
+          <span>Enterprise AI · Product, architecture and evidence</span>
           <span><code>/enterprise-ai-docs/</code></span>
         </div>
       </footer>

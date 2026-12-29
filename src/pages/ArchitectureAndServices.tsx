@@ -1,3 +1,5 @@
+import { ProductStoryPanel } from '../components/ProductStoryPanel';
+import { ProductPageHeader } from '../components/ProductPageHeader';
 import { lazy, Suspense, useState } from 'react';
 import { Download } from 'lucide-react';
 import { ArchitectureCanvas } from '../components/ArchitectureCanvas';
@@ -5,6 +7,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ProgressiveArchitecture } from '../components/ProgressiveArchitecture';
 import { SequenceDiagram } from '../components/SequenceDiagram';
 import { StatusBadge } from '../components/StatusBadge';
+import { SERVICE_PURPOSES, ServicePurpose } from '../components/ServicePurpose';
 import { FLOW_BY_ID } from '../data/flows';
 import { SERVICES, SERVICE_BY_ID } from '../data/services';
 import { hrefFor } from '../router';
@@ -32,14 +35,14 @@ const DATA_OWNERSHIP = [
 
 export function ArchitecturePage() {
   const baseUrl = import.meta.env.BASE_URL;
-  const [view, setView] = useState<'progressive' | 'detailed'>('detailed');
+  const [view, setView] = useState<'progressive' | 'detailed'>('progressive');
   return (
     <div className="page-container wide">
-      <div className="page-header">
+      <ProductPageHeader page="architecture">
         <div className="page-kicker">System Map</div>
         <h1>System Architecture</h1>
         <p>
-          Start with a walkthrough to see execution order. The reference map below shows component dependencies: select one component to inspect its connections and hover an arrow to trace its endpoints. Data Flow collapses cloud routing; Deployment retains the recorded cloud route.
+          See how source information becomes an authorized answer or a background finding. Start with the layer reveal below, or follow one of the operation walkthroughs. The detailed map preserves the component connections for architecture review.
         </p>
         <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
           <button
@@ -47,22 +50,27 @@ export function ArchitecturePage() {
             className={`chip btn-chip ${view === 'progressive' ? 'active' : ''}`}
             onClick={() => setView('progressive')}
           >
-            Step-by-Step Reveal (Demo)
+            Reveal the layers
           </button>
           <button
             type="button"
             className={`chip btn-chip ${view === 'detailed' ? 'active' : ''}`}
             onClick={() => setView('detailed')}
           >
-            Detailed System Map (Engineers)
+            Detailed reference map
           </button>
         </div>
-      </div>
+      </ProductPageHeader>
+
+      <ProductStoryPanel title="The design in plain language" asideLabel="Simplified answer and investigation paths" aside={<><span className="doc-eyebrow">Read the paths precisely</span><div className="product-route-card"><h3>Question and answer</h3><div className="product-route"><span>UI</span><b aria-hidden="true">→</b><span>Query</span><b aria-hidden="true">→</b><span>Permitted evidence</span></div><p>Query can use the model gateway, then rechecks access before returning protected information.</p><a className="doc-text-link" href={hrefFor('/flows?flow=F03')}>Trace the answer path →</a></div><div className="product-route-card"><h3>Background investigation</h3><div className="product-route"><span>Source change</span><b aria-hidden="true">→</b><span>Ingestion</span><b aria-hidden="true">→</b><span>Agent and feed</span></div><p>Queue and relay roles coordinate work. Findings remain subject to current reader permissions.</p><a className="doc-text-link" href={hrefFor('/flows?flow=F05')}>Trace the investigation path →</a></div><p className="product-aside-note">Conceptual routes, not an exhaustive request sequence. Open the traces for queues, commits and final checks.</p></>}>
+        <p>Source systems remain authoritative for business records and permissions. Ingestion prepares an indexed copy for search. Query reads permitted evidence; a separate Agent service handles eligible background investigations.</p><p>PostgreSQL stays behind backend APIs. Query has read only corpus access. Conversations and investigation findings have separate backend ownership, and a generated suggestion does not authorize a source change.</p><p>The map shows dependencies rather than the order of every request. Data Flow collapses cloud routing; Deployment shows the recorded cloud route rather than current health.</p><a className="doc-text-link" href={hrefFor('/deployment')}>Read deployment constraints →</a>
+      </ProductStoryPanel>
 
       <section className="architecture-journeys" aria-label="Architecture walkthroughs">
-        <a href={hrefFor('/flows?flow=F03')}><span>01</span><strong>Get a governed answer</strong><p>Follow the question, field authorization, evidence retrieval and response.</p><small>Open F03 →</small></a>
-        <a href={hrefFor('/flows?flow=F02')}><span>02</span><strong>Index source changes</strong><p>Follow the trigger, ingestion queue, source read, commit and acknowledgement.</p><small>Open F02 →</small></a>
-        <a href={hrefFor('/flows?flow=F05')}><span>03</span><strong>Investigate a change</strong><p>Follow the outbox relay, investigation, saved finding and authorized feed read.</p><small>Open F05 →</small></a>
+        <a href={hrefFor('/flows?flow=F05')}><span>01</span><strong>Generate a proactive finding</strong><p>Follow an eligible change through the outbox, Agent analysis and authorized feed read.</p><small>Open F05 →</small></a>
+        <a href={hrefFor('/flows?flow=F12')}><span>02</span><strong>Troubleshoot logs with AI</strong><p>Follow log access, correlated evidence, computed metrics and optional model diagnosis.</p><small>Open F12 →</small></a>
+        <a href={hrefFor('/flows?flow=F03')}><span>03</span><strong>Get a cited answer</strong><p>Follow the question, field authorization, evidence retrieval and response.</p><small>Open F03 →</small></a>
+        <a href={hrefFor('/flows?flow=F02')}><span>04</span><strong>Index source changes</strong><p>Follow ingestion admission, source read, commit and acknowledgement.</p><small>Open F02 →</small></a>
       </section>
 
       <section className="section">
@@ -73,11 +81,7 @@ export function ArchitecturePage() {
         )}
       </section>
 
-      <Suspense fallback={<p>Loading connection reference…</p>}><ConnectionReference /></Suspense>
-      <section className="section card"><h2 className="section-title">Read the paths precisely</h2><div className="grid-2">
-        <div><strong>Question / answer</strong><p className="value-copy">Browser → UI → Query. Query calls ACL, reads permitted corpus evidence, and optionally calls the model gateway. Authorization is rechecked before the answer returns along the same UI connection. <a href={hrefFor('/flows?flow=F03')}>Trace F03 →</a></p></div>
-        <div><strong>Ingestion / investigation</strong><p className="value-copy">API or separate scheduler → FIFO → consumer → corpus/outbox. Relay reads the outbox → standard SQS → Agent. Agent calls ACL/model, commits fenced findings, then UI polls Agent with the reader identity. <a href={hrefFor('/flows?flow=F05')}>Trace F05 →</a></p></div>
-      </div><p className="value-boundary">The map groups runtime roles and shared stores; it is not every HTTP call, SQL transaction, or deployment resource. PostgreSQL is backend-only. A model call does not grant source write authority.</p></section>
+
       <section className="section card">
         <h2 style={{ fontSize: 17, marginBottom: 10 }}>Logical Layers</h2>
         <div className="table-wrap">
@@ -124,6 +128,8 @@ export function ArchitecturePage() {
           </div>
         </div>
       </section>
+      <Suspense fallback={<p>Loading connection reference…</p>}><ConnectionReference /></Suspense>
+
     </div>
   );
 }
@@ -134,17 +140,18 @@ export function ServicesIndexPage() {
 
   return (
     <div className="page-container">
-      <div className="page-header">
+      <ProductPageHeader page="services">
         <div className="page-kicker">Six Application Services</div>
         <h1>Service Index</h1>
         <p>
-          Select a service on the left to inspect its ownership contract, ports, and related flows.
+          Use this reference to identify which service owns a responsibility, what it depends on and how it behaves when something fails. Select a service to inspect its contracts, ports and related flows.
         </p>
-      </div>
+      </ProductPageHeader>
+      <ProductStoryPanel title="How the six services work together" asideLabel="Service ownership shortcuts" aside={<><span className="doc-eyebrow">Logical owners</span><div className="product-service-map">{SERVICES.map(item => <a key={item.id} href={hrefFor(`/services/${item.id}`)}><span>{item.order}</span><strong>{item.shortName}</strong></a>)}</div><p className="product-aside-note">Logical ownership and container placement are different. One service can have several runtime roles.</p></>}><p>The UI presents the workspace, while Query handles questions, record search and analytics. Access Control decides which source records and fields the caller may see.</p><p>Ingestion prepares indexed data. Agent investigates eligible changes in the background, and Evaluation runs controlled checks. Start with a user task, identify its owner, then inspect the service contracts and failure behavior below.</p><a className="doc-text-link" href={hrefFor('/flows')}>Follow the execution paths →</a></ProductStoryPanel>
 
       {/* Two-section layout matching Flows tab: LEFT = services list, RIGHT = selected service overview */}
       <div
-        className="section"
+        className="section doc-service-browser"
         style={{
           display: 'grid',
           gridTemplateColumns: 'minmax(250px, 320px) minmax(0, 1fr)',
@@ -235,7 +242,7 @@ export function ServicesIndexPage() {
         >
           <div style={{ height: 4, background: service.color, width: '100%' }} />
 
-          <div style={{ padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <div className="doc-detail-body" style={{ padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: 16 }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 }}>
               <div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginBottom: 6 }}>
@@ -255,27 +262,10 @@ export function ServicesIndexPage() {
             </div>
 
             <p style={{ margin: 0, fontSize: 14.5, color: '#1e293b', lineHeight: 1.5 }}>
-              {service.summary}
+              {SERVICE_PURPOSES[service.id]?.purpose || service.summary}
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
-              <div style={{ padding: '12px 14px', borderRadius: 10, background: '#f8fafc', border: '1px solid #e2e8f0' }}>
-                <div style={{ fontSize: 10.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: '#64748b' }}>What enters</div>
-                <div style={{ fontSize: 13, color: '#0f172a', marginTop: 4 }}>{service.enters}</div>
-              </div>
-              <div style={{ padding: '12px 14px', borderRadius: 10, background: '#f8fafc', border: '1px solid #e2e8f0' }}>
-                <div style={{ fontSize: 10.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: '#64748b' }}>What it owns</div>
-                <div style={{ fontSize: 13, color: '#0f172a', marginTop: 4 }}>{service.owns}</div>
-              </div>
-              <div style={{ padding: '12px 14px', borderRadius: 10, background: '#f8fafc', border: '1px solid #e2e8f0' }}>
-                <div style={{ fontSize: 10.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: '#64748b' }}>What it stores</div>
-                <div style={{ fontSize: 13, color: '#0f172a', marginTop: 4 }}>{service.stores}</div>
-              </div>
-              <div style={{ padding: '12px 14px', borderRadius: 10, background: '#f8fafc', border: '1px solid #e2e8f0' }}>
-                <div style={{ fontSize: 10.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: '#64748b' }}>What it returns</div>
-                <div style={{ fontSize: 13, color: '#0f172a', marginTop: 4 }}>{service.returns}</div>
-              </div>
-            </div>
+            <div className="doc-purpose-grid doc-purpose-pair"><article><h3>Product role</h3><p>{SERVICE_PURPOSES[service.id]?.result}</p></article><article><h3>Important boundary</h3><p>{SERVICE_PURPOSES[service.id]?.boundary}</p></article></div>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10, paddingTop: 12, borderTop: '1px solid #e2e8f0' }}>
               <div style={{ fontSize: 12.5, color: '#475569' }}>
@@ -319,14 +309,14 @@ export function ServiceDetailPage({ serviceId }: { serviceId: string }) {
   return (
     <div className="page-container">
       <Breadcrumbs items={[{ label: 'Services', path: '/services' }, { label: service.shortName }]} />
-      <div className="page-header" style={{ borderBottomColor: service.borderColor }}>
+      <ProductPageHeader page="service" style={{ borderBottomColor: service.borderColor }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
           <span className="service-badge" style={{ background: service.color, width: 32, height: 32 }}>{service.order}</span>
           <span className="page-kicker" style={{ color: service.color, margin: 0 }}>Service Reference</span>
           <StatusBadge status={service.status} />
         </div>
         <h1>{service.name}</h1>
-        <p>{service.summary}</p>
+        <p>{SERVICE_PURPOSES[service.id]?.purpose || service.summary}</p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 12 }}>
           <span className="chip">Local port: <code>:{service.localPort}</code></span>
           <span className="chip">Cloud role: {service.cloudRole}</span>
@@ -334,42 +324,9 @@ export function ServiceDetailPage({ serviceId }: { serviceId: string }) {
             <Download size={13} /> Download static SVG blueprint
           </a>
         </div>
-      </div>
+      </ProductPageHeader>
 
-      <section className="section card">
-        <h2 style={{ fontSize: 16.5, marginBottom: 10 }}>Core Ownership Contract</h2>
-        <div className="table-wrap">
-          <table>
-            <tbody>
-              <tr><th style={{ width: 170 }}>What enters</th><td>{service.enters}</td></tr>
-              <tr><th>What it owns</th><td>{service.owns}</td></tr>
-              <tr><th>What it calls</th><td>{service.calls.join(' · ')}</td></tr>
-              <tr><th>What it stores</th><td>{service.stores}</td></tr>
-              <tr><th>What it returns</th><td>{service.returns}</td></tr>
-              <tr><th>What it refuses</th><td>{service.refuses}</td></tr>
-              <tr><th>How it fails</th><td>{service.howItFails}</td></tr>
-              <tr><th>How an operator knows</th><td>{service.operatorSignals}</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <Suspense fallback={<p>Loading connection reference…</p>}><ConnectionReference serviceId={service.id} /></Suspense>
-      <section className="section grid-2">
-        <div className="card">
-          <h2 style={{ fontSize: 16.5, marginBottom: 8 }}>API &amp; Entry Contracts</h2>
-          <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13.2, color: '#334155', display: 'flex', flexDirection: 'column', gap: 6 }}>
-            {service.apis.map((a) => <li key={a}>{a}</li>)}
-          </ul>
-        </div>
-        <div className="card">
-          <h2 style={{ fontSize: 16.5, marginBottom: 8 }}>Security, Limits &amp; Failure Behavior</h2>
-          <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13.2, color: '#334155', display: 'flex', flexDirection: 'column', gap: 6 }}>
-            {service.securityAndLimits.map((a) => <li key={a}>{a}</li>)}
-          </ul>
-        </div>
-      </section>
-
+      <ServicePurpose serviceId={service.id} />
       <section className="section card">
         <h2 style={{ fontSize: 16.5, marginBottom: 10 }}>Execution Sequence</h2>
         <p className="value-copy">Representative operations for this service. Separate requests and conditional branches are not mandatory steps in every call. A self loop means processing within the same component.</p>
@@ -419,6 +376,43 @@ export function ServiceDetailPage({ serviceId }: { serviceId: string }) {
           </ul>
         </details>
       </section>
+
+      <section className="section card">
+        <h2 style={{ fontSize: 16.5, marginBottom: 10 }}>Core Ownership Contract</h2>
+        <p><strong>Technical summary:</strong> {service.summary}</p>
+        <div className="table-wrap">
+          <table>
+            <tbody>
+              <tr><th style={{ width: 170 }}>What enters</th><td>{service.enters}</td></tr>
+              <tr><th>What it owns</th><td>{service.owns}</td></tr>
+              <tr><th>What it calls</th><td>{service.calls.join(' · ')}</td></tr>
+              <tr><th>What it stores</th><td>{service.stores}</td></tr>
+              <tr><th>What it returns</th><td>{service.returns}</td></tr>
+              <tr><th>What it refuses</th><td>{service.refuses}</td></tr>
+              <tr><th>How it fails</th><td>{service.howItFails}</td></tr>
+              <tr><th>How an operator knows</th><td>{service.operatorSignals}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <Suspense fallback={<p>Loading connection reference…</p>}><ConnectionReference serviceId={service.id} /></Suspense>
+      <section className="section grid-2">
+        <div className="card">
+          <h2 style={{ fontSize: 16.5, marginBottom: 8 }}>API &amp; Entry Contracts</h2>
+          <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13.2, color: '#334155', display: 'flex', flexDirection: 'column', gap: 6 }}>
+            {service.apis.map((a) => <li key={a}>{a}</li>)}
+          </ul>
+        </div>
+        <div className="card">
+          <h2 style={{ fontSize: 16.5, marginBottom: 8 }}>Security, Limits &amp; Failure Behavior</h2>
+          <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13.2, color: '#334155', display: 'flex', flexDirection: 'column', gap: 6 }}>
+            {service.securityAndLimits.map((a) => <li key={a}>{a}</li>)}
+          </ul>
+        </div>
+      </section>
+
+
 
       <section className="section grid-2">
         <div className="card">

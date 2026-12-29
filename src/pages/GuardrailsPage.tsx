@@ -1,3 +1,4 @@
+import { ProductPageHeader } from '../components/ProductPageHeader';
 import { useMemo, useState } from 'react';
 import {
   AlertTriangle,
@@ -12,6 +13,7 @@ import {
   type GuardrailCategory,
 } from '../data/guardrails';
 import { hrefFor } from '../router';
+import { GUARDRAIL_EXPLANATIONS } from '../data/guardrail-explanations';
 
 export function GuardrailsPage() {
   const [category, setCategory] = useState<GuardrailCategory>('All');
@@ -41,14 +43,15 @@ export function GuardrailsPage() {
 
   return (
     <div className="page-container">
-      <div className="page-header">
+      <ProductPageHeader page="guardrails">
         <div className="page-kicker">Safety, Security &amp; Reliability Controls</div>
         <h1>Guardrails</h1>
         <p>
-          Every major control protecting identity, field-level data access, model egress, asynchronous
-          fencing, and operational boundaries across Enterprise AI.
+          Review the documented controls for identity, data access, evidence, model use and background processing. Each control explains its purpose, exact implementation mechanism, failure behavior and evidence boundary. Implementation labels do not establish a complete security audit or compliance certification.
         </p>
-      </div>
+      </ProductPageHeader>
+
+      <div className="section callout info"><strong>How to read this page:</strong> Start with what the control protects, then inspect the mechanism. Implemented describes reviewed code; Gated, Proposed and Not configured identify remaining conditions or gaps. Read only describes a restriction on data changes, not a maturity grade. <a href={hrefFor('/validation')}>Read the evidence status definitions →</a></div>
 
       {/* Compact control summary + category selector (matches Flows / Services formatting) */}
       <div className="guardrail-toolbar card">
@@ -141,6 +144,8 @@ export function GuardrailsPage() {
           </div>
 
           <h2>{active.title}</h2>
+          <p><strong>Why this matters:</strong> {GUARDRAIL_EXPLANATIONS[active.id]}</p>
+          <h3 className="section-title">Technical behavior</h3>
           <p className="guardrail-detail-summary">{active.summary}</p>
 
           <div className="guardrail-detail-grid">

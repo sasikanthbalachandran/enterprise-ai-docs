@@ -14,19 +14,24 @@ import {
   TechnologyPage,
   ValidationPage,
 } from './pages/EngineeringPages';
-import { FlowsPage } from './pages/FlowsAndDemo';
+import { SelfWalkthroughPage, FlowsPage } from './pages/FlowsAndDemo';
 import { GuardrailsPage } from './pages/GuardrailsPage';
 import { HomePage } from './pages/HomeAndOverview';
 import { useHashRoute } from './router';
+import { LogIntelligencePage, ProactiveIntelligencePage } from './pages/IntelligencePages';
 
 export function App() {
   const { path, query } = useHashRoute();
 
   let page;
-  if (path === '/') {
+  if (path === '/' || path === '/overview') {
     page = <HomePage />;
   } else if (path === '/value') {
     page = <BusinessValuePage />;
+  } else if (path === '/intelligence') {
+    page = <ProactiveIntelligencePage />;
+  } else if (path === '/log-intelligence') {
+    page = <LogIntelligencePage />;
   } else if (path === '/architecture') {
     page = <ArchitecturePage />;
   } else if (path === '/services') {
@@ -46,8 +51,8 @@ export function App() {
     page = <ObservabilityPage />;
   } else if (path === '/deployment') {
     page = <DeploymentPage />;
-  } else if (path === '/demo') {
-    page = <FlowsPage />;
+  } else if (path === '/walkthrough' || path === '/demo') {
+    page = <SelfWalkthroughPage initialStep={query.get('step')} initialTrack={query.get('track')} />;
   } else if (path === '/validation') {
     page = <ValidationPage />;
   } else if (path === '/roadmap') {
@@ -58,7 +63,7 @@ export function App() {
     page = <div className="page-container"><div className="page-header"><div className="page-kicker">404</div><h1>Page not found</h1><p>This documentation page does not exist.</p></div><a className="btn btn-primary" href="#/">Return home</a></div>;
   }
 
-  return <Layout currentPath={path}>{page}</Layout>;
+  return <Layout currentPath={path === '/overview' ? '/' : path === '/demo' ? '/walkthrough' : path}>{page}</Layout>;
 }
 
 export default App;

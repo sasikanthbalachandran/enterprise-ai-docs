@@ -1,0 +1,18 @@
+import { hrefFor } from '../router';
+import { FileCheck2, ShieldCheck } from 'lucide-react';
+import { DocIcon } from './DocumentationUI';
+
+export const SERVICE_PURPOSES: Record<string, { purpose: string; result: string; boundary: string }> = {
+  ui: { purpose: 'Give users one place to ask questions, inspect records, review findings and explore analytics.', result: 'The workspace displays answers, citations and job or investigation status returned by the backend.', boundary: 'Showing a menu does not grant permission. Backend services still verify the caller and the requested data.' },
+  query: { purpose: 'Turn a question or data request into a response supported by information the reader may access.', result: 'Users receive an answer with citations, permitted records or computed aggregates. They can inspect evidence before acting.', boundary: 'Query reads the indexed corpus through controlled backend access. Conversation state has separate ownership. A model response does not authorize changes to business records.' },
+  'access-control': { purpose: 'Decide which source records and fields the current reader may see.', result: 'Query and Agent receive permission decisions that limit protected answers and findings. Two users can receive different information about the same issue.', boundary: 'Login alone is insufficient. Ambiguous identity, missing permission coverage or an unavailable required check prevents protected information from being returned.' },
+  ingestion: { purpose: 'Prepare information from configured sources so it can be searched and used as evidence.', result: 'Workers extract content, update the indexed copy and record pending events for eligible background investigations.', boundary: 'Accepting a job means it was admitted, not completed. The API, consumer, scheduler and event relay have distinct operating responsibilities.' },
+  agent: { purpose: 'Investigate eligible source changes in the background and make findings available to authorized readers.', result: 'Users can review investigation progress and saved findings through the Intelligence Feed, then ask follow up questions.', boundary: 'Completed analysis does not mean an issue is resolved. Findings remain tied to source versions and current reader permissions; remediation follows the existing operational process.' },
+  evaluation: { purpose: 'Run controlled checks and preserve reports that help teams assess selected behavior.', result: 'Operators receive scoped observations such as response presence, HTTP status and latency for the configured checks.', boundary: 'The generic live canaries do not establish diagnostic accuracy or business value. Live runs require the approved mode and operator role; the recorded signed in acceptance run remains unverified.' },
+};
+
+export function ServicePurpose({ serviceId }: { serviceId: string }) {
+  const item = SERVICE_PURPOSES[serviceId];
+  if (!item) return null;
+  return <section className="section card"><h2 className="section-title">User result and operating boundary</h2><div className="doc-purpose-grid doc-purpose-pair"><article><DocIcon icon={FileCheck2} tone="teal" /><h3>What the user receives</h3><p>{item.result}</p></article><article><DocIcon icon={ShieldCheck} tone="violet" /><h3>Where its authority ends</h3><p>{item.boundary}</p></article></div><p className="doc-reference-note">Next, follow the execution sequence, then inspect ownership, interfaces and failure behavior. Status labels describe recorded evidence, not current service health. <a href={hrefFor('/validation')}>Read the status definitions →</a></p></section>;
+}

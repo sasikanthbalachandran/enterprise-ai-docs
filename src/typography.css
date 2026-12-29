@@ -1,0 +1,30 @@
+/* Shared typography for every documentation route. */
+body {
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-sans);
+  text-wrap: balance;
+}
+
+h1 { font-weight: 750; }
+h2, h3, h4 { font-weight: 700; }
+
+.page-header h1, .min-hero h1 {
+  font-weight: 750;
+  letter-spacing: -.035em;
+}
+
+.sidebar-link, .btn, button, input, select, textarea {
+  font-family: var(--font-sans);
+}
+
+.sidebar-link { line-height: 1.5; }
+
+p, li, td { font-kerning: normal; }
+
+code, pre, kbd, samp {
+  font-family: var(--font-mono);
+}

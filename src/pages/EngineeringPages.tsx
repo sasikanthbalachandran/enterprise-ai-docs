@@ -1,7 +1,9 @@
+import { ProductStoryPanel } from '../components/ProductStoryPanel';
+import { ProductPageHeader } from '../components/ProductPageHeader';
 import { useMemo, useState } from 'react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
-import { StatusBadge } from '../components/StatusBadge';
-import { EVIDENCE_RECORDS, OPEN_LIMITATIONS } from '../data/evidence';
+import { StatusBadge, StatusLegend } from '../components/StatusBadge';
+import { EVIDENCE_RECORDS } from '../data/evidence';
 import { GLOSSARY_TERMS } from '../data/glossary';
 import { TECHNOLOGIES } from '../data/technologies';
 import { hrefFor } from '../router';
@@ -16,14 +18,15 @@ export function TechnologyPage() {
 
   return (
     <div className="page-container wide">
-      <div className="page-header">
+      <ProductPageHeader page="technology">
         <div className="page-kicker">Architecture Decisions</div>
         <h1>Technology Register</h1>
         <p>
-          Tool role, rationale, trade-offs, and alternative context. Entries marked “design interpretation” explain how
-          an implemented tool fits the architecture. It does not claim a completed benchmark study.
+          Understand what each tool does, why it fits the current design and what constraints it introduces. Entries marked “design interpretation” explain the architectural reasoning; they do not establish that the tool outperformed every alternative in a benchmark.
         </p>
-      </div>
+        <p><a href={hrefFor('/validation')}>Read the status definitions and evidence limits →</a></p>
+      </ProductPageHeader>
+      <section className="section card"><h2 className="section-title">Understand the role before the tool</h2><div className="doc-purpose-grid"><article><h3>Experience and access</h3><p>The workspace presents results. Identity and authorization establish who is asking and which records and fields they may see.</p></article><article><h3>Data and processing</h3><p>Storage, queues and workers prepare evidence and coordinate background work. Query retains read only access to the indexed corpus.</p></article><article><h3>AI and operations</h3><p>The model gateway bounds generation. Cloud and observability tools support delivery and diagnosis. Each choice still requires acceptance in the intended environment.</p></article></div><p className="doc-reference-note">Choose a category below. Read each entry from role to design reasoning, then trade offs, alternatives and evidence status.</p></section>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7, marginBottom: 16 }}>
         {categories.map((c) => (
@@ -45,7 +48,7 @@ export function TechnologyPage() {
               <th>Tool</th>
               <th>Role</th>
               <th>Why it fits (basis)</th>
-              <th>Trade-off / alternative context</th>
+              <th>Trade offs and alternatives</th>
               <th>Status</th>
             </tr>
           </thead>
@@ -74,8 +77,8 @@ export function TechnologyPage() {
 
       <div className="callout warn">
         <strong>Model boundary (documented constraint):</strong> The recorded generation target is GPT-OSS 20B through
-        Amazon Bedrock with a <strong>20,000-token</strong> whole-request ceiling and <strong>6,000-token</strong> output
-        reservation. Native <code>CountTokens</code> is unsupported for this target; conservative wire estimates remain enforced.
+        Amazon Bedrock. The request budget is <strong>20,000 tokens</strong>, including instructions, evidence, schemas and an output
+        reservation of <strong>6,000 tokens</strong>. Native <code>CountTokens</code> is unsupported for this target; conservative estimates remain enforced. An oversized request can be rejected rather than sent without the required limits.
       </div>
     </div>
   );
@@ -91,30 +94,29 @@ const SECURITY_CONTROLS = [
   ['Prompt/content boundary', 'Evidence projection, inspection and grounding', 'Source instructions are untrusted data; no tool/permission escalation'],
   ['Model egress', 'Shared gateway and configured profiles', 'Region/classification, target, schema, budget and usage policy stay outside frameworks'],
   ['State integrity', 'Idempotency, leases, fenced commits', 'Duplicated or obsolete workers cannot publish as current'],
-  ['Secrets', 'Server-side secret injection and scoped credentials', 'No secrets in images, Markdown, examples or frontend bundles'],
+  ['Secrets', 'Server-side secret injection and scoped credentials', 'Keep credentials outside browser bundles and source examples; qualify injection, access scope and rotation in the target deployment'],
   ['Operational access', 'Existing identity/ops auth and log-reader isolation', 'Hiding a UI tab is not access control'],
   ['Human actions', 'Separate goal/sandbox approval contracts', 'Model suggestions are not permission to write source records'],
 ];
 
 export function SecurityPage() {
   const gates = [
-    { num: 'Gate 01', title: 'Identity', desc: 'ZITADEL PKCE + bearer check', color: '#d97706' },
-    { num: 'Gate 02', title: 'Tenant Scope', desc: 'Verified tenant & principal', color: '#4263d7' },
-    { num: 'Gate 03', title: 'Field ACL', desc: 'Central + native source check', color: '#7c3aed' },
-    { num: 'Gate 04', title: 'Model Gateway', desc: '20k ceiling & egress policy', color: '#0d9488' },
-    { num: 'Gate 05', title: 'Release Fence', desc: 'Fresh revision & ACL recheck', color: '#059669' },
+    { num: 'Gate 01', title: 'Identity', desc: 'Verify who is asking', color: '#d97706' },
+    { num: 'Gate 02', title: 'Tenant Scope', desc: 'Keep organization data separate', color: '#4263d7' },
+    { num: 'Gate 03', title: 'Field permissions', desc: 'Check access to each field', color: '#7c3aed' },
+    { num: 'Gate 04', title: 'Model Gateway', desc: 'Control provider access and budget', color: '#0d9488' },
+    { num: 'Gate 05', title: 'Final checks', desc: 'Recheck evidence and permissions', color: '#059669' },
   ];
   return (
     <div className="page-container">
       <Breadcrumbs items={[{ label: 'Security' }]} />
-      <div className="page-header">
+      <ProductPageHeader page="security">
         <div className="page-kicker">Trust Model</div>
         <h1>Security &amp; Authorization Boundaries</h1>
         <p>
-          Identity → current scoped authorization → permitted evidence → controlled model egress → reviewed release.
-          A successful login is only the first boundary.
+          Signing in identifies the reader. Backend permission checks then determine which source records and fields they may see. Only permitted evidence can support a protected answer or finding. If a required check cannot complete, the system withholds protected information.
         </p>
-      </div>
+      </ProductPageHeader>
 
       <section className="section">
         <div className="gate-pipeline" aria-label="Five security gates">
@@ -128,9 +130,11 @@ export function SecurityPage() {
         </div>
       </section>
 
+      <ProductStoryPanel title="What the technical terms mean" asideLabel="Security terms and their meaning" aside={<dl className="product-definition-list"><div><dt>ACL</dt><dd>Access control list: source record and field permission checks.</dd></div><div><dt>Model egress</dt><dd>Information sent to the AI provider under the configured policy.</dd></div><div><dt>Release fence</dt><dd>Current permission and source version checks before protected information is returned.</dd></div></dl>}><p>The draft, validate, review and release process uses configured software checks. Review does not imply that a person approves every answer.</p><p>These controls describe the serving boundary. They do not establish compliance certification or diagnostic correctness.</p><a className="doc-text-link" href={hrefFor('/guardrails')}>Inspect implementation mechanisms →</a></ProductStoryPanel>
+      <h2 className="section-title">Control reference</h2>
       <section className="section table-wrap">
         <table>
-          <thead><tr><th>Control</th><th>Implementation Boundary</th><th>Key Guarantee</th></tr></thead>
+          <thead><tr><th>Control</th><th>Implementation Boundary</th><th>Control behavior</th></tr></thead>
           <tbody>
             {SECURITY_CONTROLS.map(([ctrl, boundary, explain]) => (
               <tr key={ctrl}><td><strong>{ctrl}</strong></td><td>{boundary}</td><td>{explain}</td></tr>
@@ -138,6 +142,7 @@ export function SecurityPage() {
           </tbody>
         </table>
       </section>
+
 
       <div className="callout warn">
         <strong>Shared Fargate task caveat:</strong> Co-located containers share task IAM and network context. Logical
@@ -163,25 +168,20 @@ const TROUBLESHOOTING = [
 export function ObservabilityPage() {
   return (
     <div className="page-container">
-      <div className="page-header">
+      <ProductPageHeader page="observability">
         <div className="page-kicker">Operations &amp; Reliability</div>
         <h1>Observability &amp; Troubleshooting</h1>
         <p>
-          Structured request/lifecycle logs flow to CloudWatch Logs (stdout/stderr) and EFS rotating JSON logs (read-only
-          log reader). DynamoDB holds ingestion job status, telemetry and optional shared vision policy, plus ingestion and configured Query audit/security events. Required governance records remain distinct from best-effort operational telemetry.
+          Use logs, job status and readiness checks to identify where an operation stopped. A running process does not prove a feature works, and a queued job does not prove analysis has started. Begin with the request or job identifier, then inspect the responsible service and its dependencies.
         </p>
-      </div>
+      </ProductPageHeader>
+      <section className="section card"><h2 className="section-title">Start with the failing stage</h2><ol className="value-journey"><li><strong>Identify</strong><span>Capture the request, job or finding identifier and the user visible symptom.</span></li><li><strong>Locate</strong><span>Determine whether admission, queue processing, permission checking or answer generation stopped.</span></li><li><strong>Inspect</strong><span>Read the relevant status and bounded logs. Treat a generic timeout as a symptom, not a root cause.</span></li><li><strong>Verify</strong><span>Use the approved recovery procedure and confirm the user operation separately. Preserve failed work for investigation.</span></li></ol></section>
 
-      <section className="section card">
-        <h2 style={{ fontSize: 16.5, marginBottom: 8 }}>Illustrative Structured Log Shape</h2>
-        <code style={{ display: 'block', padding: '10px 12px', borderRadius: 8, fontSize: 12.5 }}>
-          request_id=demo-request-001 &nbsp; service=query &nbsp; route=/v1/query &nbsp; status=200 &nbsp; duration_ms=illustrative
-        </code>
-        <p style={{ fontSize: 12.5, color: '#64748b', margin: '8px 0 0' }}>
-          Synthetic example only. Tokens, authorization headers, source bodies, DSNs, and raw private error bodies are redacted.
-        </p>
-      </section>
+      <div className="section callout info"><strong>For AI interpretation of logs:</strong> The dedicated <a href={hrefFor('/log-intelligence')}>AI log troubleshooting page</a> explains correlation, computed metrics, generated diagnosis and follow ups. This page covers the operating evidence and service checks that support those investigations.</div>
 
+      <ProductStoryPanel title="Log collection and AI diagnosis serve different tasks" asideLabel="Illustrative structured log fields" aside={<><span className="doc-eyebrow">Synthetic log example</span><h3>Illustrative Structured Log Shape</h3><dl className="product-log-fields"><div><dt>request_id</dt><dd>demo-request-001</dd></div><div><dt>service</dt><dd>query</dd></div><div><dt>route</dt><dd>/v1/query</dd></div><div><dt>status</dt><dd>200</dd></div><div><dt>duration_ms</dt><dd>illustrative</dd></div></dl><p className="product-aside-note">Synthetic fields only. Tokens, authorization headers, source bodies, connection strings and private errors are excluded.</p></>}><p>Log browsing lets an authorized operator inspect recorded events. AI diagnosis analyzes bounded log evidence and returns observations that still need verification. Neither proves a root cause.</p><p>CloudWatch receives process output. EFS holds rotating JSON logs with a separate reader using read only access. DynamoDB stores job status, telemetry, optional vision policy and configured audit events.</p><p>Required governance records are distinct from operational telemetry recorded on a best effort basis.</p><a className="doc-text-link" href={hrefFor('/flows?flow=F12')}>Trace AI log diagnosis →</a></ProductStoryPanel>
+
+      <h2 className="section-title">Troubleshooting by symptom</h2>
       <section className="section table-wrap">
         <table>
           <thead><tr><th>Symptom</th><th>Evidence to Inspect</th><th>Safe Interpretation / Response</th></tr></thead>
@@ -226,15 +226,16 @@ export function DeploymentPage() {
   return (
     <div className="page-container">
       <Breadcrumbs items={[{ label: 'Deployment' }]} />
-      <div className="page-header">
+      <ProductPageHeader page="deployment">
         <div className="page-kicker">Runtime Topology</div>
         <h1>Local vs. Fargate Deployment</h1>
         <p>
-          Local development runs in service-local Windows virtual environments. The historical AWS topology records ten
-          containers (seven images) inside one Linux x86-64 Fargate task (4 vCPU, 16 GiB RAM, 40 GiB ephemeral).
+          Compare the local development environment with the historical cloud layout. Local services use separate Windows virtual environments. The recorded AWS layout groups ten containers from seven images in one Linux x86-64 Fargate task with 4 vCPU, 16 GiB RAM and 40 GiB temporary storage.
         </p>
-      </div>
+      </ProductPageHeader>
 
+      <section className="section callout warn"><strong>Operating constraints:</strong> Services in the recorded task share IAM and network context. This layout does not establish independent service isolation, high availability, tested recovery or capacity under load. The target workload, recovery procedures and isolation requirements still need validation. The layout below is historical documentation, not current cloud status. <a href={hrefFor('/roadmap')}>Review the remaining work →</a></section>
+      <section className="section card"><h2 className="section-title">Operational prerequisites</h2><div className="grid-2"><article><h3>Source integration</h3><p>Verify source configuration, account mapping, and record and field permissions for representative users. <a href={hrefFor('/services/access-control')}>Inspect Access Control →</a></p></article><article><h3>Service operation</h3><p>APIs, consumers, scheduling, the event relay and failed work need defined operating responsibilities. A healthy API does not prove processing is complete. <a href={hrefFor('/observability')}>Review operations →</a></p></article><article><h3>Deployment acceptance</h3><p>Qualify capacity, recovery, security and isolation requirements against the recorded layout below. Shared task ownership is not independent service IAM isolation.</p></article><article><h3>Quality and business value</h3><p>Use representative cases, documented review criteria and outcome measures to evaluate operational behavior. <a href={hrefFor('/value')}>Review operational measures →</a></p></article></div></section>
       <section className="section">
         <div className="fargate-box" aria-label="Single Fargate task with 10 containers">
           <div className="fargate-head">
@@ -266,6 +267,8 @@ export function DeploymentPage() {
         </table>
       </section>
 
+      <section className="section card"><h2 className="section-title">Scalability requires workload qualification</h2><p>Capacity can be changed through configuration and deployment work, but the recorded evidence does not establish a supported user count, request rate or growth curve. More traffic can increase latency or queue age before a process or database limit is reached. Additional workers or separate service tasks are options to evaluate, not automatic responses to rising volume.</p><div className="table-wrap"><table><thead><tr><th>When demand changes</th><th>What to measure</th><th>What needs qualification</th></tr></thead><tbody><tr><td>More concurrent users</td><td>Authorized response latency, access check load, database pool usage and CPU or memory pressure.</td><td>Identify the bottleneck before changing request concurrency, task resources or service placement.</td></tr><tr><td>More source changes</td><td>Queue age, worker throughput, retry rates, source API limits and pending investigation work.</td><td>Test worker concurrency, lease contention, duplicate handling and recovery under representative load.</td></tr><tr><td>Different service placement</td><td>Network latency, database limits, provider quotas, operating cost and failure behavior.</td><td>Configure and test any new task, IAM boundary, routing or autoscaling policy. Verify access controls and recovery after the change.</td></tr></tbody></table></div><p className="doc-reference-note">No elastic scaling, high availability, response time or cost target is promised by this layout. <a href={hrefFor('/roadmap')}>Review candidate engineering work and acceptance conditions →</a></p></section>
+
       <section className="section grid-2">
         <div className="card">
           <h2 style={{ fontSize: 16 }}>Edge &amp; Storage Wiring</h2>
@@ -277,12 +280,12 @@ export function DeploymentPage() {
           </ul>
         </div>
         <div className="card">
-          <h2 style={{ fontSize: 16 }}>Build &amp; Release Provenance</h2>
+          <h2 style={{ fontSize: 16 }}>Recorded build and release procedure</h2>
           <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13.2, color: '#334155', display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <li>Approved build bypasses CodeArtifact; CodeBuild resolves hashes and builds offline.</li>
-            <li>Only approved platform exception: <code>torch 2.15.0+cpu</code>; GPU deps rejected.</li>
+            <li>The recorded approved build bypassed CodeArtifact; CodeBuild resolved hashes and built offline.</li>
+            <li>The recorded approved platform exception was: <code>torch 2.15.0+cpu</code>; GPU deps rejected.</li>
             <li>UI uses unchanged <code>package-lock.json</code> via <code>npm ci</code>.</li>
-            <li>Immutable ECR digests deployed under operator identity, without broad CodeBuild rights.</li>
+            <li>The recorded release used immutable ECR digests and an operator identity without broad CodeBuild rights.</li>
           </ul>
         </div>
       </section>
@@ -293,38 +296,29 @@ export function DeploymentPage() {
 export function ValidationPage() {
   return (
     <div className="page-container">
-      <div className="page-header">
+      <ProductPageHeader page="validation">
         <div className="page-kicker">Evidence &amp; Limitations</div>
         <h1>Validation &amp; Scoped Evidence</h1>
         <p>
-          Historical local results from repository reports. These are not new runtime checks or live cloud status.
+          Read what was checked, in which environment and with what limits. These historical implementation results help assess specific behavior. They do not establish business savings, broad diagnostic accuracy or current cloud health.
         </p>
-      </div>
+      </ProductPageHeader>
 
+      <StatusLegend />
+      <section className="section callout info"><strong>Evidence access:</strong> The cards summarize internal repository reports. Those private reports are not bundled with this public documentation. Dates are included where the source establishes them; unknown revisions remain explicit. Interpret the results against their recorded scope and representative acceptance checks. Passing software tests and generic HTTP canaries answer different questions from diagnosis quality and business value.</section>
+      <section className="section"><h2 className="section-title">Recorded results and open checks</h2><p className="value-copy">Read the result first, then its limitation. Expand the source details to see the environment, report and date. Local results and unresolved cloud behavior appear separately in each card’s status.</p></section>
       <section className="section grid-2">
         {EVIDENCE_RECORDS.map((ev) => (
-          <div className="card" key={ev.id} style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-              <strong style={{ fontSize: 14.5 }}>{ev.title}</strong>
-              <StatusBadge status={ev.status} />
-            </div>
-            <div style={{ fontSize: 13, color: '#0f172a' }}>{ev.scope}</div>
-            <p style={{ margin: 0, fontSize: 12.6, color: '#475569' }}>{ev.summary}</p>
-            <div style={{ fontSize: 11.8, color: '#64748b', marginTop: 'auto', paddingTop: 4 }}>
-              <div><strong>Environment:</strong> {ev.environment}</div>
-              <div><strong>Provenance:</strong> {ev.sourceReport} ({ev.dateOrRevision})</div>
-              <div><strong>Limitation:</strong> {ev.limitation}</div>
-            </div>
-          </div>
+          <article className={`card doc-evidence-card ${ev.status === 'gated' ? 'is-gated' : ''}`} key={ev.id}>
+            <div className="doc-evidence-top"><h2>{ev.title}</h2><StatusBadge status={ev.status} /></div>
+            <div className="doc-evidence-scope">{ev.scope}</div><p>{ev.summary}</p>
+            <div className="doc-evidence-limit"><strong>What this does not establish:</strong> {ev.limitation}</div>
+            <details className="doc-evidence-details"><summary>Environment, source report and date</summary><dl><dt>Environment</dt><dd>{ev.environment}</dd><dt>Private source report</dt><dd>{ev.sourceReport}</dd><dt>Date or revision</dt><dd>{ev.dateOrRevision}</dd></dl></details>
+          </article>
         ))}
       </section>
 
-      <section className="section card">
-        <h2 style={{ fontSize: 17, marginBottom: 8 }}>Open Limitations to Disclose</h2>
-        <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13.2, color: '#334155', display: 'flex', flexDirection: 'column', gap: 7 }}>
-          {OPEN_LIMITATIONS.map((lim) => <li key={lim}>{lim}</li>)}
-        </ul>
-      </section>
+      <ProductStoryPanel title="Decide what evidence you still need" asideLabel="Operational evidence references" aside={<div className="product-action-stack"><a href={hrefFor('/value')}><strong>Business measures</strong><span>Define representative tasks and outcome measures.</span></a><a href={hrefFor('/deployment')}><strong>Deployment qualification</strong><span>Assess workload, isolation and recovery requirements.</span></a><a href={hrefFor('/roadmap')}><strong>Open acceptance work</strong><span>Review the conditions that remain unresolved.</span></a></div>}><p>Compare the recorded scope with your intended use. A result is relevant only when its environment, checks and limitations match the question you need answered.</p><p>Use the related references to turn remaining evidence gaps into explicit acceptance decisions and named responsibilities.</p></ProductStoryPanel>
     </div>
   );
 }
@@ -352,11 +346,11 @@ export function RoadmapPage() {
       ],
     },
     {
-      title: 'Proposed Production Hardening',
+      title: 'Candidate engineering work',
       status: 'proposed' as const,
       items: [
-        'Per-service Fargate tasks and dedicated IAM isolation.',
-        'Independently scaled workers, multi-task HA, and tested disaster recovery.',
+        'Evaluate separate service tasks and dedicated IAM boundaries where workload and isolation requirements justify them.',
+        'Evaluate independent worker capacity, availability options and recovery procedures under representative load.',
         'Explicit SLOs, alert ownership, queue-age dashboards, and distributed tracing.',
         'Load testing, capacity evidence, backup restoration drills, and security review.',
       ],
@@ -365,14 +359,15 @@ export function RoadmapPage() {
 
   return (
     <div className="page-container">
-      <div className="page-header">
+      <ProductPageHeader page="roadmap">
         <div className="page-kicker">What Comes Next</div>
         <h1>Roadmap</h1>
-        <p>Separating implemented baselines, open acceptance gates, and proposed future hardening.</p>
-      </div>
+        <p>Use this roadmap to distinguish delivered implementation, acceptance work still open in the recorded evidence, and proposed production hardening. These groups describe evidence status rather than a release schedule or a validated operating capability.</p>
+      </ProductPageHeader>
+      <section className="section"><h2 className="section-title">From recorded implementation to acceptance</h2><p className="value-copy">The recorded baseline, unresolved acceptance conditions and candidate engineering work answer different questions. Proposed work has no committed date or demonstrated capacity benefit; implementation still needs workload, security and recovery validation.</p></section>
       <div className="grid-3">
-        {columns.map((col) => (
-          <div className="card" key={col.title}>
+        {columns.map((col, index) => (
+          <div className="card doc-roadmap-card" key={col.title}><div className="doc-eyebrow">0{index + 1}</div>
             <div style={{ marginBottom: 10 }}><StatusBadge status={col.status} /></div>
             <h2 style={{ fontSize: 16, marginBottom: 10 }}>{col.title}</h2>
             <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13.2, color: '#334155', display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -400,11 +395,11 @@ export function GlossaryPage({ initialSearch = '' }: { initialSearch?: string })
 
   return (
     <div className="page-container">
-      <div className="page-header">
+      <ProductPageHeader page="glossary">
         <div className="page-kicker">Definitions</div>
         <h1>Glossary</h1>
-        <p>Key architectural, security, reliability, and operational terms used throughout this documentation.</p>
-      </div>
+        <p>Use these definitions when reading the architecture and service references. Each term starts with its practical meaning, followed by the mechanism and a link to more detail.</p>
+      </ProductPageHeader>
 
       <div style={{ marginBottom: 16 }}>
         <input
@@ -429,12 +424,12 @@ export function GlossaryPage({ initialSearch = '' }: { initialSearch?: string })
       {terms.length === 0 && <div className="empty-state">No matching terms. Try a broader search.</div>}
       <div className="grid-2">
         {terms.map((t) => (
-          <div className="card" key={t.term}>
+          <div className="card doc-glossary-card" key={t.term}>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'center' }}>
               <h2 style={{ margin: 0, fontSize: 15.5 }}>{t.term}</h2>
               <span className="chip">{t.category}</span>
             </div>
-            <p style={{ margin: '6px 0 0', fontSize: 13, color: '#334155' }}>{t.definition}</p>
+            <p className="doc-term-meaning">{t.short}</p><p>{t.definition}</p>
             {t.relatedRoute && (
               <div style={{ marginTop: 8 }}>
                 <a href={hrefFor(t.relatedRoute)} style={{ fontSize: 12.2, fontWeight: 700 }}>
