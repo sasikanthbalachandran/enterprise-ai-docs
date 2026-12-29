@@ -207,11 +207,18 @@ tbody tr:hover { background: #f9fbff; }
 .mockup-tabs { background: #f8fafd; }
 .mockup-tab.active { color: var(--accent); border-color: var(--border); }
 .gate-node { border-top-width: 1px; box-shadow: none; }
-.site-footer { background: #fff; padding: 30px 32px 22px; }
-.footer-brand { max-width: 280px; }
-.footer-links { gap: 32px; }
-.footer-col h4 { letter-spacing: .035em; }
-.footer-bottom { gap: 12px; flex-wrap: wrap; }
+.site-footer { background: #fff; padding: 20px 28px 14px; }
+.footer-inner { display: block; }
+.footer-brand { max-width: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.footer-links { display: grid; gap: 10px; min-width: 0; }
+.footer-col { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+.footer-col h4 { flex: 0 0 68px; margin: 0; letter-spacing: .035em; }
+.footer-col a { margin: 0; line-height: 1.6; }
+.footer-bottom { gap: 12px; flex-wrap: wrap; margin-top: 14px; padding-top: 10px; }
+@media (max-width: 1100px) {
+  .footer-inner { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .footer-brand { max-width: none; }
+}
 
 @media (max-width: 1439px) {
   .arch-shell { grid-template-columns: minmax(0, 1fr); }
@@ -252,7 +259,9 @@ tbody tr:hover { background: #f9fbff; }
   .page-header p { font-size: 13px; }
   .band { padding: 24px 16px 0; }
   .min-hero { padding: 28px 16px; }
-  .site-footer { padding: 26px 16px; }
+  .site-footer { padding: 18px 16px 12px; }
+  .footer-col { gap: 6px 14px; }
+  .footer-col h4 { flex-basis: 100%; }
   .card, .min-panel, .bento-card, .cap-card, .service-card, .trust-tile, .drawer-panel { padding: 18px; }
   .grid-3, .cap-grid, .bento-4, .trust-grid-4 { grid-template-columns: minmax(0, 1fr); }
   .arch-toolbar { padding: 10px; gap: 10px; }

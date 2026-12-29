@@ -147,38 +147,14 @@ export function Layout({ currentPath, children }: LayoutProps) {
               <BrandLogo size={24} />
               <span>Enterprise AI</span>
             </div>
-            <p style={{ fontSize: 13, margin: '10px 0 0', color: '#6b7280', lineHeight: 1.55 }}>
+            <p style={{ fontSize: 13, margin: 0, color: '#6b7280', lineHeight: 1.55 }}>
               Governed answers, connected enterprise knowledge, and proactive investigations.
             </p>
-          </div>
-          <div className="footer-links">
-            <div className="footer-col">
-              <h4>Explore</h4>
-              <a href={hrefFor('/value')}>Business Value</a>
-              <a href={hrefFor('/intelligence')}>Proactive intelligence</a>
-              <a href={hrefFor('/log-intelligence')}>AI log troubleshooting</a>
-              <a href={hrefFor('/walkthrough')}>Self walkthrough</a>
-              <a href={hrefFor('/architecture')}>Architecture</a>
-              <a href={hrefFor('/flows')}>Flows</a>
-            </div>
-            <div className="footer-col">
-              <h4>Platform</h4>
-              <a href={hrefFor('/services')}>Services</a>
-              <a href={hrefFor('/technology')}>Technology</a>
-              <a href={hrefFor('/deployment')}>Deployment</a>
-            </div>
-            <div className="footer-col">
-              <h4>Trust</h4>
-              <a href={hrefFor('/security')}>Security</a>
-              <a href={hrefFor('/observability')}>Observability</a>
-              <a href={hrefFor('/validation')}>Validation</a>
-              <a href={hrefFor('/glossary')}>Glossary</a>
-            </div>
           </div>
         </div>
         <div className="footer-bottom">
           <span>Enterprise AI · Product, architecture and evidence</span>
-          <span><code>/enterprise-ai-docs/</code></span>
+          <span>Sasikanth Balachandran</span>
         </div>
       </footer>
 
