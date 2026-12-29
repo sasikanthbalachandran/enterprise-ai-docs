@@ -16,17 +16,17 @@ const PRIMARY_LINKS = [
   { icon: Terminal, label: 'AI log troubleshooting', path: '/log-intelligence' },
   { icon: Map, label: 'Self walkthrough', path: '/walkthrough' },
   { icon: Network, label: 'Architecture', path: '/architecture' },
-  { icon: GitBranch, label: 'Flows', path: '/flows' },
-  { icon: Boxes, label: 'Services', path: '/services' },
   { icon: Layers, label: 'Technology', path: '/technology' },
+  { icon: Boxes, label: 'Services', path: '/services' },
+  { icon: GitBranch, label: 'Flows', path: '/flows' },
   { icon: ShieldCheck, label: 'Security', path: '/security' },
   { icon: ShieldAlert, label: 'Guardrails', path: '/guardrails' },
+  { icon: FlaskConical, label: 'Validation', path: '/validation' },
 ];
 
 const MORE_LINKS = [
   { icon: Cloud, label: 'Deployment', path: '/deployment' },
   { icon: Activity, label: 'Observability', path: '/observability' },
-  { icon: FlaskConical, label: 'Validation', path: '/validation' },
   { icon: Map, label: 'Roadmap', path: '/roadmap' },
   { icon: BookOpen, label: 'Glossary', path: '/glossary' },
 ];

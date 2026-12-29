@@ -1,7 +1,7 @@
 /* Documentation uses the homepage palette, mesh hero and alternating surfaces. */
 .docs-content { --doc-blue: #2563eb; --doc-teal: #0f766e; --doc-violet: #7c3aed; --doc-amber: #b45309; }
-.docs-content .page-container { max-width: 1440px; padding: 28px 32px 12px; }
-.docs-content .page-container.wide { max-width: 1600px; }
+.docs-content .page-container,
+.docs-content .page-container.wide { width: 100%; max-width: none; margin: 0; padding: 0 28px 12px; }
 .docs-content .page-container > *, .product-header-context, .doc-purpose-grid > *, .walkthrough-track-picker > *, .value-options > * { min-width: 0; }
 .docs-content h1, .docs-content h2, .docs-content h3 { text-wrap: balance; overflow-wrap: break-word; }
 .docs-content p, .docs-content dd, .docs-content td { overflow-wrap: break-word; }
@@ -9,7 +9,7 @@
 .docs-content pre { max-width: 100%; overflow-x: auto; }
 .docs-content pre code { white-space: pre; overflow-wrap: normal; }
 .docs-content .page-header {
-  position: relative; padding: 30px 32px; margin: 0 0 24px; border: 1px solid #dbe5f3; border-radius: 16px;
+  position: relative; padding: 32px 28px; margin: 0 -28px 24px; border: 0; border-bottom: 1px solid #dbe5f3; border-radius: 0;
   background-color: #f7faff;
   background-image: var(--product-surface);
   background-size: var(--product-surface-size);
@@ -56,7 +56,7 @@
 .docs-content .value-example { padding: 20px; background: #f0f6ff; border-color: #dbe7fc; }
 
 /* Shared ordered introduction and handoff to the next topic. */
-.doc-continuation { max-width: 1376px; margin: 30px auto 0; padding: 24px; display: flex; justify-content: space-between; align-items: center; gap: 24px; border-top: 1px solid #dbe5f3; }
+.doc-continuation { max-width: none; margin: 30px 28px 0; padding: 24px 0; display: flex; justify-content: space-between; align-items: center; gap: 24px; border-top: 1px solid #dbe5f3; }
 .doc-continuation p { margin: 4px 0 0; font-size: 14px; line-height: 1.65; color: #475569; max-width: 65ch; }
 .doc-continuation h2 { font-size: 21px; margin: 4px 0 8px; color: #0f172a; letter-spacing: -.02em; }
 .doc-continuation .btn { flex-shrink: 0; }
@@ -203,8 +203,8 @@
   .doc-continuation { align-items: flex-start; flex-wrap: wrap; }
 }
 @media (max-width: 760px) {
-  .docs-content .page-container { padding: 20px 16px 0; }
-  .docs-content .page-header { padding: 24px 20px; border-radius: 12px; }
+  .docs-content .page-container, .docs-content .page-container.wide { padding: 0 16px; }
+  .docs-content .page-header { padding: 28px 16px; margin-left: -16px; margin-right: -16px; border-radius: 0; }
   .docs-content .page-header h1 { font-size: 30px; }
   .docs-content .page-container > .section.card { padding: 20px; }
   .doc-purpose-grid { grid-template-columns: minmax(0, 1fr); }
