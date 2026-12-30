@@ -1,3 +1,4 @@
+import { PlatformExplorer } from '../components/PlatformExplorer';
 import { useState } from 'react';
 import {
   Activity,
@@ -34,10 +35,10 @@ const VALUE_CHAIN_STAGES = [
 
 const CAPABILITIES = [
   { title: 'Proactive intelligence', desc: 'Eligible source changes start background analysis. Review the finding, inspect its evidence and follow up from the Intelligence Feed.', icon: Workflow, color: '#059669', bg: '#ecfdf5', route: '/intelligence', group: 'Core capability' },
-  { title: 'AI log troubleshooting', desc: 'Trace selected logs across available identifiers, inspect computed metrics and ask for an evidence linked diagnosis and follow ups.', icon: Terminal, color: '#7c3aed', bg: '#f5f3ff', route: '/log-intelligence', group: 'Core capability' },
+  { title: 'AI log troubleshooting', desc: 'Follow one request across services, see where it failed and check the AI explanation against the logs.', icon: Terminal, color: '#7c3aed', bg: '#f5f3ff', route: '/log-intelligence', group: 'Core capability' },
   { title: 'Conversational answers', desc: 'Ask questions and inspect the permitted source passages behind an answer. Keep observations and possible causes distinct.', icon: MessageSquare, color: '#0d9488', bg: '#f0fdfa', route: '/services/query', group: 'Core capability' },
   { title: 'Data Explorer', desc: 'Browse, filter and sort records within the sources and fields you are permitted to inspect.', icon: FileSearch, color: '#4263d7', bg: '#eef2ff', route: '/flows?flow=F07', group: 'Record analysis' },
-  { title: 'Analytics Studio', desc: 'Explore counts and aggregate patterns computed by the backend over the permitted data scope.', icon: BarChart3, color: '#0284c7', bg: '#f0f9ff', route: '/flows?flow=F07', group: 'Record analysis' },
+  { title: 'Analytics Studio', desc: 'Compare totals and patterns across records you can access.', icon: BarChart3, color: '#0284c7', bg: '#f0f9ff', route: '/flows?flow=F07', group: 'Record analysis' },
   { title: 'Observability', desc: 'Inspect logs, job state and readiness checks to locate a failure. AI interpretation has its own diagnosis path and access checks.', icon: Activity, color: '#0f766e', bg: '#f0fdfa', route: '/observability', group: 'Operating foundation' },
   { title: 'Ingestion and document extraction', desc: 'Prepare source content for search and eligible background analysis. Document extraction and OCR still require connector and policy acceptance.', icon: UploadCloud, color: '#ea580c', bg: '#fff7ed', route: '/services/ingestion', group: 'Operating foundation' },
   { title: 'Access controls', desc: 'Backend checks restrict the records and fields each reader may see, including saved findings.', icon: ShieldCheck, color: '#7c3aed', bg: '#f5f3ff', route: '/services/access-control', group: 'Trust controls' },
@@ -96,9 +97,8 @@ export function HomePage() {
             </div>
             <h1>Enterprise AI</h1>
             <p className="hero-v2-lead">
-              Bring <span className="hero-feature">proactive intelligence</span>, <span className="hero-feature">AI log troubleshooting</span>,
-              cited answers and record analytics into one workspace. Review background findings, trace operational evidence
-              and choose the next check with the supporting context in view.
+              Use <span className="hero-feature">proactive intelligence</span> to spot changes in tickets and <span className="hero-feature">AI log troubleshooting</span> to trace failed requests.
+              Ask questions, check the records behind an answer and decide what to investigate next.
             </p>
 
             <p>Access checks restrict what each reader can see. Examples here are synthetic; recorded local checks do not establish business savings or production readiness.</p>
@@ -151,10 +151,9 @@ export function HomePage() {
                         className="vchain-node"
                         style={{ '--stage-color': stage.color, '--stage-bg': stage.bg, '--stage-border': stage.border } as React.CSSProperties}
                       >
-                        <span className="vchain-icon">
+                        <span className="inline-title"><span className="vchain-icon">
                           <Icon size={15} />
-                        </span>
-                        <span className="vchain-title">{stage.title}</span>
+                        </span><span className="vchain-title">{stage.title}</span></span>
                         <span className="vchain-sub">{stage.sub}</span>
                       </a>
                       {i < VALUE_CHAIN_STAGES.length - 1 && (
@@ -377,11 +376,10 @@ export function HomePage() {
               const Icon = c.icon;
               return (
                 <a href={hrefFor(c.route)} key={c.title} className="cap-card">
-                  <span className="icon-chip" style={{ background: c.bg, color: c.color }}>
-                    <Icon size={18} />
-                  </span>
                   <span className="chip">{c.group}</span>
-                  <h3>{c.title}</h3>
+                  <h3 className="inline-title"><span className="icon-chip" style={{ background: c.bg, color: c.color }}>
+                    <Icon size={18} />
+                  </span><span>{c.title}</span></h3>
                   <p>{c.desc}</p>
                 </a>
               );
@@ -409,8 +407,7 @@ export function HomePage() {
                   className={`trust-tile ${trustId === t.id ? 'active' : ''}`}
                   onClick={() => setTrustId(t.id)}
                 >
-                  <Icon size={18} color="#1d4ed8" />
-                  <strong>{t.title}</strong>
+                  <span className="inline-title"><Icon size={18} color="#1d4ed8" /><strong>{t.title}</strong></span>
                   <span>{t.sub}</span>
                 </button>
               );
@@ -424,71 +421,7 @@ export function HomePage() {
           </div>
 
           <div className="home-foundation-grid" id="stack" style={{ scrollMarginTop: 84 }}>
-            <div className="bento-card home-stack-card">
-              <div className="bento-head">Tools &amp; cloud platform</div>
-              <div className="home-stack-rows">
-                <div className="home-stack-row">
-                  <span className="home-stack-label">Sources</span>
-                  <div className="tool-pills">
-                    <span className="tool-pill">ServiceNow</span>
-                    <span className="tool-pill">Jira</span>
-                    <span className="tool-pill muted">Confluence · gated</span>
-                    <span className="tool-pill muted">SharePoint · gated</span>
-                    <span className="tool-pill muted">Docs &amp; OCR · gated</span>
-                  </div>
-                </div>
-                <div className="home-stack-row">
-                  <span className="home-stack-label">AWS Cloud</span>
-                  <div className="tool-pills">
-                    <span className="tool-pill">CloudFront</span>
-                    <span className="tool-pill">ALB</span>
-                    <span className="tool-pill">ECS Fargate</span>
-                    <span className="tool-pill">SQS</span>
-                    <span className="tool-pill">DynamoDB</span>
-                    <span className="tool-pill">EFS</span>
-                    <span className="tool-pill">CloudWatch</span>
-                  </div>
-                </div>
-                <div className="home-stack-row">
-                  <span className="home-stack-label">AI &amp; Data</span>
-                  <div className="tool-pills">
-                    <span className="tool-pill">PostgreSQL</span>
-                    <span className="tool-pill">pgvector</span>
-                    <span className="tool-pill">Bedrock</span>
-                    <span className="tool-pill">BGE-small</span>
-                    <span className="tool-pill">LangGraph</span>
-                    <span className="tool-pill">DSPy</span>
-                  </div>
-                </div>
-                <div className="home-stack-row">
-                  <span className="home-stack-label">Identity &amp; UI</span>
-                  <div className="tool-pills">
-                    <span className="tool-pill">ZITADEL</span>
-                    <span className="tool-pill">Central ACL</span>
-                    <span className="tool-pill">React 19</span>
-                    <span className="tool-pill">FastAPI</span>
-                    <span className="tool-pill">ECharts</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="home-topology-col">
-              <div className="bento-card">
-                <div className="bento-head">Recorded deployment topology</div>
-                <strong style={{ fontSize: 15, color: '#0f172a' }}>Single ECS Fargate Task</strong>
-                <p style={{ margin: '6px 0 0', fontSize: 13, color: '#475569', lineHeight: 1.55 }}>
-                  The recorded deployment groups services in one shared task. Runtime ownership and capacity limits need to be reviewed for the intended workload.
-                </p><a className="doc-text-link" href={hrefFor('/deployment')}>Inspect the recorded layout <ArrowRight size={14} aria-hidden="true" /></a>
-              </div>
-              <div className="bento-card">
-                <div className="bento-head">Capacity and growth</div>
-                <strong style={{ fontSize: 15, color: '#0f172a' }}>Capacity must be qualified</strong>
-                <p style={{ margin: '6px 0 0', fontSize: 13, color: '#475569', lineHeight: 1.55 }}>
-                  Increasing volume does not automatically add capacity. Service separation or additional workers may help, but require bottleneck analysis, configuration and load testing.
-                </p><a className="doc-text-link" href={hrefFor('/deployment')}>Review capacity requirements <ArrowRight size={14} aria-hidden="true" /></a>
-              </div>
-            </div>
+            <PlatformExplorer />
           </div>
         </div>
       </section>
@@ -498,7 +431,7 @@ export function HomePage() {
         <div className="home-band-inner">
           <div className="band-head" style={{ marginBottom: 14 }}>
             <div className="band-kicker">Explore further</div>
-            <h2>Go deeper into the design.</h2>
+            <h2>Architecture and technical references</h2>
           </div>
           <div className="grid-3">
             <a href={hrefFor('/architecture')} className="home-next-card">

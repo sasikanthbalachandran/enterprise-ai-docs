@@ -21,5 +21,5 @@ export function StatusBadge({ status }: { status: StatusKind }) {
 }
 
 export function StatusLegend() {
-  return <section className="section card" aria-label="Status definitions"><h2 className="section-title">How to read status labels</h2><dl className="doc-status-grid">{(Object.keys(LABELS) as StatusKind[]).map(status => <div key={status}><dt><StatusBadge status={status} /></dt><dd>{MEANINGS[status]}</dd></div>)}</dl><p className="doc-reference-note">Implementation, configuration and test evidence describe different things. None is a certification of the entire system. Read only describes a data access boundary, not a level of maturity.</p></section>;
+  return <section className="section card" aria-label="Status definitions"><h2 className="section-title">Evidence status definitions</h2><dl className="doc-status-grid">{(Object.keys(LABELS) as StatusKind[]).map(status => <div key={status}><dt><StatusBadge status={status} /></dt><dd>{MEANINGS[status]}</dd></div>)}</dl><p className="doc-reference-note">Implementation, configuration and test evidence describe different things. None is a certification of the entire system. Read only describes a data access boundary, not a level of maturity.</p></section>;
 }

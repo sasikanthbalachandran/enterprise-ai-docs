@@ -23,6 +23,6 @@ const PATH = [
 export function DocContinuation({ path }: { path: string }) {
   const index = PATH.findIndex(item => item.route === path);
   const next = path.startsWith('/services/') ? PATH.find(item => item.route === '/flows') : PATH[index + 1];
-  if (!next) return <section className="doc-continuation"><div><span className="doc-eyebrow">Return to the product</span><h2>Connect the detail to the bigger picture.</h2><p>Explore the product capabilities, business value and architecture from the homepage.</p></div><a className="btn btn-primary" href={hrefFor('/')}>Explore Enterprise AI <ArrowRight size={15} aria-hidden="true" /></a></section>;
+  if (!next) return <section className="doc-continuation"><div><span className="doc-eyebrow">Return to the product</span><h2>Related product capabilities</h2><p>Explore the product capabilities, business value and architecture from the homepage.</p></div><a className="btn btn-primary" href={hrefFor('/')}>Explore Enterprise AI <ArrowRight size={15} aria-hidden="true" /></a></section>;
   return <section className="doc-continuation" aria-label="Continue the documentation"><div><span className="doc-eyebrow">Explore next</span><h2>{next.title}</h2><p>{next.why}</p></div><a className="btn btn-primary" href={hrefFor(next.route)}>Explore {next.title} <ArrowRight size={15} aria-hidden="true" /></a></section>;
 }

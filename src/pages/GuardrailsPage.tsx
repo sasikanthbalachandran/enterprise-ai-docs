@@ -46,12 +46,10 @@ export function GuardrailsPage() {
       <ProductPageHeader page="guardrails">
         <div className="page-kicker">Safety, Security &amp; Reliability Controls</div>
         <h1>Guardrails</h1>
-        <p>
-          Review the documented controls for identity, data access, evidence, model use and background processing. Each control explains its purpose, exact implementation mechanism, failure behavior and evidence boundary. Implementation labels do not establish a complete security audit or compliance certification.
-        </p>
+        <p>Guardrails are checks that limit what the system can read, share or do. Choose a control to see what it protects and what happens when a check fails.</p>
       </ProductPageHeader>
 
-      <div className="section callout info"><strong>How to read this page:</strong> Start with what the control protects, then inspect the mechanism. Implemented describes reviewed code; Gated, Proposed and Not configured identify remaining conditions or gaps. Read only describes a restriction on data changes, not a maturity grade. <a href={hrefFor('/validation')}>Read the evidence status definitions →</a></div>
+      <div className="section callout info"><strong>Control status</strong> · Implemented means the control appears in reviewed code. Gated, Proposed and Not configured indicate outstanding conditions or gaps. Read only means the service cannot modify the data. <a href={hrefFor('/validation')}>Read the evidence status definitions →</a></div>
 
       {/* Compact control summary + category selector (matches Flows / Services formatting) */}
       <div className="guardrail-toolbar card">

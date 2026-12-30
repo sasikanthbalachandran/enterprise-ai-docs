@@ -76,7 +76,7 @@ test('documentation reading paths render and their local destinations exist', as
     }
     assert.ok(rendered.get('/walkthrough?track=invalid&step=2').includes(`<h2>${WALKTHROUGH_STEPS[1].title}</h2>`), 'Unknown capability needs a usable fallback');
     assert.doesNotMatch(rendered.get('/walkthrough?track=logs&step=1'), /<h3>Incident overview/);
-    assert.match(rendered.get('/validation'), /How to read status labels/);
+    assert.match(rendered.get('/validation'), /Evidence status definitions/);
     for (const control of GUARDRAILS) assert.ok(GUARDRAIL_EXPLANATIONS[control.id]?.trim(), `Missing explanation: ${control.id}`);
     for (const control of GUARDRAILS) {
       assert.ok(destinations.has(control.ownerRoute), `Unknown guardrail owner route: ${control.id}`);
@@ -90,7 +90,7 @@ test('documentation reading paths render and their local destinations exist', as
       const flow = new URLSearchParams(query).get('flow');
       if (flow) assert.ok(flowIds.has(flow), `Unknown glossary flow: ${term.term}`);
     }
-    for (const service of SERVICES) assert.match(rendered.get(`/services/${service.id}`), /User result and operating boundary/);
+    for (const service of SERVICES) assert.match(rendered.get(`/services/${service.id}`), /Service outputs and limits/);
     for (const [route, html] of rendered) {
       assert.doesNotMatch(html, /Suggested page reading order|class="doc-reading-order"/, `${route}: removed overview strip must not render`);
       assert.match(html, /Continue the documentation|Return to the product/, `${route}: missing reading continuation`);
@@ -106,18 +106,18 @@ test('documentation reading paths render and their local destinations exist', as
         position = next;
       }
     };
-    assertOrder('/', ['<h1>Enterprise AI</h1>', 'From new evidence to operational insight.', 'One workspace for proactive findings', 'Controls, operating boundaries and evidence.', 'Go deeper into the design.']);
+    assertOrder('/', ['<h1>Enterprise AI</h1>', 'From new evidence to operational insight.', 'One workspace for proactive findings', 'Controls, operating boundaries and evidence.', 'Architecture and technical references']);
     assert.doesNotMatch(rendered.get('/'), /class="value-explorer"/);
     assert.match(rendered.get('/value'), /class="value-explorer"/);
-    assertOrder('/deployment', ['Operating constraints:', 'Operational prerequisites', 'Single Fargate task with 10 containers']);
-    assertOrder('/walkthrough', ['The situation', 'Self walkthrough steps', 'Explore a specific scenario', 'Inspect an illustrative analytics example']);
-    assertOrder('/intelligence', ['<h1>Proactive intelligence</h1>', 'Intelligence can start before a conversation', 'What the user can work with', 'How the background work reaches the feed', 'Proactive has a defined scope']);
-    assertOrder('/log-intelligence', ['<h1>AI log troubleshooting</h1>', 'More than browsing log lines', 'Three parts of an inspectable diagnosis', 'How to use the result', 'Know what the diagnosis covers']);
-    assert.match(rendered.get('/deployment'), /Scalability requires workload qualification/);
-    assertOrder('/architecture', ['The design in plain language', 'Read the paths precisely', 'Logical Layers', 'Data Ownership Map', 'id="connection-reference"']);
-    assertOrder('/security', ['Five security gates', 'What the technical terms mean', 'Control reference', 'Shared Fargate task caveat']);
-    assertOrder('/observability', ['Start with the failing stage', 'Log collection and AI diagnosis', 'Troubleshooting by symptom']);
-    for (const service of SERVICES) assertOrder(`/services/${service.id}`, ['User result and operating boundary', 'Execution Sequence', 'Core Ownership Contract', 'API &amp; Entry Contracts', 'Related Flows']);
+    assertOrder('/deployment', ['Operating constraints:', 'What needs to be running?', 'Single Fargate task with 10 containers']);
+    assertOrder('/walkthrough', ['Scenario overview', 'Self walkthrough steps', 'Explore a specific scenario', 'Inspect an illustrative analytics example']);
+    assertOrder('/intelligence', ['<h1>Proactive intelligence</h1>', 'How ticket updates trigger investigations', 'How to review a finding', 'How the background work reaches the feed', 'Which updates can trigger a finding?']);
+    assertOrder('/log-intelligence', ['<h1>AI log troubleshooting</h1>', 'How the system matches log entries', 'How to check an AI explanation', 'From log evidence to the next check', 'Scope and limits of AI diagnosis']);
+    assert.match(rendered.get('/deployment'), /How much traffic can the system handle/);
+    assertOrder('/architecture', ['Data access and service responsibilities', 'Request and investigation workflows', 'Logical Layers', 'Data Ownership Map', 'id="connection-reference"']);
+    assertOrder('/security', ['Five security gates', 'Access controls and data protection', 'Control reference', 'Shared Fargate task caveat']);
+    assertOrder('/observability', ['Locating the failure in a request', 'Log collection and AI diagnosis', 'Troubleshooting by symptom']);
+    for (const service of SERVICES) assertOrder(`/services/${service.id}`, ['Service outputs and limits', 'Execution Sequence', 'Core Ownership Contract', 'API &amp; Entry Contracts', 'Related Flows']);
     for (const flow of FLOWS) assertOrder(`/flows?flow=${flow.id}`, ['Flow controls', 'Selected operation overview', 'aria-label="Steps"']);
     globalThis.window.location.hash = '#/not-a-documentation-page';
     assert.match(await render(), /<h1>Page not found<\/h1>/);

@@ -110,7 +110,7 @@ export function FlowPlayer({ initialFlowId = 'F03' }: { initialFlowId?: string }
       </div>
 
       <section className="doc-flow-overview card" aria-label="Selected operation overview">
-        <div className="doc-eyebrow">Understand the operation before its steps</div><h2>{flow.title}</h2><p>{flow.summary}</p>
+        <div className="doc-eyebrow">Operation overview</div><h2>{flow.title}</h2><p>{flow.summary}</p>
         <div className="doc-flow-context"><div><strong>What starts it</strong><p>{flow.trigger}</p></div><div><strong>Expected result</strong><p>{flow.outcome}</p></div><div><strong>Scope</strong><p>{flow.environment}. This walkthrough illustrates the operation; it does not run it.</p></div></div>
       </section>
 

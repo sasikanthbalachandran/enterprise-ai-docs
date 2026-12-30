@@ -15,9 +15,9 @@ export const VALUE_OUTCOMES: ValueOutcome[] = [
   {
     "id": "identification",
     "title": "Proactive intelligence",
-    "benefit": "Bring eligible source changes into reviewable findings.",
+    "benefit": "See which ticket updates may need attention.",
     "friction": "New source evidence can sit in a record until someone asks the right question or manually rebuilds the context.",
-    "mechanism": "Eligible indexed changes start background analysis through the outbox, queue and Agent. The Intelligence Feed exposes saved findings with current reader access checks.",
+    "mechanism": "When a supported record changes, the system can investigate in the background. The Intelligence Feed shows findings you have permission to read.",
     "example": "Synthetic DEMO-201 gains new notes about repeated connection failures. Review the resulting finding, inspect its source revision and decide whether the suggested configuration check is relevant.",
     "decision": "Decide which finding warrants attention and continue with an evidence based follow up.",
     "boundary": "This is background analysis of configured source changes. It does not establish infrastructure anomaly detection, outage prediction or guaranteed early warning.",
@@ -27,9 +27,9 @@ export const VALUE_OUTCOMES: ValueOutcome[] = [
   {
     "id": "logs",
     "title": "AI log troubleshooting",
-    "benefit": "Turn correlated log evidence into a reviewable explanation.",
+    "benefit": "Trace a failed request across service logs.",
     "friction": "Operators can spend time tracing one request across service logs, separating observed failures from assumptions and reconstructing the execution timeline.",
-    "mechanism": "A selected structured log anchors bounded exact identifier correlation. Query sanitizes evidence, computes execution metrics and can use the model gateway for a cited diagnosis and follow ups.",
+    "mechanism": "Select a log entry to find other entries with the same request ID. Query sanitizes evidence, computes execution metrics and can use the model gateway for a cited diagnosis and follow ups.",
     "example": "For synthetic request demo-log-301, inspect the retry and timeout records. Ask which event precedes the failure and which timing or dependency evidence is missing.",
     "decision": "Choose the next diagnostic check based on cited logs and computed metrics rather than treating a possible cause as confirmed.",
     "boundary": "The current path uses configured Enterprise AI log files. It does not imply that arbitrary infrastructure or every log stream is connected, and it does not execute repairs.",
@@ -39,7 +39,7 @@ export const VALUE_OUTCOMES: ValueOutcome[] = [
   {
     "id": "efficiency",
     "title": "Cited answers and context",
-    "benefit": "Bring investigation context together.",
+    "benefit": "Check an answer against the original records.",
     "friction": "Analysts repeatedly open tickets, read long histories, and rebuild context for handoffs.",
     "mechanism": "Conversational summaries, permitted evidence, and investigation follow-ups bring relevant indexed context into one workspace.",
     "example": "For synthetic DEMO-101, ask for the symptom, recent change, supporting notes, and what is still unknown. Inspect the cited source text before handing off.",
@@ -51,7 +51,7 @@ export const VALUE_OUTCOMES: ValueOutcome[] = [
   {
     "id": "analysis",
     "title": "Record exploration and analytics",
-    "benefit": "Inspect permitted records and aggregate patterns.",
+    "benefit": "Compare totals and trends across records you can read.",
     "friction": "Teams need to compare records and understand a permitted backlog without manually assembling separate lists and counts.",
     "mechanism": "Data Explorer provides supported filters and sorting. Analytics Studio renders aggregates computed by the backend for the authorized scope.",
     "example": "Use the fabricated category counts to understand the chart concept, then inspect the search and aggregate flow. The displayed example is not live telemetry.",
@@ -63,7 +63,7 @@ export const VALUE_OUTCOMES: ValueOutcome[] = [
   {
     "id": "resolution",
     "title": "Diagnostic decision support",
-    "benefit": "Support a focused validation plan.",
+    "benefit": "Choose the next check before approving a fix.",
     "friction": "Teams can repeat earlier investigations or treat a plausible explanation as an established root cause.",
     "mechanism": "Saved investigations and follow-up conversations separate observed evidence, unconfirmed causes, and proposed checks. Related evidence is useful only when its applicability is verified.",
     "example": "DEMO-101 records a timeout after a configuration change. Pool exhaustion is a hypothesis: compare pool metrics, retry volume, and change timing before choosing a remediation.",

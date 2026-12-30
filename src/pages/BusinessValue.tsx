@@ -7,13 +7,14 @@ import { hrefFor } from '../router';
 export function BusinessValuePage() {
   return (
     <div className="page-container">
-      <ProductPageHeader page="value"><div className="page-kicker">Operational impact</div><h1>Business value</h1><p>Bring relevant evidence into one workspace so teams can spend less effort gathering context and make better informed investigation decisions. Explore how proactive findings, AI log troubleshooting and cited answers could help, then assess the benefit with representative tasks.</p></ProductPageHeader>
+      <ProductPageHeader page="value"><div className="page-kicker">Operational impact</div><h1>Business value</h1>
+        <p>How much time does your team spend finding records, tracing errors and checking answers? Choose a task below, then use the calculator to compare the same work with and without AI.</p></ProductPageHeader>
 
       <section className="section"><ValueExplorer /></section>
       <EffortScenario />
-      <section className="section callout info"><strong>Human responsibility:</strong> A finding, generated answer or log diagnosis is input to a decision. Diagnostic execution, remediation approval and recovery verification follow the existing operational process. <a href={hrefFor('/walkthrough')}>Explore the three self walkthrough paths →</a></section>
+      <section className="section callout info"><strong>Human responsibility:</strong> A finding, generated answer or log diagnosis is input to a decision. Your team still decides which checks to run, approves any fix and confirms that the issue is resolved. <a href={hrefFor('/walkthrough')}>Explore the three self walkthrough paths →</a></section>
       <section className="section">
-        <h2 className="section-title">What makes the result useful and trustworthy?</h2>
+        <h2 className="section-title">Can you rely on the answer?</h2>
         <div className="grid-3">
           <div className="card"><h3 className="section-title">Permission & freshness</h3><p className="value-copy">Is this reader allowed to see the contributing fields now? Do the source revision and saved finding still match?</p><a href={hrefFor('/security')}>Inspect the access controls →</a></div>
           <div className="card"><h3 className="section-title">Evidence & uncertainty</h3><p className="value-copy">Does the cited quote support the claim? Are an observation, a possible cause, and a proposed action clearly distinguished?</p><a href={hrefFor('/flows?flow=F03')}>Inspect the answer flow →</a></div>

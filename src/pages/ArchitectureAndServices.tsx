@@ -1,3 +1,4 @@
+import { Snapshot } from '../components/Insights';
 import { ProductStoryPanel } from '../components/ProductStoryPanel';
 import { ProductPageHeader } from '../components/ProductPageHeader';
 import { lazy, Suspense, useState } from 'react';
@@ -41,9 +42,7 @@ export function ArchitecturePage() {
       <ProductPageHeader page="architecture">
         <div className="page-kicker">System Map</div>
         <h1>System Architecture</h1>
-        <p>
-          See how source information becomes an authorized answer or a background finding. Start with the layer reveal below, or follow one of the operation walkthroughs. The detailed map preserves the component connections for architecture review.
-        </p>
+        <p>Enterprise AI connects the records your team already uses to a shared workspace. People can ask a question directly or review an investigation that started when a record changed.</p>
         <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
           <button
             type="button"
@@ -61,9 +60,14 @@ export function ArchitecturePage() {
           </button>
         </div>
       </ProductPageHeader>
+      <Snapshot title="How work moves through the system" source={SERVICES.length + ' logical services'} items={[
+        ['Interactive requests','UI and Query','Users ask questions and inspect permitted evidence.'],
+        ['Background work','Ingestion and Agent','Source changes can trigger an investigation before a user asks.'],
+        ['Checks','Access Control and Evaluation','Access Control checks permissions. Evaluation runs separate quality tests.'],
+      ]} />
 
-      <ProductStoryPanel title="The design in plain language" asideLabel="Simplified answer and investigation paths" aside={<><span className="doc-eyebrow">Read the paths precisely</span><div className="product-route-card"><h3>Question and answer</h3><div className="product-route"><span>UI</span><b aria-hidden="true">→</b><span>Query</span><b aria-hidden="true">→</b><span>Permitted evidence</span></div><p>Query can use the model gateway, then rechecks access before returning protected information.</p><a className="doc-text-link" href={hrefFor('/flows?flow=F03')}>Trace the answer path →</a></div><div className="product-route-card"><h3>Background investigation</h3><div className="product-route"><span>Source change</span><b aria-hidden="true">→</b><span>Ingestion</span><b aria-hidden="true">→</b><span>Agent and feed</span></div><p>Queue and relay roles coordinate work. Findings remain subject to current reader permissions.</p><a className="doc-text-link" href={hrefFor('/flows?flow=F05')}>Trace the investigation path →</a></div><p className="product-aside-note">Conceptual routes, not an exhaustive request sequence. Open the traces for queues, commits and final checks.</p></>}>
-        <p>Source systems remain authoritative for business records and permissions. Ingestion prepares an indexed copy for search. Query reads permitted evidence; a separate Agent service handles eligible background investigations.</p><p>PostgreSQL stays behind backend APIs. Query has read only corpus access. Conversations and investigation findings have separate backend ownership, and a generated suggestion does not authorize a source change.</p><p>The map shows dependencies rather than the order of every request. Data Flow collapses cloud routing; Deployment shows the recorded cloud route rather than current health.</p><a className="doc-text-link" href={hrefFor('/deployment')}>Read deployment constraints →</a>
+      <ProductStoryPanel title="Data access and service responsibilities" asideLabel="Answer and investigation workflows" aside={<><span className="doc-eyebrow">Request and investigation workflows</span><div className="product-route-card"><h3>User question</h3><div className="product-route"><span>UI</span><b aria-hidden="true">→</b><span>Query</span><b aria-hidden="true">→</b><span>Permitted evidence</span></div><p>The Query service can request a draft from the model gateway. It rechecks access before returning protected information.</p><a className="doc-text-link" href={hrefFor('/flows?flow=F03')}>Trace the answer path →</a></div><div className="product-route-card"><h3>Background investigation</h3><div className="product-route"><span>Source change</span><b aria-hidden="true">→</b><span>Ingestion</span><b aria-hidden="true">→</b><span>Agent and feed</span></div><p>The relay queues eligible updates for the Agent service. Readers see findings only if they still have access to the supporting records.</p><a className="doc-text-link" href={hrefFor('/flows?flow=F05')}>Trace the investigation path →</a></div><p className="product-aside-note">Each trace shows the individual steps, including data updates and final access checks.</p></>}>
+        <p>Jira and ServiceNow control the original records and permissions. The Ingestion service creates a searchable copy. The Query service checks which records and fields the reader can access.</p><p>Only backend services connect to the PostgreSQL database. Query can read the searchable records but cannot edit them. Separate services manage conversations and findings. A suggested fix still needs human approval.</p><p>The map shows which services depend on each other. Data Flow hides cloud routing details. Deployment shows the recorded cloud configuration. It does not report live service health.</p><a className="doc-text-link" href={hrefFor('/deployment')}>Read deployment constraints →</a>
       </ProductStoryPanel>
 
       <section className="architecture-journeys" aria-label="Architecture walkthroughs">
@@ -142,10 +146,8 @@ export function ServicesIndexPage() {
     <div className="page-container">
       <ProductPageHeader page="services">
         <div className="page-kicker">Six Application Services</div>
-        <h1>Service Index</h1>
-        <p>
-          Use this reference to identify which service owns a responsibility, what it depends on and how it behaves when something fails. Select a service to inspect its contracts, ports and related flows.
-        </p>
+        <h1>Services</h1>
+        <p>Each service handles one part of the work. Start with what you need to do, then select the service to see its connections, access rules and failure handling.</p>
       </ProductPageHeader>
       <ProductStoryPanel title="How the six services work together" asideLabel="Service ownership shortcuts" aside={<><span className="doc-eyebrow">Logical owners</span><div className="product-service-map">{SERVICES.map(item => <a key={item.id} href={hrefFor(`/services/${item.id}`)}><span>{item.order}</span><strong>{item.shortName}</strong></a>)}</div><p className="product-aside-note">Logical ownership and container placement are different. One service can have several runtime roles.</p></>}><p>The UI presents the workspace, while Query handles questions, record search and analytics. Access Control decides which source records and fields the caller may see.</p><p>Ingestion prepares indexed data. Agent investigates eligible changes in the background, and Evaluation runs controlled checks. Start with a user task, identify its owner, then inspect the service contracts and failure behavior below.</p><a className="doc-text-link" href={hrefFor('/flows')}>Follow the execution paths →</a></ProductStoryPanel>
 
