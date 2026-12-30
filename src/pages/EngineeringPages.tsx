@@ -362,7 +362,7 @@ export function RoadmapPage() {
       <ProductPageHeader page="roadmap">
         <div className="page-kicker">What Comes Next</div>
         <h1>Roadmap</h1>
-        <p>Use this roadmap to distinguish delivered implementation, acceptance work still open in the recorded evidence, and proposed production hardening. These groups describe evidence status rather than a release schedule or a validated operating capability.</p>
+        <p>See what is implemented, what still needs acceptance and what could come next. Future work includes broader investigation sources and operating improvements. Proposed capabilities have no committed release date.</p>
       </ProductPageHeader>
       <section className="section"><h2 className="section-title">From recorded implementation to acceptance</h2><p className="value-copy">The recorded baseline, unresolved acceptance conditions and candidate engineering work answer different questions. Proposed work has no committed date or demonstrated capacity benefit; implementation still needs workload, security and recovery validation.</p></section>
       <div className="grid-3">
@@ -376,6 +376,16 @@ export function RoadmapPage() {
           </div>
         ))}
       </div>
+      <section className="section" aria-labelledby="future-sources-title">
+        <h2 id="future-sources-title" className="section-title">Future scope: investigate across knowledge sources</h2>
+        <p className="value-copy">An investigation could use a ticket as its starting point, retrieve relevant information from approved sources and assemble a cited explanation. Broader source support is a direction to evaluate, not a claim that these sources already participate in automatic investigations.</p>
+        <div className="grid-3">
+          <article className="card"><span className="chip">Existing groundwork · Gated</span><h3>Confluence knowledge</h3><p>Use approved runbooks, troubleshooting pages and past decisions to add context to an issue.</p><p>Before enabling: validate the connector, page restrictions, identity mapping, updates and deletions. Confirm that cited page versions remain available to the reader.</p></article>
+          <article className="card"><span className="chip">Existing groundwork · Gated</span><h3>SharePoint and documents</h3><p>Bring permitted operating procedures, design documents and supported file content into evidence retrieval.</p><p>Before enabling: qualify extraction quality, supported formats, scanned document recognition where applicable, file permissions and version changes. Unsupported content must remain visible as a coverage gap.</p></article>
+          <article className="card"><span className="chip">Proposed extension</span><h3>Relevant email threads</h3><p>Consider approved messages and attachments that explain a change, a failure or a previous investigation.</p><p>Requires a source integration and explicit mailbox scope, reader authorization, retention and deletion handling. Match threads to issues using validated references; access to one message must not grant access to an entire thread.</p></article>
+        </div>
+      </section>
+      <section className="section card"><h2 className="section-title">What automatic investigation would require</h2><ol className="value-journey"><li><strong>Define approved scope</strong><span>Choose the sources, records, mailboxes and attachments that may be read. Preserve each source's access restrictions.</span></li><li><strong>Retrieve relevant evidence</strong><span>Link material to the issue using reliable references and bounded retrieval. Treat document and email instructions as untrusted source content.</span></li><li><strong>Analyze with traceable support</strong><span>Keep source references, versions and uncertainty with each finding. Limit processing cost and make missing or conflicting evidence visible.</span></li><li><strong>Release and review</strong><span>Recheck current reader permissions and source freshness before showing evidence. Human review determines the next operational action.</span></li></ol><p className="value-copy">A connector alone does not enable proactive investigation. Each source also needs eligibility rules, change detection, event handling, access enforcement and end to end acceptance checks. Automatic evidence gathering and analysis would not authorize email replies, source updates or remediation.</p><a href={hrefFor('/value')}>Explore the effort scenario and outcome measures →</a></section>
     </div>
   );
 }
